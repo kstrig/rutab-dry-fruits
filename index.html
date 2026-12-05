@@ -144,23 +144,23 @@
     @media(min-width:768px){.rutab-cat-circle{width:112px;height:112px}}
 
   
-    /* === Boss round: KS-trig-style droplet tab bar (Rutab theme) === */
+    /* === Boss round: dates-themed tab bar (Rutab own style, NOT water droplet) === */
     .rutab-tabbar{position:relative;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
     .rutab-tabbar .rutab-tab-grid{position:relative}
     .rutab-tab-item{position:relative;z-index:2;-webkit-tap-highlight-color:transparent}
     .rutab-tab-item .msvg{transition:transform .25s ease}
     .rutab-tab-item.rutab-tab-active{color:#123D2B!important}
     .rutab-tab-item.rutab-tab-active .msvg{animation:rutab-tab-pop .45s ease}
-    .rutab-tab-drop{position:absolute;top:-7px;left:0;width:44px;height:22px;margin-left:-22px;z-index:1;pointer-events:none;transform:translateX(var(--rutab-drop-x,40px));transition:transform .38s cubic-bezier(.34,1.4,.5,1);transform-origin:50% 100%}
-    .rutab-tab-drop:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1E6B4E,#123D2B);border:2px solid #C9A24B;border-top:none;border-radius:0 0 999px 999px;box-shadow:0 6px 14px rgba(18,61,43,.25)}
-    .rutab-tab-drop.rutab-drop-hop{animation:rutab-drop-hop .45s ease}
-    .rutab-tab-ripple{position:absolute;top:2px;left:0;width:52px;height:52px;margin-left:-26px;border-radius:50%;border:2px solid rgba(201,162,75,.75);opacity:0;pointer-events:none;z-index:1;transform:translateX(var(--rutab-drop-x,40px)) scale(.35)}
-    .rutab-tab-ripple.rutab-ripple-go{animation:rutab-ripple .5s ease-out}
-    .rutab-tabbar.rutab-bar-dip{animation:rutab-bar-dip .45s ease}
+    .rutab-tab-date{position:absolute;top:-12px;left:0;width:24px;height:30px;margin-left:-12px;z-index:3;pointer-events:none;transform:translateX(var(--rutab-date-x,40px));transition:transform .42s cubic-bezier(.34,1.35,.5,1);transform-origin:50% 100%;background:linear-gradient(160deg,#C98A4B 0%,#8A4B1F 55%,#6E3A17 100%);border:2px solid #C9A24B;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;box-shadow:0 6px 12px rgba(110,58,23,.35),inset -4px -5px 7px rgba(0,0,0,.22),inset 3px 4px 6px rgba(255,220,160,.45)}
+    .rutab-tab-date:before{content:"";position:absolute;top:-7px;left:50%;width:3px;height:8px;margin-left:-1.5px;background:#1E6B4E;border-radius:3px;transform:rotate(14deg);transform-origin:50% 100%}
+    .rutab-tab-date:after{content:"";position:absolute;top:-9px;left:58%;width:11px;height:6px;background:#2E7D52;border-radius:0 90% 0 90%;transform:rotate(-18deg)}
+    .rutab-tab-date.rutab-date-hop{animation:rutab-date-hop .5s ease}
+    .rutab-tab-spark{position:absolute;top:-16px;left:0;margin-left:8px;font-size:12px;line-height:1;color:#C9A24B;opacity:0;pointer-events:none;z-index:3;transform:translateX(var(--rutab-date-x,40px)) scale(.4)}
+    .rutab-tab-spark.rutab-spark-go{animation:rutab-spark-puff .5s ease-out}
+    .rutab-tab-pill{position:absolute;bottom:5px;left:0;width:34px;height:4px;margin-left:-17px;border-radius:999px;background:linear-gradient(90deg,#C9A24B,#E5C877);box-shadow:0 2px 6px rgba(201,162,75,.5);pointer-events:none;z-index:1;transform:translateX(var(--rutab-date-x,40px));transition:transform .42s cubic-bezier(.34,1.2,.5,1)}
     @keyframes rutab-tab-pop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.12)}60%{transform:translateY(1px) scale(.94)}100%{transform:translateY(0) scale(1)}}
-    @keyframes rutab-drop-hop{0%{transform:translateX(var(--rutab-drop-x,40px)) translateY(0) scale(1,1)}35%{transform:translateX(var(--rutab-drop-x,40px)) translateY(-10px) scale(.88,1.12)}65%{transform:translateX(var(--rutab-drop-x,40px)) translateY(2px) scale(1.14,.82)}100%{transform:translateX(var(--rutab-drop-x,40px)) translateY(0) scale(1,1)}}
-    @keyframes rutab-ripple{0%{opacity:.85;transform:translateX(var(--rutab-drop-x,40px)) scale(.35)}100%{opacity:0;transform:translateX(var(--rutab-drop-x,40px)) scale(1.25)}}
-    @keyframes rutab-bar-dip{0%,100%{transform:translateY(0)}40%{transform:translateY(2px)}}
+    @keyframes rutab-date-hop{0%{transform:translateX(var(--rutab-date-x,40px)) translateY(0) rotate(0deg) scale(1,1)}35%{transform:translateX(var(--rutab-date-x,40px)) translateY(-14px) rotate(-10deg) scale(.92,1.08)}60%{transform:translateX(var(--rutab-date-x,40px)) translateY(1px) rotate(5deg) scale(1.14,.82)}80%{transform:translateX(var(--rutab-date-x,40px)) translateY(-4px) rotate(-2deg) scale(.97,1.03)}100%{transform:translateX(var(--rutab-date-x,40px)) translateY(0) rotate(0deg) scale(1,1)}}
+    @keyframes rutab-spark-puff{0%{opacity:0;transform:translateX(var(--rutab-date-x,40px)) translateY(4px) scale(.4) rotate(0deg)}35%{opacity:1}100%{opacity:0;transform:translateX(var(--rutab-date-x,40px)) translateY(-12px) scale(1.25) rotate(45deg)}}
     /* === Boss round: anime dates-box opening (login + order) === */
     .rutab-datebox{width:120px;margin:2px auto 10px;position:relative;text-align:center}
     .rutab-datebox-lid{width:120px;height:26px;margin:0 auto;background:linear-gradient(180deg,#1E6B4E,#123D2B);border:2px solid #C9A24B;border-radius:10px 10px 4px 4px;transform-origin:8% 100%;position:relative;z-index:3}
@@ -182,7 +182,7 @@
     @keyframes rutab-date-pop{0%{opacity:0;transform:translateY(8px) scale(.6)}55%{opacity:1;transform:translateY(-14px) scale(1.08)}100%{opacity:1;transform:translateY(-8px) scale(1)}}
     @keyframes rutab-spark{0%{opacity:0;transform:scale(.4) rotate(0deg)}40%{opacity:1}100%{opacity:0;transform:scale(1.3) translateY(-10px) rotate(40deg)}}
     @keyframes rutab-form-rise{0%{opacity:0;transform:translateY(16px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
-    @media(prefers-reduced-motion:reduce){.rutab-tab-item.rutab-tab-active .msvg,.rutab-tab-drop.rutab-drop-hop,.rutab-tab-ripple.rutab-ripple-go,.rutab-tabbar.rutab-bar-dip,.rutab-box-opening .rutab-datebox-lid,.rutab-box-opening .rutab-datebox-date,.rutab-box-opening .rutab-datebox-spark,.rutab-box-opening .rutab-box-form{animation:none!important}.rutab-tab-drop{transition:none}}
+    @media(prefers-reduced-motion:reduce){.rutab-tab-item.rutab-tab-active .msvg,.rutab-tab-date.rutab-date-hop,.rutab-tab-spark.rutab-spark-go,.rutab-box-opening .rutab-datebox-lid,.rutab-box-opening .rutab-datebox-date,.rutab-box-opening .rutab-datebox-spark,.rutab-box-opening .rutab-box-form{animation:none!important}.rutab-tab-date,.rutab-tab-pill{transition:none}}
 
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -669,7 +669,7 @@
     <!-- 8. Mobile Bottom Navigation -->
     <nav id="rutab-bottom-nav" aria-label="মোবাইল বটম নেভিগেশন" class="rutab-tabbar md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant shadow-lg">
       <div class="rutab-tab-grid grid grid-cols-4 h-16">
-        <span class="rutab-tab-drop" aria-hidden="true"></span><span class="rutab-tab-ripple" aria-hidden="true"></span>
+        <span class="rutab-tab-date" aria-hidden="true"></span><span class="rutab-tab-spark" aria-hidden="true">&#10022;</span><span class="rutab-tab-pill" aria-hidden="true"></span>
         <a href="#home" data-rutab-tab="home" class="rutab-tab-item rutab-tab-active flex flex-col items-center justify-center gap-0.5 text-deep-emerald">
           <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Zm320-350Z"/></svg>
           <span class="font-label text-label-sm">হোম</span>
@@ -2297,7 +2297,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
 
 
 <script>
-/* Boss round: droplet tab bar + anime dates-box opening (hooks only) */
+/* Boss round: dates-themed tab bar + anime dates-box opening (hooks only) */
 (function(){
   try{
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2310,24 +2310,25 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
     }
     var nav = document.getElementById('rutab-bottom-nav');
     if(nav){
-      var drop = nav.querySelector('.rutab-tab-drop');
-      var ripple = nav.querySelector('.rutab-tab-ripple');
+      var dateFruit = nav.querySelector('.rutab-tab-date');
+      var spark = nav.querySelector('.rutab-tab-spark');
+      var pill = nav.querySelector('.rutab-tab-pill');
       var items = Array.prototype.slice.call(nav.querySelectorAll('[data-rutab-tab]'));
-      function moveDrop(item, animate){
-        if(!item || !drop) return;
+      function moveDate(item, animate){
+        if(!item || !dateFruit) return;
         var x = item.offsetLeft + item.offsetWidth/2;
-        nav.style.setProperty('--rutab-drop-x', x + 'px');
-        if(ripple) ripple.style.setProperty('--rutab-drop-x', x + 'px');
-        drop.style.setProperty('--rutab-drop-x', x + 'px');
+        nav.style.setProperty('--rutab-date-x', x + 'px');
+        if(spark) spark.style.setProperty('--rutab-date-x', x + 'px');
+        if(pill) pill.style.setProperty('--rutab-date-x', x + 'px');
+        dateFruit.style.setProperty('--rutab-date-x', x + 'px');
         if(animate && !reduced){
-          drop.classList.remove('rutab-drop-hop'); void drop.offsetWidth; drop.classList.add('rutab-drop-hop');
-          if(ripple){ ripple.classList.remove('rutab-ripple-go'); void ripple.offsetWidth; ripple.classList.add('rutab-ripple-go'); }
-          nav.classList.remove('rutab-bar-dip'); void nav.offsetWidth; nav.classList.add('rutab-bar-dip');
+          dateFruit.classList.remove('rutab-date-hop'); void dateFruit.offsetWidth; dateFruit.classList.add('rutab-date-hop');
+          if(spark){ spark.classList.remove('rutab-spark-go'); void spark.offsetWidth; spark.classList.add('rutab-spark-go'); }
         }
       }
       function setActive(item, animate){
         items.forEach(function(it){ it.classList.toggle('rutab-tab-active', it===item); });
-        moveDrop(item, animate);
+        moveDate(item, animate);
       }
       items.forEach(function(item){
         item.addEventListener('click', function(){ setActive(item, true); });
@@ -2336,7 +2337,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
       if(home) setActive(home, false);
       window.addEventListener('resize', function(){
         var act = nav.querySelector('.rutab-tab-active');
-        if(act) moveDrop(act, false);
+        if(act) moveDate(act, false);
       });
       var cartBtn = document.getElementById('mobile-nav-cart-btn');
       if(cartBtn) cartBtn.addEventListener('click', function(){
