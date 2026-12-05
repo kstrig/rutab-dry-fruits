@@ -143,6 +143,47 @@
     @media(max-width:639px){.rutab-cat-circle{width:72px;height:72px}}
     @media(min-width:768px){.rutab-cat-circle{width:112px;height:112px}}
 
+  
+    /* === Boss round: KS-trig-style droplet tab bar (Rutab theme) === */
+    .rutab-tabbar{position:relative;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+    .rutab-tabbar .rutab-tab-grid{position:relative}
+    .rutab-tab-item{position:relative;z-index:2;-webkit-tap-highlight-color:transparent}
+    .rutab-tab-item .msvg{transition:transform .25s ease}
+    .rutab-tab-item.rutab-tab-active{color:#123D2B!important}
+    .rutab-tab-item.rutab-tab-active .msvg{animation:rutab-tab-pop .45s ease}
+    .rutab-tab-drop{position:absolute;top:-7px;left:0;width:44px;height:22px;margin-left:-22px;z-index:1;pointer-events:none;transform:translateX(var(--rutab-drop-x,40px));transition:transform .38s cubic-bezier(.34,1.4,.5,1);transform-origin:50% 100%}
+    .rutab-tab-drop:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1E6B4E,#123D2B);border:2px solid #C9A24B;border-top:none;border-radius:0 0 999px 999px;box-shadow:0 6px 14px rgba(18,61,43,.25)}
+    .rutab-tab-drop.rutab-drop-hop{animation:rutab-drop-hop .45s ease}
+    .rutab-tab-ripple{position:absolute;top:2px;left:0;width:52px;height:52px;margin-left:-26px;border-radius:50%;border:2px solid rgba(201,162,75,.75);opacity:0;pointer-events:none;z-index:1;transform:translateX(var(--rutab-drop-x,40px)) scale(.35)}
+    .rutab-tab-ripple.rutab-ripple-go{animation:rutab-ripple .5s ease-out}
+    .rutab-tabbar.rutab-bar-dip{animation:rutab-bar-dip .45s ease}
+    @keyframes rutab-tab-pop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.12)}60%{transform:translateY(1px) scale(.94)}100%{transform:translateY(0) scale(1)}}
+    @keyframes rutab-drop-hop{0%{transform:translateX(var(--rutab-drop-x,40px)) translateY(0) scale(1,1)}35%{transform:translateX(var(--rutab-drop-x,40px)) translateY(-10px) scale(.88,1.12)}65%{transform:translateX(var(--rutab-drop-x,40px)) translateY(2px) scale(1.14,.82)}100%{transform:translateX(var(--rutab-drop-x,40px)) translateY(0) scale(1,1)}}
+    @keyframes rutab-ripple{0%{opacity:.85;transform:translateX(var(--rutab-drop-x,40px)) scale(.35)}100%{opacity:0;transform:translateX(var(--rutab-drop-x,40px)) scale(1.25)}}
+    @keyframes rutab-bar-dip{0%,100%{transform:translateY(0)}40%{transform:translateY(2px)}}
+    /* === Boss round: anime dates-box opening (login + order) === */
+    .rutab-datebox{width:120px;margin:2px auto 10px;position:relative;text-align:center}
+    .rutab-datebox-lid{width:120px;height:26px;margin:0 auto;background:linear-gradient(180deg,#1E6B4E,#123D2B);border:2px solid #C9A24B;border-radius:10px 10px 4px 4px;transform-origin:8% 100%;position:relative;z-index:3}
+    .rutab-datebox-body{width:104px;height:44px;margin:-2px auto 0;background:linear-gradient(180deg,#A85B24,#7A4A21);border:2px solid #C9A24B;border-top:none;border-radius:4px 4px 12px 12px;position:relative;z-index:2}
+    .rutab-datebox-date{position:absolute;top:-8px;width:16px;height:22px;border-radius:50%;background:#8A4B1F;border:1.5px solid #C9A24B;z-index:2;opacity:0}
+    .rutab-datebox-date.d1{left:28px}.rutab-datebox-date.d2{left:52px;background:#A85B24}.rutab-datebox-date.d3{left:76px}
+    .rutab-datebox-spark{position:absolute;top:-14px;font-size:13px;color:#C9A24B;opacity:0;z-index:4}
+    .rutab-datebox-spark.s1{left:16px}.rutab-datebox-spark.s2{right:16px}.rutab-datebox-spark.s3{left:54px;top:-20px}
+    .rutab-box-opening .rutab-datebox-lid{animation:rutab-lid-open .55s ease forwards}
+    .rutab-box-opening .rutab-datebox-date{animation:rutab-date-pop .6s ease forwards}
+    .rutab-box-opening .rutab-datebox-date.d2{animation-delay:.08s}
+    .rutab-box-opening .rutab-datebox-date.d3{animation-delay:.16s}
+    .rutab-box-opening .rutab-datebox-spark{animation:rutab-spark .7s ease forwards}
+    .rutab-box-opening .rutab-datebox-spark.s2{animation-delay:.1s}
+    .rutab-box-opening .rutab-datebox-spark.s3{animation-delay:.18s}
+    .rutab-box-form{opacity:1}
+    .rutab-box-opening .rutab-box-form{animation:rutab-form-rise .55s ease .15s both}
+    @keyframes rutab-lid-open{0%{transform:rotate(0deg) translateY(0)}100%{transform:rotate(-38deg) translate(-10px,-12px)}}
+    @keyframes rutab-date-pop{0%{opacity:0;transform:translateY(8px) scale(.6)}55%{opacity:1;transform:translateY(-14px) scale(1.08)}100%{opacity:1;transform:translateY(-8px) scale(1)}}
+    @keyframes rutab-spark{0%{opacity:0;transform:scale(.4) rotate(0deg)}40%{opacity:1}100%{opacity:0;transform:scale(1.3) translateY(-10px) rotate(40deg)}}
+    @keyframes rutab-form-rise{0%{opacity:0;transform:translateY(16px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+    @media(prefers-reduced-motion:reduce){.rutab-tab-item.rutab-tab-active .msvg,.rutab-tab-drop.rutab-drop-hop,.rutab-tab-ripple.rutab-ripple-go,.rutab-tabbar.rutab-bar-dip,.rutab-box-opening .rutab-datebox-lid,.rutab-box-opening .rutab-datebox-date,.rutab-box-opening .rutab-datebox-spark,.rutab-box-opening .rutab-box-form{animation:none!important}.rutab-tab-drop{transition:none}}
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -626,22 +667,23 @@
     </footer>
 
     <!-- 8. Mobile Bottom Navigation -->
-    <nav aria-label="মোবাইল বটম নেভিগেশন" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant shadow-lg">
-      <div class="grid grid-cols-4 h-16">
-        <a href="#home" class="flex flex-col items-center justify-center gap-0.5 text-deep-emerald">
+    <nav id="rutab-bottom-nav" aria-label="মোবাইল বটম নেভিগেশন" class="rutab-tabbar md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant shadow-lg">
+      <div class="rutab-tab-grid grid grid-cols-4 h-16">
+        <span class="rutab-tab-drop" aria-hidden="true"></span><span class="rutab-tab-ripple" aria-hidden="true"></span>
+        <a href="#home" data-rutab-tab="home" class="rutab-tab-item rutab-tab-active flex flex-col items-center justify-center gap-0.5 text-deep-emerald">
           <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Zm320-350Z"/></svg>
           <span class="font-label text-label-sm">হোম</span>
         </a>
-        <a href="#products" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
+        <a href="#products" data-rutab-tab="products" class="rutab-tab-item flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
           <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M841-518v318q0 33-23.5 56.5T761-120H201q-33 0-56.5-23.5T121-200v-318q-23-21-35.5-54t-.5-72l42-136q8-26 28.5-43t47.5-17h556q27 0 47 16.5t29 43.5l42 136q12 39-.5 71T841-518Zm-272-42q27 0 41-18.5t11-41.5l-22-140h-78v148q0 21 14 36.5t34 15.5Zm-180 0q23 0 37.5-15.5T441-612v-148h-78l-22 140q-4 24 10.5 42t37.5 18Zm-178 0q18 0 31.5-13t16.5-33l22-154h-78l-40 134q-6 20 6.5 43t41.5 23Zm540 0q29 0 42-23t6-43l-42-134h-76l22 154q3 20 16.5 33t31.5 13ZM201-200h560v-282q-5 2-6.5 2H751q-27 0-47.5-9T663-518q-18 18-41 28t-49 10q-27 0-50.5-10T481-518q-17 18-39.5 28T393-480q-29 0-52.5-10T299-518q-21 21-41.5 29.5T211-480h-4.5q-2.5 0-5.5-2v282Zm560 0H201h560Z"/></svg>
           <span class="font-label text-label-sm">পণ্য</span>
         </a>
-        <button id="mobile-nav-cart-btn" type="button" class="relative flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
+        <button id="mobile-nav-cart-btn" data-rutab-tab="cart" type="button" class="rutab-tab-item relative flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
           <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z"/></svg>
           <span class="font-label text-label-sm">কার্ট</span>
           <span id="mobile-cart-badge" class="absolute top-1.5 right-5 min-w-4 h-4 px-1 rounded-full bg-luxury-gold text-on-luxury-gold font-mono text-mono-sm flex items-center justify-center tabular-nums">0</span>
         </button>
-        <button id="mobile-nav-profile-btn" type="button" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
+        <button id="mobile-nav-profile-btn" data-rutab-tab="profile" type="button" class="rutab-tab-item flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
           <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm-320 320v-80q0-33 23.5-56.5T240-320h480q33 0 56.5 23.5T800-240v80H160Zm80-80h480v-80H240v80Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Z"/></svg>
           <span class="font-label text-label-sm">প্রোফাইল</span>
         </button>
@@ -724,7 +766,8 @@
           </div>
 
           <!-- Checkout Form -->
-          <form id="checkout-form" class="flex flex-col gap-gutter-sm pt-2 border-t border-outline-variant">
+          <form id="checkout-form" class="rutab-box-form flex flex-col gap-gutter-sm pt-2 border-t border-outline-variant">
+            <div class="rutab-datebox" aria-hidden="true"><div class="rutab-datebox-lid"></div><span class="rutab-datebox-date d1"></span><span class="rutab-datebox-date d2"></span><span class="rutab-datebox-date d3"></span><span class="rutab-datebox-spark s1">✦</span><span class="rutab-datebox-spark s2">✦</span><span class="rutab-datebox-spark s3">✦</span><div class="rutab-datebox-body"></div></div>
             <h3 class="font-title text-title-lg text-on-surface">ডেলিভারি তথ্য দিন</h3>
 
             <div>
@@ -839,10 +882,13 @@
     <!-- Login gate modal -->
     <div id="rutab-login-modal" class="rutab-modal" aria-label="লগইন">
       <div class="rutab-modal-box" style="text-align:center">
+        <div class="rutab-datebox" aria-hidden="true"><div class="rutab-datebox-lid"></div><span class="rutab-datebox-date d1"></span><span class="rutab-datebox-date d2"></span><span class="rutab-datebox-date d3"></span><span class="rutab-datebox-spark s1">✦</span><span class="rutab-datebox-spark s2">✦</span><span class="rutab-datebox-spark s3">✦</span><div class="rutab-datebox-body"></div></div>
+        <div class="rutab-box-form">
         <h2 style="color:#123D2B;margin-top:0">আগে লগইন করুন</h2>
         <p id="rutab-login-note" style="line-height:1.6">অর্ডার করতে আগে Google দিয়ে লগইন করুন।</p>
         <div id="rutab-google-btn" style="display:flex;justify-content:center;margin:14px 0"></div>
         <button type="button" id="rutab-login-close" class="rutab-btn rutab-btn-ghost">বন্ধ করুন</button>
+        </div>
       </div>
     </div>
 
@@ -2248,6 +2294,78 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
     })();
 
   </script>
+
+
+<script>
+/* Boss round: droplet tab bar + anime dates-box opening (hooks only) */
+(function(){
+  try{
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function playBox(el){
+      if(!el || reduced) return;
+      el.classList.remove('rutab-box-opening');
+      void el.offsetWidth;
+      el.classList.add('rutab-box-opening');
+      setTimeout(function(){ el.classList.remove('rutab-box-opening'); }, 1000);
+    }
+    var nav = document.getElementById('rutab-bottom-nav');
+    if(nav){
+      var drop = nav.querySelector('.rutab-tab-drop');
+      var ripple = nav.querySelector('.rutab-tab-ripple');
+      var items = Array.prototype.slice.call(nav.querySelectorAll('[data-rutab-tab]'));
+      function moveDrop(item, animate){
+        if(!item || !drop) return;
+        var x = item.offsetLeft + item.offsetWidth/2;
+        nav.style.setProperty('--rutab-drop-x', x + 'px');
+        if(ripple) ripple.style.setProperty('--rutab-drop-x', x + 'px');
+        drop.style.setProperty('--rutab-drop-x', x + 'px');
+        if(animate && !reduced){
+          drop.classList.remove('rutab-drop-hop'); void drop.offsetWidth; drop.classList.add('rutab-drop-hop');
+          if(ripple){ ripple.classList.remove('rutab-ripple-go'); void ripple.offsetWidth; ripple.classList.add('rutab-ripple-go'); }
+          nav.classList.remove('rutab-bar-dip'); void nav.offsetWidth; nav.classList.add('rutab-bar-dip');
+        }
+      }
+      function setActive(item, animate){
+        items.forEach(function(it){ it.classList.toggle('rutab-tab-active', it===item); });
+        moveDrop(item, animate);
+      }
+      items.forEach(function(item){
+        item.addEventListener('click', function(){ setActive(item, true); });
+      });
+      var home = nav.querySelector('[data-rutab-tab="home"]');
+      if(home) setActive(home, false);
+      window.addEventListener('resize', function(){
+        var act = nav.querySelector('.rutab-tab-active');
+        if(act) moveDrop(act, false);
+      });
+      var cartBtn = document.getElementById('mobile-nav-cart-btn');
+      if(cartBtn) cartBtn.addEventListener('click', function(){
+        var f = document.getElementById('checkout-form');
+        if(f) playBox(f);
+      });
+    }
+    var loginModal = document.getElementById('rutab-login-modal');
+    if(loginModal && window.MutationObserver){
+      new MutationObserver(function(){
+        if(loginModal.classList.contains('open')){
+          var box = loginModal.querySelector('.rutab-modal-box');
+          playBox(box || loginModal);
+        }
+      }).observe(loginModal, {attributes:true, attributeFilter:['class']});
+    }
+    var cartDrawer = document.getElementById('cart-drawer');
+    if(cartDrawer && window.MutationObserver){
+      new MutationObserver(function(){
+        if(cartDrawer.open){
+          var f = document.getElementById('checkout-form');
+          if(f) playBox(f);
+        }
+      }).observe(cartDrawer, {attributes:true, attributeFilter:['open']});
+    }
+    window.__rutabPlayBox = playBox;
+  }catch(e){}
+})();
+</script>
 
 </body>
 </html>
