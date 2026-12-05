@@ -208,7 +208,7 @@
       .pb-section { padding-bottom: 32px; }
       .min-h-screen > div:first-child p { font-size: 11px; line-height: 15px; }
       header > div:first-child { padding-top: 8px; padding-bottom: 8px; }
-      #hero-slides, .hero-slide { min-height: 296px; }
+      #hero-slides, .hero-slide { min-height: 0; }
       .hero-content { padding: 18px 18px 46px; gap: 8px; }
       .hero-content h1, .hero-content h2 { font-size: 24px; line-height: 32px; }
       .hero-content p { font-size: 13px; line-height: 19px; }
@@ -254,19 +254,23 @@
 .hero-content{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .hero-content h1,.hero-content h2,.hero-content p{text-shadow:0 2px 12px rgba(0,0,0,.65)!important}
 /* 4. Offer card ON slider */
-#rutab-offer-on-slider{position:absolute;right:14px;top:14px;z-index:20;max-width:250px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(201,162,75,.65);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(18,61,43,.25);animation:rutab-floaty 3.2s ease-in-out infinite}
+#rutab-offer-on-slider{position:absolute;right:12px;top:12px;z-index:20;max-width:190px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(201,162,75,.65);border-radius:13px;padding:9px 11px;box-shadow:0 8px 24px rgba(18,61,43,.22);animation:rutab-floaty 3.2s ease-in-out infinite}
 #rutab-offer-on-slider b{color:#123D2B}
-#rutab-offer-on-slider .r-oos-price{color:#8A4B1F;font-weight:800;font-size:18px}
-@media(max-width:639px){#rutab-offer-on-slider{right:8px;top:8px;max-width:180px;padding:8px 10px;font-size:12px}}
+#rutab-offer-on-slider .r-oos-price{color:#8A4B1F;font-weight:800;font-size:14px}
+#rutab-offer-on-slider .r-oos-count{margin-top:5px;font-size:11px;font-weight:700;color:#B3261E}
+@media(max-width:639px){#rutab-offer-on-slider{right:8px;top:8px;max-width:150px;padding:7px 9px;font-size:11px;border-radius:11px}}
 @keyframes rutab-floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-/* 5. Big countdown with picture */
-#rutab-big-count{max-width:72rem;margin:14px auto 0;padding:0 16px}
-.rbc-card{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:linear-gradient(120deg,rgba(18,61,43,.96),rgba(30,107,78,.92));border:1px solid rgba(201,162,75,.55);border-radius:20px;padding:18px;color:#F8F5EC;box-shadow:0 14px 36px rgba(18,61,43,.25)}
-.rbc-card img{width:170px;height:130px;object-fit:cover;border-radius:14px;border:2px solid rgba(201,162,75,.7)}
-@media(max-width:639px){.rbc-card img{width:100%;height:150px}}
-.rbc-boxes{display:flex;gap:10px;flex-wrap:wrap}
-.rbc-boxes span{background:#F8F5EC;color:#123D2B;border-radius:14px;padding:12px 14px;text-align:center;min-width:72px;font-weight:800;font-size:28px;line-height:1;box-shadow:inset 0 -3px 0 rgba(201,162,75,.6)}
-.rbc-boxes small{display:block;font-weight:600;font-size:12px;margin-top:5px;color:#1E6B4E}
+/* 5. Big countdown REMOVED per Boss correction 2026-12-06 — only the small slider offer card remains */
+/* Mobile gap fix: no huge blank space below slider */
+#hero-slides{padding-bottom:0!important}
+@media(max-width:639px){
+  #hero-slides{aspect-ratio:16/9!important;min-height:0!important;max-height:230px!important;height:auto!important}
+  .hero-slide{min-height:0!important}
+  section[aria-label="প্রচারণামূলক ব্যানার"]{margin-bottom:0!important;padding-bottom:0!important}
+  #categories{padding-top:18px!important}
+  #rutab-date-anim{margin-top:12px!important}
+  #rutab-voucher-strip,#rutab-flash-sec,#rutab-recent-sec,#rutab-shopinfo-sec{margin-top:12px!important}
+}
 /* 2. Palm scene premium */
 #rutab-date-anim{background:linear-gradient(180deg,#DFF3E4 0%,#F8F5EC 55%,#FFF7E0 100%)!important;border-radius:20px!important;padding:18px!important;box-shadow:0 12px 32px rgba(18,61,43,.14)}
 .rutab-scene-sun{position:absolute;top:14px;right:20px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#FFE9A8,#C9A24B);box-shadow:0 0 24px rgba(201,162,75,.7);animation:rutab-floaty 4s ease-in-out infinite}
@@ -1371,28 +1375,18 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
 
       function renderOffer() {
         var old = $('rutab-offer-sec'); if (old) old.remove();
-        if (!sysOn('offer') || !db.offer || !db.offer.on) return;
-        var heroSec = document.querySelector('section[aria-label="প্রচারণামূলক ব্যানার"]');
-        if (!heroSec) return;
-        var p = prodById(db.offer.productId);
-        var sec = document.createElement('section');
-        sec.id = 'rutab-offer-sec'; sec.className = 'max-w-6xl mx-auto px-page-margin md:px-gutter-lg pt-gutter-md w-full';
-        sec.innerHTML = '<div class="rutab-offer rutab-reveal"><div style="flex:1;min-width:220px">' +
-          '<span class="rutab-badge" style="background:#C9A24B;color:#123D2B">বিশেষ অফার</span>' +
-          '<h2 style="margin:8px 0 4px;font-size:24px">' + esc(db.offer.title) + '</h2><p style="margin:0;line-height:1.5">' + esc(db.offer.text) + '</p>' +
-          (p ? '<p style="margin:8px 0 0"><b>' + esc(p.name) + '</b>' + (prodPrice(p, 0) != null ? ' — ' + money(prodPrice(p, 0)) : '') + '</p>' : '') +
-          '</div><div><div class="rutab-count" id="rutab-count"></div>' +
-          (p ? '<button type="button" class="rutab-btn rutab-btn-gold" style="margin-top:10px" data-offer-buy="' + esc(p.id) + '">এখনই কিনুন</button>' : '') + '</div></div>';
-        heroSec.parentNode.insertBefore(sec, heroSec.nextSibling);
-        var buy = sec.querySelector('[data-offer-buy]');
-        if (buy) buy.onclick = function () { openProduct(buy.getAttribute('data-offer-buy')); };
-        tickCountdown();
+        var oldBig = $('rutab-big-count'); if (oldBig) oldBig.remove();
+        /* Boss correction 2026-12-06: no big offer section below hero — only the small slider card (renderFixOffer). */
       }
       function tickCountdown() {
-        var el = $('rutab-count'); if (!el || !db.offer) return;
-        var diff = Math.max(0, (db.offer.endsAt || 0) - Date.now());
-        var d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
-        el.innerHTML = '<span>' + d + '<small>দিন</small></span><span>' + h + '<small>ঘণ্টা</small></span><span>' + m + '<small>মিনিট</small></span><span>' + s + '<small>সেকেন্ড</small></span>';
+        var el = $('r-oos-count'); if (!el || !db.offer) return;
+        var diff = (db.offer.endsAt || 0) - Date.now();
+        if (!db.offer.endsAt || diff <= 0) { el.textContent = ''; el.style.display = 'none'; return; }
+        el.style.display = '';
+        var d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60, sec = Math.floor(diff / 1000) % 60;
+        function bn(n){return String(n).replace(/[0-9]/g,function(c){return '০১২৩৪৫৬৭৮৯'[+c]})}
+        function pad(n){return (n<10?'0':'')+n}
+        el.textContent = '⏰ বাকি: ' + bn(d) + ' দিন ' + bn(pad(h)) + ':' + bn(pad(m)) + ':' + bn(pad(sec));
       }
       setInterval(tickCountdown, 1000);
 
@@ -1883,15 +1877,15 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
       function adminOffer(tb) {
         var o = db.offer;
         var ends = o.endsAt ? new Date(o.endsAt).toISOString().slice(0, 16) : '';
-        tb.innerHTML = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">বিশেষ অফার কার্ড</h3>' +
+        tb.innerHTML = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">স্লাইডারের ছোট অফার কার্ড</h3><p class="rutab-note" style="margin:0 0 10px">অফার শুধু স্লাইডারের উপর ছোট কার্ডে দেখাবে — হিরোর নিচে বড় অফার সেকশন নেই।</p>' +
           '<div class="rutab-row"><span><b>অফার দেখান</b></span><label class="rutab-switch"><input type="checkbox" id="ao-on"' + (o.on ? ' checked' : '') + ' /><i></i></label></div>' +
           field('অফারের শিরোনাম', 'ao-title', o.title) + areaField('অফারের লেখা', 'ao-text', o.text, 2) +
           '<label class="rutab-label">অফারের পণ্য</label><select id="ao-prod" class="rutab-input">' + db.products.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === o.productId ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>' +
-          '<label class="rutab-label">কাউন্টডাউন শেষের সময়</label><input id="ao-ends" type="datetime-local" class="rutab-input" value="' + ends + '" />' +
+          '<label class="rutab-label">ছোট কার্ডের কাউন্টডাউন শেষের সময়</label><input id="ao-ends" type="datetime-local" class="rutab-input" value="' + ends + '" />' +
           '<button type="button" class="rutab-btn rutab-btn-green" id="ao-save" style="margin-top:12px">সেভ করুন</button></div>';
         $('ao-save').onclick = function () {
-          db.offer = { on: $('ao-on').checked, title: val('ao-title'), text: val('ao-text'), productId: val('ao-prod'), endsAt: val('ao-ends') ? new Date(val('ao-ends')).getTime() : Date.now() + 86400000, image: '' };
-          saveDB(); toast('অফার সেভ হয়েছে'); renderOffer();
+          db.offer = { on: $('ao-on').checked, title: val('ao-title'), text: val('ao-text'), productId: val('ao-prod'), endsAt: val('ao-ends') ? new Date(val('ao-ends')).getTime() : Date.now() + 86400000, image: '', onSlider: (o.onSlider !== false), sliderText: o.sliderText || '' };
+          saveDB(); toast('অফার সেভ হয়েছে'); renderOffer(); if (typeof renderFixOffer === 'function') renderFixOffer();
         };
       }
       function adminOrders(tb) {
@@ -2036,7 +2030,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           switchHtml('notification', 'নোটিফিকেশন সার্ভিস', 'OneSignal পুশ + বেল') +
           switchHtml('assistant', 'চ্যাট অ্যাসিস্ট্যান্ট', 'অটো রিপ্লাই সহকারী') +
           switchHtml('courier', 'কুরিয়ার', 'Steadfast / ম্যানুয়াল') +
-          switchHtml('offer', 'অফার কার্ড', 'বিশেষ অফার + কাউন্টডাউন') +
+          switchHtml('offer', 'অফার কার্ড', 'স্লাইডারের ছোট অফার কার্ড') +
           switchHtml('appInstall', 'অ্যাপ ইনস্টল ব্যানার', 'PWA / APK ডাউনলোড') +
           switchHtml('reviews', 'রিভিউ', 'পণ্যের রিভিউ/রেটিং') +
           switchHtml('wishlist', 'উইশলিস্ট', 'পছন্দের তালিকা') +
@@ -2372,45 +2366,26 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
         saveDB();
       }catch(e){}
       function fixHeroSection(){return document.querySelector('section[aria-label="প্রচারণামূলক ব্যানার"]')}
-      function tickBigCount(){
-        var el=$('rutab-big-count-boxes'); if(!el||!db.offer)return;
-        var diff=Math.max(0,(db.offer.endsAt||0)-Date.now());
-        if(diff<=0){var sec=$('rutab-big-count'); if(sec)sec.remove(); return}
-        var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,sec2=Math.floor(diff/1000)%60;
-        el.innerHTML='<span>'+bnNum(d)+'<small>দিন</small></span><span>'+bnNum(h)+'<small>ঘণ্টা</small></span><span>'+bnNum(m)+'<small>মিনিট</small></span><span>'+bnNum(sec2)+'<small>সেকেন্ড</small></span>';
-      }
-      setInterval(tickBigCount,1000);
       function renderFixOffer(){
         try{
           var hero=fixHeroSection(); if(!hero)return;
           var old=$('rutab-offer-on-slider'); if(old)old.remove();
           var oldBig=$('rutab-big-count'); if(oldBig)oldBig.remove();
+          var oldSec=$('rutab-offer-sec'); if(oldSec)oldSec.remove();
           if(!sysOn('offer')||!db.offer||!db.offer.on)return;
+          if(db.offer.onSlider===false)return;
           var pr=prodById(db.offer.productId);
           var price=pr?prodPrice(pr,0):null;
-          if(db.offer.onSlider!==false){
-            var card=document.createElement('div'); card.id='rutab-offer-on-slider';
-            card.innerHTML='<span style="background:#B3261E;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800">বিশেষ অফার</span>'
-              +'<div style="margin-top:7px"><b>'+esc(db.offer.title||'বিশেষ অফার')+'</b></div>'
-              +'<div style="font-size:12px;line-height:1.45;color:#3d3a2e">'+esc(db.offer.sliderText||db.offer.text||'')+'</div>'
-              +(pr?'<div style="margin-top:5px">'+esc(pr.name)+(price!=null?' <span class="r-oos-price">'+money(price)+'</span>':'')+'</div><button type="button" class="rutab-btn rutab-btn-gold" style="margin-top:8px;padding:7px 12px;min-height:34px" id="r-oos-buy">এখনই কিনুন</button>':'');
-            var wrap=hero.querySelector('.relative')||hero; wrap.style.position='relative'; wrap.appendChild(card);
-            var b=$('r-oos-buy'); if(b&&pr)b.onclick=function(){openProduct(pr.id)};
-          }
-          var ends=db.offer.endsAt||0;
-          if(ends&&ends>Date.now()){
-            var img=(db.offer.image)||(pr&&pr.images&&pr.images[0])||'';
-            var sec=document.createElement('section'); sec.id='rutab-big-count';
-            sec.innerHTML='<div class="rbc-card rutab-reveal">'
-              +(img?'<img src="'+esc(img)+'" alt="" />':'')
-              +'<div style="flex:1;min-width:230px"><span style="background:#C9A24B;color:#123D2B;border-radius:999px;padding:4px 12px;font-weight:800;font-size:12px">⏰ অফার শেষ হতে বাকি</span>'
-              +'<h2 style="margin:9px 0 4px;font-size:25px;color:#F8F5EC">'+esc(db.offer.title||'বিশেষ অফার')+'</h2>'
-              +'<p style="margin:0;line-height:1.55;color:#F8F5EC">'+esc(db.offer.text||'')+'</p>'
-              +(pr?'<p style="margin:7px 0 0"><b>'+esc(pr.name)+'</b>'+(price!=null?' — '+money(price):'')+'</p>':'')
-              +'</div><div class="rbc-boxes" id="rutab-big-count-boxes"></div></div>';
-            hero.parentNode.insertBefore(sec,hero.nextSibling);
-            tickBigCount();
-          }
+          var card=document.createElement('div'); card.id='rutab-offer-on-slider';
+          card.innerHTML='<span style="background:#B3261E;color:#fff;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800">বিশেষ অফার</span>'
+            +'<div style="margin-top:5px;font-size:13px;line-height:1.3"><b>'+esc(db.offer.title||'বিশেষ অফার')+'</b></div>'
+            +'<div style="font-size:11px;line-height:1.4;color:#3d3a2e">'+esc(db.offer.sliderText||db.offer.text||'')+'</div>'
+            +(pr?'<div style="margin-top:4px;font-size:12px">'+esc(pr.name)+(price!=null?' <span class="r-oos-price">'+money(price)+'</span>':'')+'</div>':'')
+            +'<div class="r-oos-count" id="r-oos-count"></div>'
+            +(pr?'<button type="button" class="rutab-btn rutab-btn-gold" style="margin-top:6px;padding:5px 10px;min-height:30px;font-size:12px" id="r-oos-buy">এখনই কিনুন</button>':'');
+          var wrap=hero.querySelector('.relative')||hero; wrap.style.position='relative'; wrap.appendChild(card);
+          var b=$('r-oos-buy'); if(b&&pr)b.onclick=function(){openProduct(pr.id)};
+          tickCountdown();
         }catch(e){}
       }
       function renderFlash(){
@@ -2485,7 +2460,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           });
         }catch(e){}
       }
-      function fixRenders(){ renderFixOffer(); renderFlash(); renderVoucher(); renderRecent(); renderShopInfo(); enhanceCards(); }
+      function fixRenders(){ renderFixOffer(); renderFlash(); renderVoucher(); renderRecent(); renderShopInfo(); enhanceCards(); if(typeof observeReveals==='function')observeReveals(); }
       try{
         var _origRenderAll=renderAll;
         renderAll=function(){ _origRenderAll(); fixRenders(); };
@@ -2556,7 +2531,6 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           card.innerHTML='<h3 style="color:#123D2B;margin-top:0">🆕 নতুন ফিচার সেটিংস (Daraz-স্টাইল)</h3>'
            +'<label class="rutab-label">স্লাইডারের উপর অফার কার্ড</label><label class="rutab-switch"><input type="checkbox" id="fx-onslider" '+(db.offer&&db.offer.onSlider!==false?'checked':'')+'><i></i></label>'
            +'<label class="rutab-label">স্লাইডার অফারের লেখা</label><input class="rutab-input" id="fx-slider-text" value="'+esc((db.offer&&db.offer.sliderText)||'')+'">'
-           +'<label class="rutab-label">বড় কাউন্টডাউনের ছবির লিংক (খালি থাকলে অফার পণ্যের ছবি)</label><input class="rutab-input" id="fx-offer-img" value="'+esc((db.offer&&db.offer.image)||'')+'">'
            +'<label class="rutab-label">ভাউচার স্ট্রিপের লেখা</label><input class="rutab-input" id="fx-voucher" value="'+esc((db.settings&&db.settings.voucherText)||'')+'" placeholder="যেমন: প্রথম অর্ডারে ছাড়!">'
            +'<label class="rutab-label">দোকানের রেটিং (খালি থাকলে দেখাবে না)</label><input class="rutab-input" id="fx-shop-rating" value="'+esc((db.settings&&db.settings.shopRating)||'')+'" placeholder="যেমন: 4.8">'
            +'<label class="rutab-label">উত্তর দেওয়ার হার</label><input class="rutab-input" id="fx-shop-resp" value="'+esc((db.settings&&db.settings.shopResponse)||'')+'" placeholder="যেমন: ৯৫%">'
@@ -2567,7 +2541,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           body.appendChild(card);
           $('fx-save').onclick=function(){
             db.offer=db.offer||{}; db.settings=db.settings||{};
-            db.offer.onSlider=$('fx-onslider').checked; db.offer.sliderText=$('fx-slider-text').value; db.offer.image=$('fx-offer-img').value;
+            db.offer.onSlider=$('fx-onslider').checked; db.offer.sliderText=$('fx-slider-text').value;
             db.settings.voucherText=$('fx-voucher').value; db.settings.shopRating=$('fx-shop-rating').value; db.settings.shopResponse=$('fx-shop-resp').value; db.settings.shopFollowers=$('fx-shop-fol').value;
             var sv=$('fx-sold').value; if(state.editingPid&&sv!==''){var pp=prodById(state.editingPid); if(pp)pp.sold=Number(sv)}
             saveDB(); toast('সেভ হয়েছে'); renderFixOffer(); renderVoucher(); renderShopInfo(); renderFlash(); renderProducts();
