@@ -105,17 +105,17 @@
     button:active, .rutab-btn:active, a.rutab-btn:active{transform:scale(.96)}
     button, .rutab-btn, a{transition:transform .15s ease,opacity .15s ease}
     .hero-slide{transition:opacity .6s ease}
-    @keyframes rutab-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-    @keyframes rutab-fall{0%{transform:translateY(-30px) rotate(0deg);opacity:0}12%{opacity:1}82%{opacity:1}100%{transform:translateY(92px) rotate(300deg);opacity:0}}
-    @keyframes rutab-bounce{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-16px) scale(.94,1.06)}55%{transform:translateY(0) scale(1.08,.9)}75%{transform:translateY(-7px) scale(.97,1.03)}}
-    @keyframes rutab-wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
-    @keyframes rutab-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-    #rutab-date-anim{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,rgba(248,245,236,.9),rgba(255,255,255,.75));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(201,162,75,.45);padding:14px 16px 10px;margin-top:14px}
-    .rutab-date-drop{position:absolute;top:6px;width:20px;height:28px;animation:rutab-fall 3.4s ease-in infinite}
-    .rutab-mascot{animation:rutab-bounce 1.6s ease-in-out infinite;transform-origin:50% 100%}
-    .rutab-basket{animation:rutab-wiggle 2.2s ease-in-out infinite;transform-origin:50% 100%}
-    .rutab-palm{animation:rutab-sway 4s ease-in-out infinite;transform-origin:50% 100%}
-    @media(prefers-reduced-motion:reduce){.rutab-reveal{opacity:1;transform:none;transition:none}.rutab-date-drop,.rutab-mascot,.rutab-basket,.rutab-palm{animation:none!important}}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    @media(prefers-reduced-motion:reduce){.rutab-reveal{opacity:1;transform:none;transition:none}}
 
     /* ===== YouTube-style search ===== */
     .yt-search{display:flex;align-items:center;background:rgba(255,255,255,.95);border:1px solid rgba(201,162,75,.55);border-radius:999px;overflow:hidden;box-shadow:0 4px 14px rgba(18,61,43,.14)}
@@ -144,45 +144,45 @@
     @media(min-width:768px){.rutab-cat-circle{width:112px;height:112px}}
 
   
-    /* === Boss round: dates-themed tab bar (Rutab own style, NOT water droplet) === */
+    /* === Uber-style bottom nav: clean tab taps (old dates-hop removed 2026-12-08) === */
     .rutab-tabbar{position:fixed!important;bottom:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.92)!important;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
     .rutab-tabbar .rutab-tab-grid{position:relative}
     .rutab-tab-item{position:relative;z-index:2;-webkit-tap-highlight-color:transparent}
     .rutab-tab-item .msvg{transition:transform .25s ease}
     .rutab-tab-item.rutab-tab-active{color:#123D2B!important}
-    .rutab-tab-item.rutab-tab-active .msvg{animation:rutab-tab-pop .45s ease}
-    .rutab-tab-date{position:absolute;top:-12px;left:0;width:24px;height:30px;margin-left:-12px;z-index:3;pointer-events:none;transform:translateX(var(--rutab-date-x,40px));transition:transform .42s cubic-bezier(.34,1.35,.5,1);transform-origin:50% 100%;background:linear-gradient(160deg,#C98A4B 0%,#8A4B1F 55%,#6E3A17 100%);border:2px solid #C9A24B;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;box-shadow:0 6px 12px rgba(110,58,23,.35),inset -4px -5px 7px rgba(0,0,0,.22),inset 3px 4px 6px rgba(255,220,160,.45)}
-    .rutab-tab-date:before{content:"";position:absolute;top:-7px;left:50%;width:3px;height:8px;margin-left:-1.5px;background:#1E6B4E;border-radius:3px;transform:rotate(14deg);transform-origin:50% 100%}
-    .rutab-tab-date:after{content:"";position:absolute;top:-9px;left:58%;width:11px;height:6px;background:#2E7D52;border-radius:0 90% 0 90%;transform:rotate(-18deg)}
-    .rutab-tab-date.rutab-date-hop{animation:rutab-date-hop .5s ease}
-    .rutab-tab-spark{position:absolute;top:-16px;left:0;margin-left:8px;font-size:12px;line-height:1;color:#C9A24B;opacity:0;pointer-events:none;z-index:3;transform:translateX(var(--rutab-date-x,40px)) scale(.4)}
-    .rutab-tab-spark.rutab-spark-go{animation:rutab-spark-puff .5s ease-out}
-    .rutab-tab-pill{position:absolute;bottom:5px;left:0;width:34px;height:4px;margin-left:-17px;border-radius:999px;background:linear-gradient(90deg,#C9A24B,#E5C877);box-shadow:0 2px 6px rgba(201,162,75,.5);pointer-events:none;z-index:1;transform:translateX(var(--rutab-date-x,40px));transition:transform .42s cubic-bezier(.34,1.2,.5,1)}
-    @keyframes rutab-tab-pop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.12)}60%{transform:translateY(1px) scale(.94)}100%{transform:translateY(0) scale(1)}}
-    @keyframes rutab-date-hop{0%{transform:translateX(var(--rutab-date-x,40px)) translateY(0) rotate(0deg) scale(1,1)}35%{transform:translateX(var(--rutab-date-x,40px)) translateY(-14px) rotate(-10deg) scale(.92,1.08)}60%{transform:translateX(var(--rutab-date-x,40px)) translateY(1px) rotate(5deg) scale(1.14,.82)}80%{transform:translateX(var(--rutab-date-x,40px)) translateY(-4px) rotate(-2deg) scale(.97,1.03)}100%{transform:translateX(var(--rutab-date-x,40px)) translateY(0) rotate(0deg) scale(1,1)}}
-    @keyframes rutab-spark-puff{0%{opacity:0;transform:translateX(var(--rutab-date-x,40px)) translateY(4px) scale(.4) rotate(0deg)}35%{opacity:1}100%{opacity:0;transform:translateX(var(--rutab-date-x,40px)) translateY(-12px) scale(1.25) rotate(45deg)}}
+
+
+
+
+
+
+
+
+    
+    
+    
     /* === Boss round: anime dates-box opening (login + order) === */
     .rutab-datebox{width:120px;margin:2px auto 10px;position:relative;text-align:center}
     .rutab-datebox-lid{width:120px;height:26px;margin:0 auto;background:linear-gradient(180deg,#1E6B4E,#123D2B);border:2px solid #C9A24B;border-radius:10px 10px 4px 4px;transform-origin:8% 100%;position:relative;z-index:3}
     .rutab-datebox-body{width:104px;height:44px;margin:-2px auto 0;background:linear-gradient(180deg,#A85B24,#7A4A21);border:2px solid #C9A24B;border-top:none;border-radius:4px 4px 12px 12px;position:relative;z-index:2}
-    .rutab-datebox-date{position:absolute;top:-8px;width:16px;height:22px;border-radius:50%;background:#8A4B1F;border:1.5px solid #C9A24B;z-index:2;opacity:0}
+    .rutab-datebox-date{position:absolute;top:-8px;width:16px;height:22px;border-radius:50%;background:#8A4B1F;border:1.5px solid #C9A24B;z-index:2;opacity:1;transform:translateY(-8px)}
     .rutab-datebox-date.d1{left:28px}.rutab-datebox-date.d2{left:52px;background:#A85B24}.rutab-datebox-date.d3{left:76px}
     .rutab-datebox-spark{position:absolute;top:-14px;font-size:13px;color:#C9A24B;opacity:0;z-index:4}
     .rutab-datebox-spark.s1{left:16px}.rutab-datebox-spark.s2{right:16px}.rutab-datebox-spark.s3{left:54px;top:-20px}
-    .rutab-box-opening .rutab-datebox-lid{animation:rutab-lid-open .55s ease forwards}
-    .rutab-box-opening .rutab-datebox-date{animation:rutab-date-pop .6s ease forwards}
-    .rutab-box-opening .rutab-datebox-date.d2{animation-delay:.08s}
-    .rutab-box-opening .rutab-datebox-date.d3{animation-delay:.16s}
-    .rutab-box-opening .rutab-datebox-spark{animation:rutab-spark .7s ease forwards}
-    .rutab-box-opening .rutab-datebox-spark.s2{animation-delay:.1s}
-    .rutab-box-opening .rutab-datebox-spark.s3{animation-delay:.18s}
+
+
+
+
+
+
+
     .rutab-box-form{opacity:1}
-    .rutab-box-opening .rutab-box-form{animation:rutab-form-rise .55s ease .15s both}
-    @keyframes rutab-lid-open{0%{transform:rotate(0deg) translateY(0)}100%{transform:rotate(-38deg) translate(-10px,-12px)}}
-    @keyframes rutab-date-pop{0%{opacity:0;transform:translateY(8px) scale(.6)}55%{opacity:1;transform:translateY(-14px) scale(1.08)}100%{opacity:1;transform:translateY(-8px) scale(1)}}
-    @keyframes rutab-spark{0%{opacity:0;transform:scale(.4) rotate(0deg)}40%{opacity:1}100%{opacity:0;transform:scale(1.3) translateY(-10px) rotate(40deg)}}
-    @keyframes rutab-form-rise{0%{opacity:0;transform:translateY(16px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
-    @media(prefers-reduced-motion:reduce){.rutab-tab-item.rutab-tab-active .msvg,.rutab-tab-date.rutab-date-hop,.rutab-tab-spark.rutab-spark-go,.rutab-box-opening .rutab-datebox-lid,.rutab-box-opening .rutab-datebox-date,.rutab-box-opening .rutab-datebox-spark,.rutab-box-opening .rutab-box-form{animation:none!important}.rutab-tab-date,.rutab-tab-pill{transition:none}}
+
+    
+    
+    
+    
+
 
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -254,12 +254,12 @@
 .hero-content{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .hero-content h1,.hero-content h2,.hero-content p{text-shadow:0 2px 12px rgba(0,0,0,.65)!important}
 /* 4. Offer card ON slider */
-#rutab-offer-on-slider{position:absolute;right:12px;top:12px;z-index:20;max-width:190px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(201,162,75,.65);border-radius:13px;padding:9px 11px;box-shadow:0 8px 24px rgba(18,61,43,.22);animation:rutab-floaty 3.2s ease-in-out infinite}
+#rutab-offer-on-slider{position:absolute;right:12px;top:12px;z-index:20;max-width:190px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(201,162,75,.65);border-radius:13px;padding:9px 11px;box-shadow:0 8px 24px rgba(18,61,43,.22)}
 #rutab-offer-on-slider b{color:#123D2B}
 #rutab-offer-on-slider .r-oos-price{color:#8A4B1F;font-weight:800;font-size:14px}
 #rutab-offer-on-slider .r-oos-count{margin-top:5px;font-size:11px;font-weight:700;color:#B3261E}
 @media(max-width:639px){#rutab-offer-on-slider{right:8px;top:8px;max-width:150px;padding:7px 9px;font-size:11px;border-radius:11px}}
-@keyframes rutab-floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
 /* 5. Big countdown REMOVED per Boss correction 2026-12-06 — only the small slider offer card remains */
 /* Mobile gap fix: no huge blank space below slider */
 #hero-slides{padding-bottom:0!important}
@@ -268,15 +268,15 @@
   .hero-slide{min-height:0!important}
   section[aria-label="প্রচারণামূলক ব্যানার"]{margin-bottom:0!important;padding-bottom:0!important}
   #categories{padding-top:18px!important}
-  #rutab-date-anim{margin-top:12px!important}
+  
   #rutab-voucher-strip,#rutab-flash-sec,#rutab-recent-sec,#rutab-shopinfo-sec{margin-top:12px!important}
 }
 /* 2. Palm scene premium */
-#rutab-date-anim{background:linear-gradient(180deg,#DFF3E4 0%,#F8F5EC 55%,#FFF7E0 100%)!important;border-radius:20px!important;padding:18px!important;box-shadow:0 12px 32px rgba(18,61,43,.14)}
-.rutab-scene-sun{position:absolute;top:14px;right:20px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#FFE9A8,#C9A24B);box-shadow:0 0 24px rgba(201,162,75,.7);animation:rutab-floaty 4s ease-in-out infinite}
-.rutab-scene-ground{height:10px;border-radius:999px;background:linear-gradient(90deg,#1E6B4E,#C9A24B);opacity:.5;margin-top:8px}
-.rutab-sparkle{position:absolute;color:#C9A24B;animation:rutab-twinkle 1.8s ease-in-out infinite}
-@keyframes rutab-twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+
+
+
+
+
 /* 6. Login dates box clear + labelled */
 .rutab-datebox{width:170px!important;margin:6px auto 12px!important}
 .rutab-datebox-lid{width:170px!important;height:38px!important;display:flex;align-items:center;justify-content:center;color:#F8F5EC;font-weight:800;font-size:16px;letter-spacing:.5px}
@@ -308,10 +308,107 @@
 /* 8. Polish */
 .rutab-reveal{transition:opacity .6s ease,transform .6s ease}
 button:active,.rutab-btn:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){#rutab-offer-on-slider,.rutab-scene-sun,.rutab-sparkle{animation:none!important}}
+
 </style>
+  <style>
+/* ===== Uber-style restyle 2026-12-08: clean restaurant motion only ===== */
+:root{--rutab-green:#123D2B;--rutab-green2:#1E6B4E;--rutab-gold:#C9A24B;--rutab-gold2:#E5C877}
+/* Splash */
+#rutab-splash{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(600px 400px at 50% 30%,#0E4D31,#062A1B 70%);transition:opacity .55s ease,visibility 0s .55s}
+#rutab-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.rutab-splash-logo{font-size:clamp(56px,12vw,88px);font-weight:800;letter-spacing:-2px;color:#F8F5EC;animation:rutab-splash-in .8s cubic-bezier(.34,1.4,.5,1) both}
+.rutab-splash-logo em{font-style:normal;color:var(--rutab-gold2)}
+.rutab-splash-sub{color:var(--rutab-gold2);font-size:13px;font-weight:800;letter-spacing:5px;animation:rutab-splash-in .8s cubic-bezier(.34,1.4,.5,1) .15s both}
+.rutab-splash-tag{color:#BFD8C6;font-size:14px;animation:rutab-splash-in .8s ease .28s both}
+@keyframes rutab-splash-in{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+/* Dark premium hero (deep green + gold, Rutab identity) */
+.rutab-darkhero{position:relative;max-width:72rem;margin:14px auto 0;padding:0 16px}
+.rutab-darkhero-inner{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#062A1B 0%,#0B3D27 60%,#123D2B 100%);padding:26px 22px;color:#F8F5EC;box-shadow:0 18px 44px rgba(18,61,43,.35);animation:rutab-hero-in .7s cubic-bezier(.3,.8,.3,1) both}
+.rutab-darkhero-inner:before{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.35),transparent 70%)}
+@keyframes rutab-hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rutab-darkhero h1{position:relative;margin:0;font-size:clamp(28px,6vw,44px);line-height:1.2;font-weight:800}
+.rutab-darkhero h1 span{color:var(--rutab-gold2)}
+.rutab-darkhero-sub{position:relative;margin:10px 0 0;color:#CFE3D6;line-height:1.6;max-width:520px}
+.rutab-hero-search{position:relative;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);border-radius:999px;padding:10px 16px;margin-top:16px;max-width:430px;transition:max-width .45s ease,box-shadow .3s ease}
+.rutab-hero-search:focus-within{max-width:540px;box-shadow:0 0 0 3px rgba(201,162,75,.55)}
+.rutab-hero-search input{flex:1;border:0;outline:0;background:transparent;font-size:15px;color:#123D2B;min-width:0}
+.rutab-darkhero-pin{position:relative;margin:14px 0 0;font-size:13px;font-weight:700;color:#E5C877;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rutab-pin{display:inline-block;animation:rutab-pin-drop .6s cubic-bezier(.34,1.4,.5,1) .35s both}
+@keyframes rutab-pin-drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.rutab-darkhero-cta{position:relative;display:inline-block;margin-top:16px;background:#C9A24B;color:#123D2B;font-weight:800;padding:11px 20px;border-radius:999px;text-decoration:none}
+.rutab-darkhero-cta:hover{background:#E5C877}
+/* ONE subtle floating dates element */
+.rutab-hero-float{position:absolute;right:26px;top:50%;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1E6B4E,#062A1B 75%);border:3px solid rgba(201,162,75,.8);box-shadow:0 16px 34px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;gap:5px;animation:rutab-hero-float 6s ease-in-out infinite}
+.rutab-hero-date{width:24px;height:34px;border-radius:50%;background:linear-gradient(160deg,#C98A4B,#8A4B1F 60%,#6E3A17);border:2px solid #E5C877;flex:none}
+.rutab-hero-date:nth-child(2){transform:translateY(-8px) rotate(-8deg);background:linear-gradient(160deg,#A85B24,#7A4A21 60%,#5C3410)}
+.rutab-hero-date:nth-child(3){transform:translateY(4px) rotate(10deg)}
+@keyframes rutab-hero-float{0%,100%{transform:translateY(-50%) translateY(0)}50%{transform:translateY(-50%) translateY(-7px)}}
+@media(max-width:639px){.rutab-hero-float{width:84px;height:84px;right:14px;top:20px;transform:none}.rutab-hero-date{width:18px;height:26px}@keyframes rutab-hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.rutab-darkhero h1{max-width:230px}}
+/* Category chips: Uber-style horizontal scroll row */
+[aria-label="ক্যাটাগরি ফিল্টার"]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;scroll-snap-type:x proximity}
+[aria-label="ক্যাটাগরি ফিল্টার"]::-webkit-scrollbar{display:none}
+.filter-chip{flex:none;scroll-snap-align:start;transition:transform .2s ease,background .2s ease,color .2s ease}
+.filter-chip:active{transform:scale(.95)}
+/* Product card image: subtle zoom on hover */
+.p-card-media img{transition:transform .45s ease}
+#product-grid>article:hover .p-card-media img{transform:scale(1.05)}
+/* Fly-to-cart ghost */
+.rutab-fly-ghost{position:fixed;z-index:500;pointer-events:none;object-fit:cover;border-radius:50%;box-shadow:0 12px 30px rgba(18,61,43,.4)}
+/* Cart bar */
+#rutab-cartbar{position:fixed;z-index:55;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom,0px) + 8px);display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#123D2B,#1E6B4E);color:#F8F5EC;border:1px solid rgba(201,162,75,.6);border-radius:16px;padding:10px 12px;box-shadow:0 14px 34px rgba(18,61,43,.4);animation:rutab-bar-in .45s cubic-bezier(.3,.9,.3,1.1) both}
+#rutab-cartbar[hidden]{display:none}
+@keyframes rutab-bar-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#rutab-cartbar.bump{animation:rutab-bar-bump .45s ease}
+@keyframes rutab-bar-bump{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1)}}
+#rutab-cartbar .rutab-cartbar-count{font-weight:800;white-space:nowrap}
+#rutab-cartbar #mobile-cart-badge{background:#C9A24B;color:#123D2B;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;font-weight:800}
+#rutab-cartbar .rutab-cartbar-total{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rutab-cartbar button{flex:none;background:#C9A24B;color:#123D2B;border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer}
+@media(min-width:768px){#rutab-cartbar{left:auto;right:20px;bottom:20px;min-width:340px}}
+body.rutab-has-cartbar .rutab-wa-float{bottom:140px!important}
+@media(min-width:768px){body.rutab-has-cartbar .rutab-wa-float{bottom:92px!important}}
+/* Clean dialog entrances (replace old box-opening animation) */
+#cart-drawer[open]{animation:rutab-drawer-in .38s cubic-bezier(.3,.8,.3,1) both}
+@keyframes rutab-drawer-in{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+#product-modal[open]{animation:rutab-modal-in .35s cubic-bezier(.3,.8,.3,1) both}
+@keyframes rutab-modal-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.rutab-modal.open .rutab-modal-box{animation:rutab-modal-in .35s cubic-bezier(.3,.8,.3,1) both}
+/* Rotating dates bowl in product modal */
+.rutab-bowl-wrap{width:min(250px,68vw)!important;height:min(250px,68vw)!important;max-height:none!important;border-radius:50%!important;margin:2px auto!important;flex:none;border:4px solid rgba(201,162,75,.85);box-shadow:0 14px 34px rgba(18,61,43,.25);animation:rutab-bowl-spin 30s linear infinite}
+@keyframes rutab-bowl-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.rutab-bowl-wrap img{width:100%!important;height:100%!important;object-fit:cover}
+/* Product modal tabs */
+.rutab-mtabs{display:flex;gap:4px;border-bottom:1px solid #eee7d6;margin-bottom:10px}
+.rutab-mtab{flex:1;border:0;background:none;padding:10px 4px;font-weight:800;color:#6b6455;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .2s ease,border-color .2s ease}
+.rutab-mtab.on{color:#123D2B;border-bottom-color:#C9A24B}
+.rutab-mpane[hidden]{display:none}
+/* Order tracking steps + live dot */
+.rutab-track-steps{display:flex;gap:0;margin-top:10px}
+.rutab-track-step{flex:1;text-align:center;font-size:12px;color:#6b6455;padding-top:24px;position:relative;animation:rutab-step-in .5s ease both}
+.rutab-track-step.done{color:#123D2B;font-weight:800}
+.rutab-track-step i{position:absolute;top:4px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:#ddd;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-style:normal}
+.rutab-track-step i.on{background:#1E6B4E}
+.rutab-track-step i.now{background:#C9A24B;animation:rutab-live-pulse 1.6s ease-in-out infinite}
+.rutab-track-step i.bad{background:#B3261E}
+@keyframes rutab-step-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rutab-track-prog{height:8px;background:#eee7d6;border-radius:999px;overflow:hidden;margin:12px 0}
+.rutab-track-prog i{display:block;height:100%;background:linear-gradient(90deg,#C9A24B,#1E6B4E);border-radius:999px;transition:width .8s ease}
+.rutab-live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1E6B4E;animation:rutab-live-pulse 1.6s ease-in-out infinite}
+@keyframes rutab-live-pulse{0%,100%{box-shadow:0 0 0 0 rgba(30,107,78,.45)}50%{box-shadow:0 0 0 6px rgba(30,107,78,0)}}
+#rutab-track-modal{border:0;border-radius:18px;padding:0;max-width:480px;width:92%}
+#rutab-track-modal::backdrop{background:rgba(18,61,43,.5)}
+/* Clean bottom-nav taps */
+#rutab-bottom-nav .rutab-tab-grid{grid-template-columns:repeat(5,1fr)!important}
+#rutab-bottom-nav .rutab-tab-item .msvg{transition:transform .25s cubic-bezier(.34,1.4,.5,1)}
+#rutab-bottom-nav .rutab-tab-item:active .msvg{transform:scale(.86)}
+#rutab-bottom-nav .rutab-tab-item.rutab-tab-active .msvg{transform:scale(1.14)}
+#rutab-bottom-nav .rutab-tab-item{transition:color .2s ease;font-size:11px}
+#rutab-bottom-nav .rutab-tab-item:before{content:"";position:absolute;top:0;left:50%;width:26px;height:3px;margin-left:-13px;border-radius:999px;background:#C9A24B;transform:scaleX(0);transition:transform .3s ease}
+#rutab-bottom-nav .rutab-tab-item.rutab-tab-active:before{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){#rutab-splash{display:none!important}.rutab-darkhero-inner,.rutab-hero-float,.rutab-pin,#rutab-cartbar,#product-modal[open],#cart-drawer[open],.rutab-modal.open .rutab-modal-box,.rutab-bowl-wrap,.rutab-track-step,.rutab-live-dot{animation:none!important}}
+  </style>
 </head>
-<body class="bg-warm-cream text-on-warm-cream font-body antialiased selection:bg-luxury-gold selection:text-on-luxury-gold">
+<body class="bg-warm-cream text-on-warm-cream font-body antialiased selection:bg-luxury-gold selection:text-on-luxury-gold"><div id="rutab-splash" role="presentation" aria-hidden="true"><div class="rutab-splash-logo">Rutab<em>.</em></div><div class="rutab-splash-sub">DRY FRUITS</div><div class="rutab-splash-tag">প্রিমিয়াম খেজুর ও বাদাম</div></div><noscript><style>#rutab-splash{display:none!important}</style></noscript>
   <div class="min-h-screen flex flex-col pb-20 md:pb-0">
 
     <!-- Top Announcement Strip -->
@@ -374,6 +471,17 @@ button:active,.rutab-btn:active{transform:scale(.97)}
     </header>
 
     <main id="home" class="flex-1">
+    <!-- Uber-style dark hero: deep green + gold, Rutab identity -->
+    <section class="rutab-darkhero" aria-label="রুতাব পরিচিতি">
+      <div class="rutab-darkhero-inner">
+        <h1>প্রিমিয়াম <span>খেজুর</span>,<br>এখন আপনার দরজায়</h1>
+        <p class="rutab-darkhero-sub">সুক্কারি • আজওয়া • মেডজুল — সেরা মানের খেজুর ও বাদাম, ক্যাশ অন ডেলিভারিতে।</p>
+        <div class="rutab-hero-search" role="search"><span aria-hidden="true">🔍</span><input id="rutab-hero-search" type="search" placeholder="খেজুর বা বাদাম খুঁজুন..." aria-label="পণ্য খুঁজুন"></div>
+        <p class="rutab-darkhero-pin"><span class="rutab-pin" aria-hidden="true">📍</span> ঢাকায় ১–২ দিন • সারা দেশে ২–৪ দিন • COD উপলব্ধ</p>
+        <a href="#products" class="rutab-darkhero-cta">এখনই অর্ডার করুন →</a>
+      </div>
+      <div class="rutab-hero-float" aria-hidden="true"><span class="rutab-hero-date"></span><span class="rutab-hero-date"></span><span class="rutab-hero-date"></span></div>
+    </section>
 
       <!-- 2. Hero Slider (2 Banners) -->
       <section aria-label="প্রচারণামূলক ব্যানার" class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg pt-gutter-md md:pt-gutter-lg w-full">
@@ -740,8 +848,7 @@ button:active,.rutab-btn:active{transform:scale(.97)}
 
     <!-- 8. Mobile Bottom Navigation -->
     <nav id="rutab-bottom-nav" aria-label="মোবাইল বটম নেভিগেশন" class="rutab-tabbar md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant shadow-lg">
-      <div class="rutab-tab-grid grid grid-cols-4 h-16">
-        <span class="rutab-tab-date" aria-hidden="true"></span><span class="rutab-tab-spark" aria-hidden="true">&#10022;</span><span class="rutab-tab-pill" aria-hidden="true"></span>
+      <div class="rutab-tab-grid grid grid-cols-5 h-16">
         <a href="#home" data-rutab-tab="home" class="rutab-tab-item rutab-tab-active flex flex-col items-center justify-center gap-0.5 text-deep-emerald">
           <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Zm320-350Z"/></svg>
           <span class="font-label text-label-sm">হোম</span>
@@ -750,11 +857,14 @@ button:active,.rutab-btn:active{transform:scale(.97)}
           <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M841-518v318q0 33-23.5 56.5T761-120H201q-33 0-56.5-23.5T121-200v-318q-23-21-35.5-54t-.5-72l42-136q8-26 28.5-43t47.5-17h556q27 0 47 16.5t29 43.5l42 136q12 39-.5 71T841-518Zm-272-42q27 0 41-18.5t11-41.5l-22-140h-78v148q0 21 14 36.5t34 15.5Zm-180 0q23 0 37.5-15.5T441-612v-148h-78l-22 140q-4 24 10.5 42t37.5 18Zm-178 0q18 0 31.5-13t16.5-33l22-154h-78l-40 134q-6 20 6.5 43t41.5 23Zm540 0q29 0 42-23t6-43l-42-134h-76l22 154q3 20 16.5 33t31.5 13ZM201-200h560v-282q-5 2-6.5 2H751q-27 0-47.5-9T663-518q-18 18-41 28t-49 10q-27 0-50.5-10T481-518q-17 18-39.5 28T393-480q-29 0-52.5-10T299-518q-21 21-41.5 29.5T211-480h-4.5q-2.5 0-5.5-2v282Zm560 0H201h560Z"/></svg>
           <span class="font-label text-label-sm">পণ্য</span>
         </a>
-        <button id="mobile-nav-cart-btn" data-rutab-tab="cart" type="button" class="rutab-tab-item relative flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
-          <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z"/></svg>
-          <span class="font-label text-label-sm">কার্ট</span>
-          <span id="mobile-cart-badge" class="absolute top-1.5 right-5 min-w-4 h-4 px-1 rounded-full bg-luxury-gold text-on-luxury-gold font-mono text-mono-sm flex items-center justify-center tabular-nums">0</span>
-        </button>
+        <a href="#rutab-track-sec" data-rutab-tab="orders" class="rutab-tab-item flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
+          <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><rect x="300" y="-800" width="360" height="600" rx="30" fill="none" stroke="currentColor" stroke-width="55"/><line x1="370" y1="-660" x2="590" y2="-660" stroke="currentColor" stroke-width="55" stroke-linecap="round"/><line x1="370" y1="-520" x2="590" y2="-520" stroke="currentColor" stroke-width="55" stroke-linecap="round"/><line x1="370" y1="-380" x2="520" y2="-380" stroke="currentColor" stroke-width="55" stroke-linecap="round"/></svg>
+          <span class="font-label text-label-sm">অর্ডার</span>
+        </a>
+        <a href="#rutab-deal-sec" data-rutab-tab="deals" class="rutab-tab-item flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
+          <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><polygon points="480,-800 578,-578 820,-560 640,-400 700,-160 480,-280 260,-160 320,-400 140,-560 382,-578" fill="currentColor"/></svg>
+          <span class="font-label text-label-sm">ডিলস</span>
+        </a>
         <button id="mobile-nav-profile-btn" data-rutab-tab="profile" type="button" class="rutab-tab-item flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-deep-emerald">
           <svg class="msvg text-title-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm-320 320v-80q0-33 23.5-56.5T240-320h480q33 0 56.5 23.5T800-240v80H160Zm80-80h480v-80H240v80Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Z"/></svg>
           <span class="font-label text-label-sm">প্রোফাইল</span>
@@ -762,8 +872,26 @@ button:active,.rutab-btn:active{transform:scale(.97)}
       </div>
     </nav>
 
+    <!-- Uber-style cart bar -->
+    <div id="rutab-cartbar" hidden role="status" aria-label="কার্ট">
+      <span class="rutab-cartbar-count">🛒 <span id="mobile-cart-badge">0</span>টি</span>
+      <span class="rutab-cartbar-total">পণ্যের মোট: <b id="cartbar-total">৳0</b></span>
+      <button type="button" id="rutab-cartbar-view">কার্ট দেখুন</button>
+    </div>
+
+    <!-- Uber-style order tracking view (Rutab RTB timeline, no rider) -->
+    <dialog id="rutab-track-modal" class="hidden" aria-labelledby="rutab-track-modal-title">
+      <div style="padding:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 id="rutab-track-modal-title" style="color:#123D2B;margin:0">অর্ডার ট্র্যাক করুন</h2>
+          <button type="button" id="rutab-track-modal-close" aria-label="বন্ধ করুন" style="border:0;background:#F8F5EC;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px">✕</button>
+        </div>
+        <div id="rutab-track-modal-body" style="margin-top:12px"></div>
+      </div>
+    </dialog>
+
     <!-- 8. Floating WhatsApp Button -->
-    <a href="https://wa.me/8801636032955" target="_blank" rel="noopener noreferrer" aria-label="হোয়াটসঅ্যাপে যোগাযোগ করুন" class="fixed bottom-20 md:bottom-6 right-4 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-forest-green text-on-forest-green shadow-lg hover:bg-deep-emerald transition-colors border-2 border-luxury-gold">
+    <a href="https://wa.me/8801636032955" target="_blank" rel="noopener noreferrer" aria-label="হোয়াটসঅ্যাপে যোগাযোগ করুন" class="rutab-wa-float fixed bottom-20 md:bottom-6 right-4 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-forest-green text-on-forest-green shadow-lg hover:bg-deep-emerald transition-colors border-2 border-luxury-gold">
       <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.8 14.1c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.74-.86.94-1.15.2-.29.4-.24.67-.14.27.1 1.73.82 2.02.96.29.15.49.22.56.34.07.12.07.7-.17 1.38z"></path>
       </svg>
@@ -839,7 +967,7 @@ button:active,.rutab-btn:active{transform:scale(.97)}
 
           <!-- Checkout Form -->
           <form id="checkout-form" class="rutab-box-form flex flex-col gap-gutter-sm pt-2 border-t border-outline-variant">
-            <div class="rutab-datebox" aria-hidden="true"><div class="rutab-datebox-lid"></div><span class="rutab-datebox-date d1"></span><span class="rutab-datebox-date d2"></span><span class="rutab-datebox-date d3"></span><span class="rutab-datebox-spark s1">✦</span><span class="rutab-datebox-spark s2">✦</span><span class="rutab-datebox-spark s3">✦</span><div class="rutab-datebox-body"></div></div>
+            <div class="rutab-datebox" aria-hidden="true"><div class="rutab-datebox-lid"></div><span class="rutab-datebox-date d1"></span><span class="rutab-datebox-date d2"></span><span class="rutab-datebox-date d3"></span><div class="rutab-datebox-body"></div></div>
             <h3 class="font-title text-title-lg text-on-surface">ডেলিভারি তথ্য দিন</h3>
 
             <div>
@@ -954,7 +1082,7 @@ button:active,.rutab-btn:active{transform:scale(.97)}
     <!-- Login gate modal -->
     <div id="rutab-login-modal" class="rutab-modal" aria-label="লগইন">
       <div class="rutab-modal-box" style="text-align:center">
-        <div class="rutab-datebox" aria-hidden="true"><div class="rutab-datebox-lid"></div><span class="rutab-datebox-date d1"></span><span class="rutab-datebox-date d2"></span><span class="rutab-datebox-date d3"></span><span class="rutab-datebox-spark s1">✦</span><span class="rutab-datebox-spark s2">✦</span><span class="rutab-datebox-spark s3">✦</span><div class="rutab-datebox-body"></div></div>
+        <div class="rutab-datebox" aria-hidden="true"><div class="rutab-datebox-lid"></div><span class="rutab-datebox-date d1"></span><span class="rutab-datebox-date d2"></span><span class="rutab-datebox-date d3"></span><div class="rutab-datebox-body"></div></div>
         <div class="rutab-box-form">
         <h2 style="color:#123D2B;margin-top:0">আগে লগইন করুন</h2>
         <p id="rutab-login-note" style="line-height:1.6">অর্ডার করতে আগে Google দিয়ে লগইন করুন।</p>
@@ -983,19 +1111,6 @@ button:active,.rutab-btn:active{transform:scale(.97)}
           <button type="button" id="rutab-generic-close" class="rutab-btn rutab-btn-ghost">বন্ধ করুন</button>
         </div>
         <div id="rutab-generic-body" style="margin-top:12px"></div>
-      </div>
-    </div>
-
-    <!-- Funny date animation (Admin ON/OFF: systems.dateAnim) -->
-    <div id="rutab-date-anim" aria-label="খেজুরের মজার অ্যানিমেশন" style="display:none">
-      <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap">
-        <svg class="rutab-palm" width="74" height="104" viewBox="0 0 74 104" aria-hidden="true"><path d="M34 104 C36 70 36 44 33 22 L41 22 C39 46 40 72 42 104 Z" fill="#7A4A21"/><path d="M37 24 C24 8 8 6 2 12 C14 14 26 20 34 28 Z M37 24 C50 8 66 6 72 12 C60 14 48 20 40 28 Z M37 22 C34 6 26 0 20 0 C28 6 33 14 35 24 Z M37 22 C40 6 48 0 54 0 C46 6 41 14 39 24 Z" fill="#1E6B4E"/><ellipse cx="31" cy="30" rx="5" ry="7" fill="#8A4B1F"/><ellipse cx="43" cy="30" rx="5" ry="7" fill="#A85B24"/></svg>
-        <div style="flex:1;min-width:200px;padding-bottom:8px">
-          <b style="color:#123D2B;font-size:18px">🌴 গাছ থেকে ঝুড়িতে!</b>
-          <p style="margin:4px 0 0;line-height:1.5">টাটকা খেজুর ঝরে পড়ছে — আপনার দোরগোড়ায় পৌঁছে যাবে!</p>
-        </div>
-        <svg class="rutab-mascot" width="58" height="78" viewBox="0 0 58 78" aria-hidden="true"><ellipse cx="29" cy="42" rx="22" ry="32" fill="#8A4B1F"/><ellipse cx="21" cy="30" rx="6" ry="10" fill="#C98A4B" opacity=".8"/><circle cx="22" cy="40" r="3" fill="#fff"/><circle cx="36" cy="40" r="3" fill="#fff"/><circle cx="22" cy="41" r="1.6" fill="#123D2B"/><circle cx="36" cy="41" r="1.6" fill="#123D2B"/><path d="M22 52 Q29 58 36 52" stroke="#F8F5EC" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M29 10 C26 4 20 2 16 4 C22 6 26 9 28 13 Z M29 10 C32 4 38 2 42 4 C36 6 32 9 30 13 Z" fill="#1E6B4E"/></svg>
-        <svg class="rutab-basket" width="86" height="58" viewBox="0 0 86 58" aria-hidden="true"><ellipse cx="28" cy="14" rx="8" ry="11" fill="#8A4B1F"/><ellipse cx="43" cy="11" rx="8" ry="11" fill="#A85B24"/><ellipse cx="58" cy="14" rx="8" ry="11" fill="#8A4B1F"/><path d="M6 22 L80 22 L72 54 Q43 60 14 54 Z" fill="#C9A24B"/><path d="M6 30 L78 30 M10 40 L75 40" stroke="#123D2B" stroke-width="2" opacity=".35"/></svg>
       </div>
     </div>
 
@@ -1254,15 +1369,36 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           { q: 'ডেলিভারি চার্জ ও সময় কত?', a: 'ঢাকার ভেতরে ১–২ দিন এবং ঢাকার বাইরে ২–৪ কর্মদিবসের মধ্যে হোম ডেলিভারি সম্পন্ন হয়।', hidden: false },
           { q: 'পেমেন্ট সিস্টেম কী?', a: 'আমরা সম্পূর্ণ ক্যাশ অন ডেলিভারি সুবিধা দিই — অর্থাৎ পণ্য হাতে পেয়ে দেখে টাকা পরিশোধ করতে পারবেন।', hidden: false }
         ];
+        var _SEED_META = {
+          'sukkari-1kg': { oldPrice: 1750, stock: 42, sold: 320, options: [{ label: '1 kg', price: 1500 }, { label: '500 g', price: 800 }, { label: '2 kg', price: 2900 }] },
+          'sukkari-3kg': { oldPrice: 5200, stock: 18, sold: 145, options: [{ label: '3 kg', price: 4500 }, { label: '5 kg', price: 7200 }] },
+          'ajwa-1kg': { oldPrice: 2500, stock: 25, sold: 210, options: [{ label: '1 kg', price: 2200 }, { label: '500 g', price: 1150 }] },
+          'medjool-1kg': { oldPrice: 2100, stock: 30, sold: 180, options: [{ label: '1 kg', price: 1850 }, { label: '500 g', price: 950 }] },
+          'safawi-1kg': { oldPrice: 1900, stock: 4, sold: 95 },
+          'almonds-500g': { oldPrice: 1100, stock: 36, sold: 260, options: [{ label: '500 g', price: 950 }, { label: '250 g', price: 500 }, { label: '1 kg', price: 1850 }] },
+          'cashews-500g': { oldPrice: 1200, stock: 22, sold: 190, options: [{ label: '500 g', price: 1050 }, { label: '1 kg', price: 2050 }] },
+          'walnuts-500g': { oldPrice: 1350, stock: 15, sold: 120 },
+          'pistachios-500g': { oldPrice: 1700, stock: 6, sold: 140, options: [{ label: '500 g', price: 1450 }, { label: '250 g', price: 750 }] },
+          'mixed-nuts-500g': { oldPrice: 1450, stock: 28, sold: 175, options: [{ label: '500 g', price: 1250 }, { label: '250 g', price: 650 }, { label: '1 kg', price: 2400 }] }
+        };
         var products = (window.__SEED_PRODUCTS__ || []).map(function (p) {
-          return {
+          var _m = _SEED_META[p.id] || {};
+          var _obj = {
             id: p.id, name: p.name, englishName: p.englishName || '', category: p.category,
             price: p.price, oldPrice: null, weight: p.weight || '',
             options: [{ label: p.weight || 'স্ট্যান্ডার্ড', price: p.price }],
             images: p.image ? [p.image] : [], description: p.description || '', highlights: '',
             video: '', stock: null, featured: false, hidden: false, comingSoon: !!p.comingSoon
           };
+          if (_m.oldPrice != null) _obj.oldPrice = _m.oldPrice;
+          if (_m.stock != null) _obj.stock = _m.stock;
+          if (_m.sold != null) _obj.sold = _m.sold;
+          if (_m.options) _obj.options = _m.options;
+          return _obj;
         });
+        var _dealEnd = new Date(); _dealEnd.setHours(23, 59, 0, 0);
+        var _pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+        var _dealEndsStr = _dealEnd.getFullYear() + '-' + _pad2(_dealEnd.getMonth() + 1) + '-' + _pad2(_dealEnd.getDate()) + 'T23:59';
         return {
           version: 1, pinHash: PIN_HASH_DEFAULT,
           products: products, categories: cats, hero: hero,
@@ -1277,10 +1413,34 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
             oneSignalAppId: '', notifTitle: 'Rutab-এ নতুন অফার!', notifBody: 'প্রিমিয়াম খেজুরে বিশেষ ছাড় — এখনই দেখুন।', notifImage: '',
             geminiKey: '', assistantInstructions: 'তুমি Rutab Dry Fruits-এর সহকারী। কাস্টমারের ভাষাতেই ছোট ও ভদ্রভাবে উত্তর দাও। দাম/ডেলিভারি/স্টক বানিয়ে বলবে না; না জানলে WhatsApp 01636032955-এ যেতে বলো। PIN/OTP কখনো চাইবে না।',
             googleClientId: '', apkLink: '', statsCustomers: '', statsOrders: '', statsRating: '',
-            autoAccept: false
+            autoAccept: false,
+            dealProductId: 'sukkari-3kg', dealEnds: _dealEndsStr,
+            newsletterTitle: 'নতুন অফার আগে জানুন', newsletterText: 'নতুন খেজুর, ছাড় আর অফারের খবর ইমেইলে পান।',
+            quickReplies: ['দাম কত?', 'ডেলিভারি চার্জ কত?', 'ক্যাশ অন ডেলিভারি আছে?', 'অর্ডার কিভাবে করব?', 'আজকের অফার কি?'],
+            courierProvider: 'steadfast', sslcStoreId: '', sslcStoreKey: '', aamarStoreId: '', aamarStoreKey: ''
           },
-          systems: { login: false, payment: false, notification: false, assistant: true, courier: false, offer: true, appInstall: true, reviews: true, wishlist: true, coupon: true },
-          orders: [], reviews: [], coupons: [],
+          systems: { login: false, payment: false, notification: false, assistant: true, courier: false, offer: true, appInstall: true, reviews: true, wishlist: true, coupon: true, flash: true, voucher: true, recent: true, shopInfo: true, dateAnim: true, deal: true, newsletter: true, tracking: true, bestsellers: true },
+          orders: [],
+          reviews: [
+            { pid: 'sukkari-1kg', name: 'রহিম উদ্দিন', stars: 5, text: 'খেজুর খুব মিষ্টি আর নরম, প্যাকেজিংও সুন্দর হয়েছে।', sample: true },
+            { pid: 'sukkari-1kg', name: 'ফাতেমা বেগম', stars: 5, text: 'পরিবারের সবাই পছন্দ করেছে, আবার অর্ডার করব ইনশাআল্লাহ।', sample: true },
+            { pid: 'sukkari-1kg', name: 'তানভীর হাসান', stars: 4, text: 'ভালো মানের খেজুর, ডেলিভারি সময়মতো পেয়েছি।', sample: true },
+            { pid: 'ajwa-1kg', name: 'আব্দুল্লাহ আল মামুন', stars: 5, text: 'আজওয়া খেজুর একদম খাঁটি মনে হয়েছে।', sample: true },
+            { pid: 'ajwa-1kg', name: 'নুসরাত জাহান', stars: 4, text: 'দাম একটু বেশি, কিন্তু মান ভালো।', sample: true },
+            { pid: 'almonds-500g', name: 'মেহজাবিন চৌধুরী', stars: 5, text: 'কাঠবাদাম তাজা আর বড় বড়।', sample: true },
+            { pid: 'almonds-500g', name: 'ইমরান হোসেন', stars: 4, text: 'নিয়মিত কিনছি, মান একই রকম ভালো।', sample: true },
+            { pid: 'mixed-nuts-500g', name: 'সুমাইয়া আক্তার', stars: 5, text: 'মিক্সড নাটসে সবকিছু পরিমাণমতো আছে।', sample: true },
+            { pid: 'medjool-1kg', name: 'হাসান আলী', stars: 4, text: 'মেডজুল খেজুর নরম আর মিষ্টি।', sample: true }
+          ],
+          coupons: [
+            { code: 'WELCOME10', type: 'percent', value: 10, hidden: false },
+            { code: 'RUTAB100', type: 'flat', value: 100, hidden: false },
+            { code: 'APP10', type: 'percent', value: 10, hidden: false }
+          ],
+          notifications: [
+            { id: 'n-welcome', title: '🎉 Rutab-এ স্বাগতম!', body: 'প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটসে নতুন অফার পেতে চোখ রাখুন।', date: Date.now(), read: false },
+            { id: 'n-offer', title: '🔥 বিশেষ অফার চলছে', body: 'সুক্কারি খেজুর ৩ কেজির পারিবারিক প্যাকে বিশেষ ছাড় — সীমিত সময়ের জন্য!', date: Date.now(), read: false }
+          ],
           testimonials: testimonials, faqs: faqs,
           policies: {
             returns: 'পণ্য হাতে পেয়ে মান যাচাই করুন। কোনো সমস্যা থাকলে WhatsApp ' + WA_DISPLAY + ' নম্বরে জানান — আমরা সমাধান করে দেব।',
@@ -1291,9 +1451,51 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
       }
 
       var DB_KEY = 'rutab_db_v1', CART_KEY = 'rutab_cart_v1', WISH_KEY = 'rutab_wish_v1', PROFILE_KEY = 'rutab_profile_v1', USER_KEY = 'rutab_user_v1';
+      var SEED_IMG_MARK = 'rutab-seed-img';
+      function slimDB(src) {
+        try {
+          var copy = JSON.parse(JSON.stringify(src));
+          var seedById = {};
+          (window.__SEED_PRODUCTS__ || []).forEach(function (sp) { if (sp.image) seedById[sp.id] = sp.image; });
+          (copy.products || []).forEach(function (p) {
+            (p.images || []).forEach(function (im, idx) { if (im && seedById[p.id] === im) p.images[idx] = SEED_IMG_MARK; });
+          });
+          var domHero = [];
+          document.querySelectorAll('.hero-slide').forEach(function (s) { var im = s.querySelector('img'), h = s.querySelector('h1,h2'); domHero.push({ title: h ? h.textContent.trim() : '', image: im ? im.getAttribute('src') : '' }); });
+          (window.__HERO_EXTRA__ || []).forEach(function (x) { domHero.push({ title: x.title || '', image: x.image || '' }); });
+          (copy.hero || []).forEach(function (h) {
+            var m = null;
+            domHero.forEach(function (d) { if (!m && d.title && d.title === h.title && d.image && d.image === h.image) m = d; });
+            if (m) h.image = SEED_IMG_MARK;
+          });
+          return copy;
+        } catch (e) { return src; }
+      }
+      function rehydrateDB(d) {
+        try {
+          var seedById = {};
+          (window.__SEED_PRODUCTS__ || []).forEach(function (sp) { if (sp.image) seedById[sp.id] = sp.image; });
+          (d.products || []).forEach(function (p) {
+            p.images = (p.images || []).map(function (im) { return im === SEED_IMG_MARK ? (seedById[p.id] || '') : im; }).filter(function (im) { return !!im; });
+          });
+          var domHero = [];
+          document.querySelectorAll('.hero-slide').forEach(function (s) { var im = s.querySelector('img'), h = s.querySelector('h1,h2'); domHero.push({ title: h ? h.textContent.trim() : '', image: im ? im.getAttribute('src') : '' }); });
+          (window.__HERO_EXTRA__ || []).forEach(function (x) { domHero.push({ title: x.title || '', image: x.image || '' }); });
+          (d.hero || []).forEach(function (h) {
+            if (h.image === SEED_IMG_MARK) {
+              var m = null;
+              domHero.forEach(function (x) { if (!m && x.title && x.title === h.title && x.image) m = x; });
+              if (!m && domHero.length === (d.hero || []).length) { var idx = (d.hero || []).indexOf(h); if (domHero[idx]) m = domHero[idx]; }
+              h.image = m ? m.image : '';
+            }
+          });
+          return d;
+        } catch (e) { return d; }
+      }
       var db = lsGet(DB_KEY, null);
-      if (!db || !db.products) { db = seedFromPage(); lsSet(DB_KEY, db); }
-      function saveDB() { lsSet(DB_KEY, db); }
+      if (db) { try { db = rehydrateDB(db); } catch (e) {} }
+      if (!db || !db.products) { db = seedFromPage(); saveDB(); }
+      function saveDB() { lsSet(DB_KEY, slimDB(db)); }
       var cart = lsGet(CART_KEY, []); // [{pid, opt, qty}]
       var wishlist = lsGet(WISH_KEY, []);
       var profile = lsGet(PROFILE_KEY, { name: '', mobile: '', district: '', area: '', address: '' });
@@ -1471,7 +1673,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
             '</div></article>';
         }).join('');
         grid.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { openProduct(b.getAttribute('data-open')); }; });
-        grid.querySelectorAll('[data-add]').forEach(function (b) { b.onclick = function () { addToCart(b.getAttribute('data-add'), 0, state.quantities[b.getAttribute('data-add')] || 1); }; });
+        grid.querySelectorAll('[data-add]').forEach(function (b) { b.onclick = function () { addToCart(b.getAttribute('data-add'), 0, state.quantities[b.getAttribute('data-add')] || 1, false, b); }; });
         grid.querySelectorAll('[data-qinc]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-qinc'); state.quantities[id] = (state.quantities[id] || 1) + 1; renderProducts(); }; });
         grid.querySelectorAll('[data-qdec]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-qdec'); state.quantities[id] = Math.max(1, (state.quantities[id] || 1) - 1); renderProducts(); }; });
         grid.querySelectorAll('[data-wish]').forEach(function (b) { b.onclick = function () { toggleWish(b.getAttribute('data-wish')); }; });
@@ -1544,7 +1746,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           var dec = foot.querySelector('[data-mdec]'), inc = foot.querySelector('[data-minc]'), add = foot.querySelector('[data-madd]'), buy = foot.querySelector('[data-mbuy]'), sh = foot.querySelector('[data-mshare]');
           if (dec) dec.onclick = function () { state.modalQty = Math.max(1, state.modalQty - 1); renderModal(); };
           if (inc) inc.onclick = function () { state.modalQty++; renderModal(); };
-          if (add) add.onclick = function () { addToCart(p.id, state.modalOpt, state.modalQty); };
+          if (add) add.onclick = function () { addToCart(p.id, state.modalOpt, state.modalQty, false, add); };
           if (buy) buy.onclick = function () { if (addToCart(p.id, state.modalOpt, state.modalQty, true)) { closeProduct(); openCart(); } };
           if (sh) sh.onclick = function () { shareProduct(p.id); };
         }
@@ -1648,6 +1850,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
         cart = []; state.coupon = null; saveCart(); renderCart();
         if (fb) { fb.textContent = 'ধন্যবাদ ' + name + '! আপনার অর্ডার (' + order.id + ') WhatsApp-এ পাঠানো হচ্ছে...'; fb.classList.remove('hidden'); }
         toast('অর্ডার হয়েছে: ' + order.id);
+        if (typeof rutabShowTracking === 'function') { try { rutabShowTracking(order); } catch (e) {} }
         window.open(waLink(msg), '_blank', 'noopener,noreferrer');
       }
 
@@ -2035,7 +2238,6 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           switchHtml('reviews', 'রিভিউ', 'পণ্যের রিভিউ/রেটিং') +
           switchHtml('wishlist', 'উইশলিস্ট', 'পছন্দের তালিকা') +
           switchHtml('coupon', 'কুপন', 'ডিসকাউন্ট কোড') +
-          '<div class="rutab-row"><span><b>খেজুরের ফানি অ্যানিমেশন</b><br><small>গাছ থেকে ঝুড়িতে খেজুর পড়া</small></span><label class="rutab-switch"><input type="checkbox" data-sys="dateAnim"' + (db.systems.dateAnim !== false ? ' checked' : '') + ' /><i></i></label></div>' +
           '</div>';
         tb.querySelectorAll('[data-sys]').forEach(function (c) { c.onchange = function () { db.systems[c.getAttribute('data-sys')] = c.checked; saveDB(); toast('সেভ হয়েছে'); renderAll(); }; });
       }
@@ -2148,8 +2350,8 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
 
       /* ---------- Notification / PWA / date animation / reveals ---------- */
       function initNotification() {
-        var old = $('rutab-bell'); if (old) old.remove();
         if (!sysOn('notification')) return;
+        var old = $('rutab-bell'); if (old) old.remove();
         var cartBtn = $('open-cart-btn');
         if (cartBtn && cartBtn.parentElement) {
           var b = document.createElement('button');
@@ -2179,21 +2381,6 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           document.head.appendChild(link);
         } catch (e) {}
         if (sysOn('appInstall') && db.settings.apkLink) $('rutab-install-banner').classList.add('show');
-      }
-      function initDateAnim() {
-        var box = $('rutab-date-anim'); if (!box) return;
-        if (db.systems.dateAnim === false) { box.style.display = 'none'; return; }
-        box.style.display = 'block';
-        var heroSec = document.querySelector('section[aria-label="প্রচারণামূলক ব্যানার"]');
-        if (heroSec && box.parentElement !== heroSec.parentElement) heroSec.parentNode.insertBefore(box, heroSec.nextSibling);
-        else if (heroSec) heroSec.parentNode.insertBefore(box, heroSec.nextSibling);
-        if (!box.querySelector('.rutab-date-drop')) {
-          var drops = '';
-          for (var i = 0; i < 7; i++) {
-            drops += '<svg class="rutab-date-drop" style="left:' + (8 + i * 13) + '%;animation-delay:' + (i * 0.45) + 's" viewBox="0 0 20 28" aria-hidden="true"><ellipse cx="10" cy="15" rx="8" ry="12" fill="#8A4B1F"/><ellipse cx="7" cy="10" rx="2.5" ry="4" fill="#C98A4B" opacity=".85"/></svg>';
-          }
-          box.insertAdjacentHTML('afterbegin', drops);
-        }
       }
       var revealObserver = null;
       function observeReveals() {
@@ -2265,7 +2452,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
         });
       }
       function renderAll() {
-        applySettings(); renderHero(); renderCategories(); renderOffer(); renderProducts(); renderTestimonials(); renderFaqs(); renderStats(); renderCart(); renderHeaderUser(); initNotification(); initDateAnim();
+        applySettings(); renderHero(); renderCategories(); renderOffer(); renderProducts(); renderTestimonials(); renderFaqs(); renderStats(); renderCart(); renderHeaderUser(); initNotification();
         var chatBtn = $('rutab-chat-btn'); if (chatBtn) chatBtn.style.display = sysOn('assistant') ? 'flex' : 'none';
         if (!sysOn('assistant')) $('rutab-chat-panel').classList.remove('open');
         if (!sysOn('appInstall')) $('rutab-install-banner').classList.remove('show');
@@ -2279,7 +2466,6 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           window.__HERO_EXTRA__.forEach(function (h) { db.hero.push({ title: h.title, text: h.text, image: h.image, hidden: false }); });
           db.heroExtraAdded = true; saveDB();
         }
-        if (db.systems.dateAnim === undefined) { db.systems.dateAnim = true; saveDB(); }
         // Prefill checkout from profile
         [['cust-name', 'name'], ['cust-mobile', 'mobile'], ['cust-district', 'district'], ['cust-area', 'area'], ['cust-address', 'address']].forEach(function (pair) {
           var el = $(pair[0]); if (el && profile[pair[1]]) el.value = profile[pair[1]];
@@ -2358,7 +2544,6 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
       try{
         db.systems=db.systems||{};
         ['flash','voucher','recent','shopInfo'].forEach(function(k){if(db.systems[k]===undefined)db.systems[k]=true});
-        if(db.systems.dateAnim===undefined)db.systems.dateAnim=true;
         db.offer=db.offer||{}; if(db.offer.onSlider===undefined)db.offer.onSlider=true;
         if(!db.offer.sliderText)db.offer.sliderText='সীমিত সময়ের অফার!';
         db.settings=db.settings||{};
@@ -2522,7 +2707,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
       try{
         var lm=$('rutab-login-modal');
         if(lm){var f=lm.querySelector('.rutab-box-form'); if(f){f.style.opacity='1';f.style.visibility='visible'}
-          var h=lm.querySelector('h2'); if(h)h.textContent='লগইন করুন — খেজুরের বক্স খুলেছে!';}
+          var h=lm.querySelector('h2'); if(h)h.textContent='লগইন করুন';}
       }catch(e){}
       function injectAdminExtras(){
         try{
@@ -2571,8 +2756,8 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
         db.systems=db.systems||{};
         ['deal','newsletter','tracking','bestsellers'].forEach(function(k){if(db.systems[k]===undefined)db.systems[k]=true});
         db.settings=db.settings||{};
-        if(db.settings.dealProductId===undefined)db.settings.dealProductId='';
-        if(db.settings.dealEnds===undefined)db.settings.dealEnds='';
+        if(db.settings.dealProductId===undefined)db.settings.dealProductId='sukkari-3kg';
+        if(db.settings.dealEnds===undefined){var _r1d=new Date();_r1d.setHours(23,59,0,0);var _r1p=function(n){return (n<10?'0':'')+n};db.settings.dealEnds=_r1d.getFullYear()+'-'+_r1p(_r1d.getMonth()+1)+'-'+_r1p(_r1d.getDate())+'T23:59';}
         if(db.settings.newsletterTitle===undefined)db.settings.newsletterTitle='নতুন অফার আগে জানুন';
         if(db.settings.newsletterText===undefined)db.settings.newsletterText='নতুন খেজুর, ছাড় আর অফারের খবর ইমেইলে পান।';
         if(!db.subscribers)db.subscribers=[];
@@ -2659,8 +2844,8 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
         if(!o)return '<p style="color:#B3261E">অর্ডার পাওয়া যায়নি — অর্ডার নম্বরটি ঠিক আছে কিনা দেখুন (যেমন RTB-123456)।</p>';
         var st=o.status;
         var steps=st==='cancelled'
-          ? '<div class="rutab-tl"><div class="done">✅ অর্ডার হয়েছে</div><div class="bad">❌ বাতিল হয়েছে</div></div>'
-          : '<div class="rutab-tl"><div class="done">✅ অর্ডার হয়েছে</div><div class="'+(st==='accepted'||st==='delivered'?'done':'')+'">'+(st==='accepted'||st==='delivered'?'✅':'⏳')+' গৃহীত</div><div class="'+(st==='delivered'?'done':'')+'">'+(st==='delivered'?'✅':'📦')+' ডেলিভারি হয়েছে</div></div>';
+          ? '<div class="rutab-track-steps"><div class="rutab-track-step done" style="animation-delay:.05s"><i class="on">✓</i>অর্ডার হয়েছে</div><div class="rutab-track-step done" style="animation-delay:.2s"><i class="bad">✕</i>বাতিল হয়েছে</div></div>'
+          : '<div class="rutab-track-steps"><div class="rutab-track-step done" style="animation-delay:.05s"><i class="on">✓</i>অর্ডার হয়েছে</div><div class="rutab-track-step'+(st==='accepted'||st==='delivered'?' done':'')+'" style="animation-delay:.2s"><i class="'+(st==='accepted'||st==='delivered'?'on':(st==='pending'?'now':''))+'">'+(st==='accepted'||st==='delivered'?'✓':'')+'</i>গৃহীত</div><div class="rutab-track-step'+(st==='delivered'?' done':'')+'" style="animation-delay:.35s"><i class="'+(st==='delivered'?'on':'')+'">'+(st==='delivered'?'✓':'')+'</i>ডেলিভারি হয়েছে</div></div>';
         return '<div style="border:1px solid #eee7d6;border-radius:12px;padding:12px;margin-top:10px;background:#fff"><b>'+esc(o.id)+'</b> • '+new Date(o.date).toLocaleString('bn-BD')+'<br>'
           +o.items.map(function(it){return esc(it.name)+' x '+it.qty}).join(', ')+'<br>সর্বমোট: <b>'+money(o.total)+'</b> • '+statusLabel(o.status)
           +(o.courierStatus?'<br>🚚 কুরিয়ার: '+esc(o.courierStatus):'')
@@ -2788,7 +2973,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
            +'<p style="margin:10px 0"><b>🔔 স্টক-নোটিফাই তালিকা ('+((db.notifyList||[]).length)+')</b>: '+((db.notifyList||[]).length?db.notifyList.map(function(n){var pp=prodById(n.pid);return esc((pp?pp.name:'')+' — '+n.name+' ('+n.mobile+')')}).join('<br>'):'খালি।')+'</p>'
            +'<p style="margin:10px 0"><b>⚠️ কম স্টক ('+low.length+')</b>: '+(low.length?low.map(function(x){return esc(x.name+' — '+(x.stock<=0?'স্টক নেই':x.stock+'টি'))}).join(', '):'সব পণ্যের স্টক ঠিক আছে।')+'</p>'
            +'<button type="button" class="rutab-btn rutab-btn-green" id="px-save" style="margin-top:8px">সেভ করুন</button>'
-           +'<p class="rutab-note" style="margin-top:10px">আজকের ডিল, নিউজলেটার, অর্ডার ট্র্যাকিং, সবচেয়ে জনপ্রিয় — এগুলোর ON/OFF <b>সিস্টেমসমূহ</b> ট্যাবে পাবেন।</p>';
+           +'<p class="rutab-note" style="margin-top:10px">আজকের ডিল, নিউজলেটার, অর্ডার ট্র্যাকিং, সবচেয়ে জনপ্রিয় — এগুলোর ON/OFF <b>সিস্টেমসমূহ</b> ট্যাবে পাবেন।<br>নমুনা তথ্য: পুরনো দাম, স্টক আর রিভিউগুলো নমুনা — Admin → পণ্যসমূহ / রিভিউ থেকে বাস্তব দাম বসিয়ে নিন।</p>';
           body.appendChild(card);
           $('px-save').onclick=function(){
             db.settings.dealProductId=$('px-deal-prod').value; db.settings.dealEnds=$('px-deal-ends').value;
@@ -2891,7 +3076,7 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
               { pid: 'medjool-1kg', name: 'হাসান আলী', stars: 4, text: 'মেডজুল খেজুর নরম আর মিষ্টি।', sample: true }
             ];
           }
-          if (!db.notifications) {
+          if (!db.notifications || !db.notifications.length) {
             db.notifications = [
               { id: 'n-welcome', title: '🎉 Rutab-এ স্বাগতম!', body: 'প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটসে নতুন অফার পেতে চোখ রাখুন।', date: Date.now(), read: false },
               { id: 'n-offer', title: '🔥 বিশেষ অফার চলছে', body: 'সুক্কারি খেজুর ৩ কেজির পারিবারিক প্যাকে বিশেষ ছাড় — সীমিত সময়ের জন্য!', date: Date.now(), read: false }
@@ -2910,10 +3095,13 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
             var _p = function (n) { return (n < 10 ? '0' : '') + n; };
             db.settings.dealEnds = _d.getFullYear() + '-' + _p(_d.getMonth() + 1) + '-' + _p(_d.getDate()) + 'T23:59';
           }
+          if (db.settings.dealEnds) { var _de = new Date(db.settings.dealEnds).getTime(); if (!isNaN(_de) && _de < Date.now()) { var _d2 = new Date(); _d2.setHours(23, 59, 0, 0); var _p2 = function (n) { return (n < 10 ? '0' : '') + n; }; db.settings.dealEnds = _d2.getFullYear() + '-' + _p2(_d2.getMonth() + 1) + '-' + _p2(_d2.getDate()) + 'T23:59'; } }
           if (!db.subscribers) db.subscribers = [];
           if (!db.notifyList) db.notifyList = [];
           state.deliveryArea = state.deliveryArea || 'auto';
           saveDB();
+        } catch (e) { window.__rutabSeedErr = String(e && e.stack || e); }
+        try {
 
           /* ---------- Language toggle BN/EN (main chrome + product names/buttons) ---------- */
           var _lang = lsGet('rutab_lang', 'bn');
@@ -2996,6 +3184,29 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
             b.textContent = '♥ ' + wishlist.length;
             b.onclick = function () { _openWishList(); };
             cartBtn.parentElement.insertBefore(b, cartBtn);
+          }
+          function _ensureTrackBtn() {
+            if ($('rutab-track-btn')) return;
+            var cartBtn = $('open-cart-btn'); if (!cartBtn || !cartBtn.parentElement) return;
+            var b = document.createElement('button'); b.id = 'rutab-track-btn'; b.type = 'button';
+            b.className = 'rutab-btn rutab-btn-ghost'; b.setAttribute('aria-label', 'অর্ডার ট্র্যাক করুন'); b.textContent = '🔍 ট্র্যাক';
+            cartBtn.parentElement.insertBefore(b, cartBtn);
+            b.onclick = function () {
+              var d = $('rutab-track-dialog');
+              if (!d) {
+                d = document.createElement('div'); d.id = 'rutab-track-dialog'; d.className = 'rutab-modal';
+                d.innerHTML = '<div class="rutab-modal-box" style="max-width:440px;text-align:left"><h3 style="color:#123D2B;margin-top:0">🔍 অর্ডার ট্র্যাক করুন</h3><p style="color:#4c483c">অর্ডার করার পর পাওয়া নম্বরটি লিখুন (যেমন RTB-123456)।</p><div style="display:flex;gap:8px"><input id="rutab-trackdlg-input" class="rutab-input" placeholder="অর্ডার নম্বর" style="flex:1" /><button type="button" id="rutab-trackdlg-go" class="rutab-btn rutab-btn-gold">খুঁজুন</button></div><div id="rutab-trackdlg-out" style="margin-top:10px"></div><button type="button" id="rutab-trackdlg-close" class="rutab-btn rutab-btn-ghost" style="margin-top:12px">বন্ধ করুন</button></div>';
+                document.body.appendChild(d);
+                $('rutab-trackdlg-go').onclick = function () {
+                  var q = ($('rutab-trackdlg-input').value || '').trim();
+                  var o = (db.orders || []).find(function (x) { return x.id === q; });
+                  $('rutab-trackdlg-out').innerHTML = q ? trackOrderHtml(o) : '';
+                };
+                $('rutab-trackdlg-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('rutab-trackdlg-go').click(); });
+                $('rutab-trackdlg-close').onclick = function () { d.classList.remove('open'); };
+              }
+              d.classList.add('open');
+            };
           }
           function _openWishList() {
             var html = wishlist.length ? wishlist.map(function (pid) {
@@ -3296,90 +3507,219 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
           var _origRA3b = renderAll;
           renderAll = function () {
             _origRA3b();
-            _ensureBell(); _ensureLangBtn(); _ensureWishBtn(); _ensureChatChips(); _ensureContactForm(); _enhanceCards2(); _applyLang();
-            var wb = $('rutab-wish-btn'); if (wb) wb.textContent = '♥ ' + wishlist.length;
+            try { if (typeof _ensureBell === 'function') _ensureBell(); } catch (e) {}
+            try { if (typeof _ensureLangBtn === 'function') _ensureLangBtn(); } catch (e) {}
+            try { if (typeof _ensureWishBtn === 'function') _ensureWishBtn(); } catch (e) {}
+            try { if (typeof _ensureTrackBtn === 'function') _ensureTrackBtn(); } catch (e) {}
+            try { if (typeof _ensureChatChips === 'function') _ensureChatChips(); } catch (e) {}
+            try { if (typeof _ensureContactForm === 'function') _ensureContactForm(); } catch (e) {}
+            try { if (typeof _enhanceCards2 === 'function') _enhanceCards2(); } catch (e) {}
+            try { if (typeof _applyLang === 'function') _applyLang(); } catch (e) {}
+            try { var wb = $('rutab-wish-btn'); if (wb) wb.textContent = '♥ ' + wishlist.length; } catch (e) {}
           };
         } catch (e) { /* parity round 2 failed safe: base site still works */ }
       })();
 
-      setTimeout(function(){parityRenders();parityAdminExtras()},500);
+      setTimeout(function(){try{parityRenders();}catch(e){} try{parityAdminExtras();}catch(e){}},500);
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+    /* ===== Uber-style restyle 2026-12-08: splash, fly-to-cart, cart bar, modal tabs, tracking view ===== */
+    (function(){
+      try{
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        /* --- Splash hide --- */
+        setTimeout(function(){
+          var s = document.getElementById('rutab-splash'); if(!s) return;
+          s.classList.add('hide');
+          setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 700);
+        }, reduced ? 0 : 1100);
+        /* --- Hero search --- */
+        var hs = document.getElementById('rutab-hero-search');
+        if(hs){
+          hs.addEventListener('input', function(){ try{ state.search = hs.value; renderProducts(); }catch(e){} });
+          hs.addEventListener('keydown', function(e){
+            if(e.key === 'Enter'){ e.preventDefault(); var p = document.getElementById('products'); if(p) p.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }
+          });
+        }
+        /* --- Cart bar: view button --- */
+        var cv = document.getElementById('rutab-cartbar-view');
+        if(cv) cv.onclick = openCart;
+        /* --- Fly to cart + rolling total + cart bar sync --- */
+        var __rutabShownTotal = 0;
+        function rutabCartCount(){ var n = 0; (cart || []).forEach(function(c){ n += c.qty; }); return n; }
+        function rutabRollTotal(to){
+          try{
+            var el = document.getElementById('cartbar-total'); if(!el) return;
+            var from = __rutabShownTotal;
+            if(reduced || from === to){ el.textContent = money(to); __rutabShownTotal = to; return; }
+            var start = null;
+            function step(ts){
+              if(!start) start = ts;
+              var p = Math.min(1, (ts - start) / 550), e = 1 - Math.pow(1 - p, 3);
+              el.textContent = money(Math.round(from + (to - from) * e));
+              if(p < 1) requestAnimationFrame(step); else __rutabShownTotal = to;
+            }
+            requestAnimationFrame(step);
+          }catch(e){}
+        }
+        function rutabSyncCartBar(bump){
+          try{
+            var bar = document.getElementById('rutab-cartbar'); if(!bar) return;
+            var n = rutabCartCount();
+            if(!n){ bar.hidden = true; document.body.classList.remove('rutab-has-cartbar'); return; }
+            bar.hidden = false; document.body.classList.add('rutab-has-cartbar');
+            var t = cartTotals('');
+            rutabRollTotal(t.sub);
+            if(bump && !reduced){ bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
+          }catch(e){}
+        }
+        function rutabFlyToCart(pid, btn){
+          try{
+            var p = prodById(pid); if(!p) return;
+            var img = null;
+            var card = btn ? btn.closest('article') : null;
+            if(card) img = card.querySelector('img');
+            if(!img){ var mi = document.getElementById('modal-product-image'); if(mi && mi.src) img = mi; }
+            var bar = document.getElementById('rutab-cartbar');
+            var target = (bar && !bar.hidden) ? bar : document.getElementById('open-cart-btn');
+            if(!target) return;
+            if(!img || !img.animate || reduced){ rutabSyncCartBar(true); return; }
+            var a = img.getBoundingClientRect(), b = target.getBoundingClientRect();
+            var ghost = document.createElement('img');
+            ghost.src = (p.images && p.images[0]) ? p.images[0] : img.src;
+            ghost.className = 'rutab-fly-ghost'; ghost.alt = '';
+            ghost.style.left = a.left + 'px'; ghost.style.top = a.top + 'px';
+            ghost.style.width = a.width + 'px'; ghost.style.height = a.height + 'px';
+            document.body.appendChild(ghost);
+            var dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+            var dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+            var anim = ghost.animate([
+              {transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1},
+              {transform: 'translate(' + (dx * 0.45) + 'px,' + (dy * 0.55 - 120) + 'px) scale(.55) rotate(-12deg)', opacity: 1, offset: .55},
+              {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.1) rotate(20deg)', opacity: .3}
+            ], {duration: 750, easing: 'cubic-bezier(.3,.7,.4,1)'});
+            anim.onfinish = function(){ ghost.remove(); rutabSyncCartBar(true); };
+          }catch(e){}
+        }
+        /* wrap addToCart: fly after a successful add */
+        var _origATC = addToCart;
+        addToCart = function(pid, opt, qty, silent, btn){
+          var ok = _origATC(pid, opt, qty, silent);
+          if(ok && btn) rutabFlyToCart(pid, btn);
+          return ok;
+        };
+        /* wrap renderCart: keep cart bar in sync */
+        var _origRC2 = renderCart;
+        renderCart = function(){ _origRC2(); rutabSyncCartBar(false); };
+        /* --- Product modal: rotating dates bowl + tabs (moves nodes, keeps bindings) --- */
+        var __rutabTab = 'details';
+        function rutabModalEnhance(){
+          try{
+            var d = document.getElementById('modal-product-desc'); if(!d || d.querySelector('.rutab-mtabs')) return;
+            var p = prodById(state.modalPid); if(!p) return;
+            var img = document.getElementById('modal-product-image');
+            if(img && img.parentElement) img.parentElement.classList.add('rutab-bowl-wrap');
+            var rs = document.getElementById('rev-submit');
+            var revBlock = rs ? rs.parentElement : null;
+            var tabs = document.createElement('div'); tabs.className = 'rutab-mtabs';
+            tabs.innerHTML = '<button type="button" class="rutab-mtab on" data-mtab="details">বিস্তারিত</button><button type="button" class="rutab-mtab" data-mtab="reviews">রিভিউ</button><button type="button" class="rutab-mtab" data-mtab="delivery">ডেলিভারি</button>';
+            if(!revBlock){ var rb = tabs.querySelector('[data-mtab="reviews"]'); if(rb) rb.style.display = 'none'; }
+            var det = document.createElement('div'); det.className = 'rutab-mpane'; det.setAttribute('data-pane', 'details');
+            var revPane = document.createElement('div'); revPane.className = 'rutab-mpane'; revPane.setAttribute('data-pane', 'reviews'); revPane.hidden = true;
+            var delPane = document.createElement('div'); delPane.className = 'rutab-mpane'; delPane.setAttribute('data-pane', 'delivery'); delPane.hidden = true;
+            delPane.innerHTML = '<p style="line-height:1.9;margin:0">🚚 <b>ঢাকায় ১–২ দিন</b> • সারা দেশে ২–৪ দিন<br>💵 ক্যাশ অন ডেলিভারি (COD)<br>📱 WhatsApp: 01636032955<br>📦 অর্ডারের পর RTB নম্বর দিয়ে ট্র্যাক করুন</p>';
+            var nodes = Array.prototype.slice.call(d.childNodes);
+            nodes.forEach(function(node){ if(node === revBlock) revPane.appendChild(node); else det.appendChild(node); });
+            d.appendChild(tabs); d.appendChild(det); d.appendChild(revPane); d.appendChild(delPane);
+            tabs.querySelectorAll('[data-mtab]').forEach(function(b){
+              b.onclick = function(){
+                __rutabTab = b.getAttribute('data-mtab');
+                tabs.querySelectorAll('[data-mtab]').forEach(function(x){ x.classList.toggle('on', x === b); });
+                [det, revPane, delPane].forEach(function(pn){ pn.hidden = pn.getAttribute('data-pane') !== __rutabTab; });
+              };
+            });
+            if(__rutabTab !== 'details'){ var tb = tabs.querySelector('[data-mtab="' + __rutabTab + '"]'); if(tb) tb.click(); }
+          }catch(e){}
+        }
+        var _origRM2 = renderModal;
+        renderModal = function(){ _origRM2(); rutabModalEnhance(); };
+        /* --- Order tracking view (RTB timeline, no rider) --- */
+        window.rutabShowTracking = function(o){ rutabShowTracking(o); };
+        function rutabShowTracking(o){
+          try{
+            var m = document.getElementById('rutab-track-modal'); if(!m) return;
+            var body = document.getElementById('rutab-track-modal-body'); if(!body) return;
+            var st = o.status || 'pending';
+            var isDhaka = /ঢাকা|dhaka/i.test((o.customer && o.customer.district) || '');
+            var eta = isDhaka ? 'ঢাকায় ১–২ দিনের মধ্যে ডেলিভারি হবে' : 'সারা দেশে ২–৪ দিনের মধ্যে ডেলিভারি হবে';
+            var pct = st === 'cancelled' ? 100 : st === 'delivered' ? 100 : st === 'accepted' ? 60 : 25;
+            function step(i, label, cls, mark){
+              return '<div class="rutab-track-step ' + cls + '" style="animation-delay:' + (i * 0.15) + 's"><i class="' + mark + '">' + (mark === 'on' ? '✓' : mark === 'bad' ? '✕' : '') + '</i>' + label + '</div>';
+            }
+            var steps = st === 'cancelled'
+              ? '<div class="rutab-track-steps">' + step(0, 'অর্ডার হয়েছে', 'done', 'on') + step(1, 'বাতিল হয়েছে', 'done', 'bad') + '</div>'
+              : '<div class="rutab-track-steps">'
+                + step(0, 'অর্ডার হয়েছে', 'done', 'on')
+                + step(1, 'গৃহীত', (st === 'accepted' || st === 'delivered') ? 'done' : '', (st === 'accepted' || st === 'delivered') ? 'on' : (st === 'pending' ? 'now' : ''))
+                + step(2, 'কুরিয়ারে', st === 'delivered' ? 'done' : '', st === 'delivered' ? 'on' : (st === 'accepted' ? 'now' : ''))
+                + step(3, 'ডেলিভারি হয়েছে', st === 'delivered' ? 'done' : '', st === 'delivered' ? 'on' : '')
+                + '</div>';
+            body.innerHTML = '<div style="text-align:center"><span style="font-size:13px;color:#1E6B4E;font-weight:800"><span class="rutab-live-dot"></span> লাইভ ট্র্যাকিং</span>'
+              + '<h3 style="color:#123D2B;margin:8px 0 4px;font-size:20px">' + esc(o.id) + '</h3>'
+              + '<p style="margin:0;color:#4c483c">সর্বমোট: <b>' + money(o.total) + '</b> • ' + statusLabel(st) + '</p>'
+              + '<p style="margin:6px 0 0;color:#4c483c">⏱️ ' + eta + '</p></div>'
+              + '<div class="rutab-track-prog"><i style="width:' + pct + '%"></i></div>'
+              + steps
+              + '<div style="display:flex;gap:8px;margin-top:18px"><a class="rutab-btn rutab-btn-green" style="flex:1;text-align:center" target="_blank" rel="noopener noreferrer" href="' + waLink('আসসালামু আলাইকুম, আমার অর্ডার ' + o.id + ' সম্পর্কে জানতে চাই।') + '">WhatsApp-এ যোগাযোগ</a><button type="button" class="rutab-btn rutab-btn-gold" id="rutab-track-modal-track" style="flex:1">ট্র্যাক করুন</button></div>';
+            m.classList.remove('hidden'); if(m.showModal && !m.open){ try{ m.showModal(); }catch(e){} }
+            var tb = document.getElementById('rutab-track-modal-track');
+            if(tb) tb.onclick = function(){
+              if(m.close && m.open){ try{ m.close(); }catch(e){} } m.classList.add('hidden');
+              var inp = document.getElementById('rutab-track-input'); if(inp) inp.value = o.id;
+              var sec = document.getElementById('rutab-track-sec'); if(sec) sec.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+            };
+            var cb = document.getElementById('rutab-track-modal-close');
+            if(cb) cb.onclick = function(){ if(m.close && m.open){ try{ m.close(); }catch(e){} } m.classList.add('hidden'); };
+          }catch(e){}
+        }
+        /* first paint: sync cart bar with any saved cart */
+        rutabSyncCartBar(false);
+      }catch(e){}
+    })();
     })();
 
   </script>
 
 
-<script>
-/* Boss round: dates-themed tab bar + anime dates-box opening (hooks only) */
-(function(){
-  try{
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function playBox(el){
-      if(!el || reduced) return;
-      el.classList.remove('rutab-box-opening');
-      void el.offsetWidth;
-      el.classList.add('rutab-box-opening');
-      setTimeout(function(){ el.classList.remove('rutab-box-opening'); }, 1000);
-    }
-    var nav = document.getElementById('rutab-bottom-nav');
-    if(nav){
-      var dateFruit = nav.querySelector('.rutab-tab-date');
-      var spark = nav.querySelector('.rutab-tab-spark');
-      var pill = nav.querySelector('.rutab-tab-pill');
-      var items = Array.prototype.slice.call(nav.querySelectorAll('[data-rutab-tab]'));
-      function moveDate(item, animate){
-        if(!item || !dateFruit) return;
-        var x = item.offsetLeft + item.offsetWidth/2;
-        nav.style.setProperty('--rutab-date-x', x + 'px');
-        if(spark) spark.style.setProperty('--rutab-date-x', x + 'px');
-        if(pill) pill.style.setProperty('--rutab-date-x', x + 'px');
-        dateFruit.style.setProperty('--rutab-date-x', x + 'px');
-        if(animate && !reduced){
-          dateFruit.classList.remove('rutab-date-hop'); void dateFruit.offsetWidth; dateFruit.classList.add('rutab-date-hop');
-          if(spark){ spark.classList.remove('rutab-spark-go'); void spark.offsetWidth; spark.classList.add('rutab-spark-go'); }
-        }
-      }
-      function setActive(item, animate){
-        items.forEach(function(it){ it.classList.toggle('rutab-tab-active', it===item); });
-        moveDate(item, animate);
-      }
+  <script>
+  /* Uber-style restyle 2026-12-08: clean tab taps (old dates-hop + box-opening removed) */
+  (function(){
+    try{
+      var nav=document.getElementById('rutab-bottom-nav');
+      if(!nav) return;
+      var items=Array.prototype.slice.call(nav.querySelectorAll('[data-rutab-tab]'));
       items.forEach(function(item){
-        item.addEventListener('click', function(){ setActive(item, true); });
+        item.addEventListener('click',function(){
+          items.forEach(function(it){ it.classList.toggle('rutab-tab-active',it===item); });
+        });
       });
-      var home = nav.querySelector('[data-rutab-tab="home"]');
-      if(home) setActive(home, false);
-      window.addEventListener('resize', function(){
-        var act = nav.querySelector('.rutab-tab-active');
-        if(act) moveDate(act, false);
-      });
-      var cartBtn = document.getElementById('mobile-nav-cart-btn');
-      if(cartBtn) cartBtn.addEventListener('click', function(){
-        var f = document.getElementById('checkout-form');
-        if(f) playBox(f);
-      });
-    }
-    var loginModal = document.getElementById('rutab-login-modal');
-    if(loginModal && window.MutationObserver){
-      new MutationObserver(function(){
-        if(loginModal.classList.contains('open')){
-          var box = loginModal.querySelector('.rutab-modal-box');
-          playBox(box || loginModal);
+      var ordersTab=nav.querySelector('[data-rutab-tab="orders"]');
+      if(ordersTab) ordersTab.addEventListener('click',function(e){
+        if(!document.getElementById('rutab-track-sec')){
+          e.preventDefault();
+          var pb=document.getElementById('mobile-nav-profile-btn'); if(pb) pb.click();
         }
-      }).observe(loginModal, {attributes:true, attributeFilter:['class']});
-    }
-    var cartDrawer = document.getElementById('cart-drawer');
-    if(cartDrawer && window.MutationObserver){
-      new MutationObserver(function(){
-        if(cartDrawer.open){
-          var f = document.getElementById('checkout-form');
-          if(f) playBox(f);
-        }
-      }).observe(cartDrawer, {attributes:true, attributeFilter:['open']});
-    }
-    window.__rutabPlayBox = playBox;
-  }catch(e){}
-})();
-</script>
+      });
+      var dealsTab=nav.querySelector('[data-rutab-tab="deals"]');
+      if(dealsTab) dealsTab.addEventListener('click',function(e){
+        if(document.getElementById('rutab-deal-sec')) return;
+        e.preventDefault();
+        var t=document.getElementById('rutab-flash-sec')||document.getElementById('rutab-voucher-strip')||document.getElementById('products');
+        if(t) t.scrollIntoView({behavior:'smooth'});
+      });
+    }catch(e){}
+  })();
+  </script>
 
 
 </body>
