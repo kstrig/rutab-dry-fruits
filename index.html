@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<!-- RUTAB BUILD 20261208-migfix -->
+<!-- RUTAB BUILD 20261208-bottomnav -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rutab — প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস</title>
@@ -522,8 +522,8 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 <nav class="bottom" id="bottomNav">
   <button class="on" onclick="navGo('home',this)"><span class="ic">🏠</span><span data-bn="হোম" data-en="Home">হোম</span></button>
   <button onclick="navGo('products',this)"><span class="ic">🛍️</span><span data-bn="পণ্য" data-en="Shop">পণ্য</span></button>
-  <button onclick="navGo('orders',this)"><span class="ic">📦</span><span data-bn="অর্ডার" data-en="Orders">অর্ডার</span><span class="cnt hidden" id="ordCnt">0</span></button>
-  <button onclick="navGo('deals',this)"><span class="ic">⚡</span><span data-bn="ডিলস" data-en="Deals">ডিলস</span></button>
+  <button onclick="navGo('search',this)"><span class="ic">🔍</span><span data-bn="সার্চ" data-en="Search">সার্চ</span></button>
+  <button onclick="navGo('cart',this)"><span class="ic">🛒</span><span data-bn="কার্ট" data-en="Cart">কার্ট</span><span class="cnt hidden" id="botCartCnt">0</span></button>
   <button onclick="navGo('profile',this)"><span class="ic">👤</span><span data-bn="প্রোফাইল" data-en="Profile">প্রোফাইল</span></button>
 </nav>
 <button class="fab-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -635,7 +635,7 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 <div id="toast"></div>
 <script>
 /* ================= Rutab FRESH — Uber Eats style, dates shop ================= */
-window.RUTAB_BUILD='20261208-migfix';
+window.RUTAB_BUILD='20261208-bottomnav';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function bn(n){var l='bn-BD';try{if(DB&&DB.settings&&DB.settings.lang==='en')l='en-US'}catch(e){}return Number(n||0).toLocaleString(l)}
@@ -1016,7 +1016,8 @@ $('#splash').addEventListener('click',function(){$('#splash').classList.add('gon
 function scrollToId(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
 function goHome(){window.scrollTo({top:0,behavior:'smooth'})}
 function navGo(v,btn){$$('#bottomNav button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');
- if(v==='home')goHome();else if(v==='products')scrollToId('productsSec');else if(v==='deals')scrollToId('dealsSec');else if(v==='orders')openTrack();else if(v==='profile')openProfile();}
+ if(v==='home')goHome();else if(v==='products')scrollToId('productsSec');else if(v==='search')focusSearch();else if(v==='cart')toggleCart();else if(v==='profile')openProfile();}
+function focusSearch(){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){var s=$('#searchInput');if(s)s.focus();},450);}
 window.addEventListener('scroll',function(){$('#toTop').style.display=window.scrollY>400?'block':'none'});
 /* ---- scroll reveal: animate in every time an element enters view (up or down) ---- */
 var rvObs=null;
@@ -1214,7 +1215,7 @@ function cartSubtotal(){return DB.cart.reduce(function(a,c){var p=prod(c.id);ret
 function updateBadges(){
  $('#cartBadge').textContent=bn(cartCount());
  $('#wishCount').textContent=bn(DB.wishlist.length);
- var oc=$('#ordCnt');if(DB.orders.length){oc.textContent=bn(DB.orders.length);oc.classList.remove('hidden')}else oc.classList.add('hidden');
+ var oc=$('#ordCnt');if(oc){if(DB.orders.length){oc.textContent=bn(DB.orders.length);oc.classList.remove('hidden')}else oc.classList.add('hidden');} var bc=$('#botCartCnt');if(bc){var cc=cartCount();bc.textContent=bn(cc);bc.classList.toggle('hidden',!cc);}
  var b=$('#cartBadge');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
  var nb=$('#notifBadge');if(nb){var un=(DB.notifs||[]).filter(function(n){return !n.read}).length;nb.textContent=bn(un);nb.classList.toggle('hidden',!un);}
 }
