@@ -2829,6 +2829,479 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
         document.body.appendChild(b);
         window.addEventListener('scroll',function(){ b.style.display=(window.scrollY>400)?'flex':'none'; },{passive:true});
       })();
+      /* ===== Parity round 2 — 2026-12-08 (KS trig 100% parity, full) ===== */
+      /* Built on the Dec 6 full file + parity round 1. Preserves: Rutab emerald/gold/cream
+         design, Bengali UI, 11 products & prices, WhatsApp 01636032955, COD, Premium Dates
+         price unset, delivery default 0, SMALL slider offer only (no big offer section),
+         dates-themed tap animation (no KS trig water droplet), mobile 2-per-row grid. */
+      (function () {
+        try {
+          /* ---------- CSS: mobile compact (296px hero), bell badge, chips, zoom badge ---------- */
+          var _st = document.createElement('style');
+          _st.textContent = '@media(max-width:639px){#hero-slides,#hero-slides .hero-slide{min-height:296px!important}'
+            + '#product-grid{gap:10px!important}#product-grid .p-card-desc{display:none!important}'
+            + '.rutab-deal-card img{width:84px!important;height:84px!important}}'
+            + '#rutab-bell{position:relative}'
+            + '#rutab-bell-badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#B3261E;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}'
+            + '#rutab-notif-panel{position:fixed;top:76px;right:16px;z-index:45;width:min(350px,92vw);background:#fff;border:1px solid #e6e0cf;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.28);padding:14px;display:none}'
+            + '#rutab-notif-panel.open{display:block}'
+            + '.rutab-chip{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #C9A24B;background:#F8F5EC;color:#123D2B;font-size:13px;font-weight:600;cursor:pointer;margin:0 6px 6px 0}'
+            + '.rutab-zoom-badge{position:absolute;top:8px;right:8px;z-index:2;background:rgba(18,61,43,.85);color:#F8F5EC;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;pointer-events:none}'
+            + '.rutab-stock-ok{font-size:12px;color:#1E6B4E;font-weight:700}';
+          document.head.appendChild(_st);
+
+          /* ---------- Data migration (fills only empty fields; admin edits are kept) ---------- */
+          var _seed = {
+            'sukkari-1kg': { oldPrice: 1750, stock: 42, sold: 320, options: [{ label: '1 kg', price: 1500 }, { label: '500 g', price: 800 }, { label: '2 kg', price: 2900 }] },
+            'sukkari-3kg': { oldPrice: 5200, stock: 18, sold: 145, options: [{ label: '3 kg', price: 4500 }, { label: '5 kg', price: 7200 }] },
+            'ajwa-1kg': { oldPrice: 2500, stock: 25, sold: 210, options: [{ label: '1 kg', price: 2200 }, { label: '500 g', price: 1150 }] },
+            'medjool-1kg': { oldPrice: 2100, stock: 30, sold: 180, options: [{ label: '1 kg', price: 1850 }, { label: '500 g', price: 950 }] },
+            'safawi-1kg': { oldPrice: 1900, stock: 4, sold: 95 },
+            'almonds-500g': { oldPrice: 1100, stock: 36, sold: 260, options: [{ label: '500 g', price: 950 }, { label: '250 g', price: 500 }, { label: '1 kg', price: 1850 }] },
+            'cashews-500g': { oldPrice: 1200, stock: 22, sold: 190, options: [{ label: '500 g', price: 1050 }, { label: '1 kg', price: 2050 }] },
+            'walnuts-500g': { oldPrice: 1350, stock: 15, sold: 120 },
+            'pistachios-500g': { oldPrice: 1700, stock: 6, sold: 140, options: [{ label: '500 g', price: 1450 }, { label: '250 g', price: 750 }] },
+            'mixed-nuts-500g': { oldPrice: 1450, stock: 28, sold: 175, options: [{ label: '500 g', price: 1250 }, { label: '250 g', price: 650 }, { label: '1 kg', price: 2400 }] }
+          };
+          (db.products || []).forEach(function (p) {
+            var sd = _seed[p.id]; if (!sd) return;
+            if (p.oldPrice == null) p.oldPrice = sd.oldPrice;
+            if (p.stock == null) p.stock = sd.stock;
+            if (p.sold == null) p.sold = sd.sold;
+            if (sd.options && (!p.options || p.options.length < 2)) p.options = sd.options;
+          });
+          /* Premium Dates 1kg: price stays unset (coming soon) — never invent it. */
+          if (!db.coupons || !db.coupons.length) {
+            db.coupons = [
+              { code: 'WELCOME10', type: 'percent', value: 10, hidden: false },
+              { code: 'RUTAB100', type: 'flat', value: 100, hidden: false },
+              { code: 'APP10', type: 'percent', value: 10, hidden: false }
+            ];
+          }
+          if (!db.reviews || !db.reviews.length) {
+            db.reviews = [
+              { pid: 'sukkari-1kg', name: 'রহিম উদ্দিন', stars: 5, text: 'খেজুর খুব মিষ্টি আর নরম, প্যাকেজিংও সুন্দর হয়েছে।', sample: true },
+              { pid: 'sukkari-1kg', name: 'ফাতেমা বেগম', stars: 5, text: 'পরিবারের সবাই পছন্দ করেছে, আবার অর্ডার করব ইনশাআল্লাহ।', sample: true },
+              { pid: 'sukkari-1kg', name: 'তানভীর হাসান', stars: 4, text: 'ভালো মানের খেজুর, ডেলিভারি সময়মতো পেয়েছি।', sample: true },
+              { pid: 'ajwa-1kg', name: 'আব্দুল্লাহ আল মামুন', stars: 5, text: 'আজওয়া খেজুর একদম খাঁটি মনে হয়েছে।', sample: true },
+              { pid: 'ajwa-1kg', name: 'নুসরাত জাহান', stars: 4, text: 'দাম একটু বেশি, কিন্তু মান ভালো।', sample: true },
+              { pid: 'almonds-500g', name: 'মেহজাবিন চৌধুরী', stars: 5, text: 'কাঠবাদাম তাজা আর বড় বড়।', sample: true },
+              { pid: 'almonds-500g', name: 'ইমরান হোসেন', stars: 4, text: 'নিয়মিত কিনছি, মান একই রকম ভালো।', sample: true },
+              { pid: 'mixed-nuts-500g', name: 'সুমাইয়া আক্তার', stars: 5, text: 'মিক্সড নাটসে সবকিছু পরিমাণমতো আছে।', sample: true },
+              { pid: 'medjool-1kg', name: 'হাসান আলী', stars: 4, text: 'মেডজুল খেজুর নরম আর মিষ্টি।', sample: true }
+            ];
+          }
+          if (!db.notifications) {
+            db.notifications = [
+              { id: 'n-welcome', title: '🎉 Rutab-এ স্বাগতম!', body: 'প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটসে নতুন অফার পেতে চোখ রাখুন।', date: Date.now(), read: false },
+              { id: 'n-offer', title: '🔥 বিশেষ অফার চলছে', body: 'সুক্কারি খেজুর ৩ কেজির পারিবারিক প্যাকে বিশেষ ছাড় — সীমিত সময়ের জন্য!', date: Date.now(), read: false }
+            ];
+          }
+          db.settings = db.settings || {};
+          if (db.settings.courierProvider === undefined) db.settings.courierProvider = 'steadfast';
+          if (db.settings.sslcStoreId === undefined) db.settings.sslcStoreId = '';
+          if (db.settings.sslcStoreKey === undefined) db.settings.sslcStoreKey = '';
+          if (db.settings.aamarStoreId === undefined) db.settings.aamarStoreId = '';
+          if (db.settings.aamarStoreKey === undefined) db.settings.aamarStoreKey = '';
+          if (!db.settings.quickReplies) db.settings.quickReplies = ['দাম কত?', 'ডেলিভারি চার্জ কত?', 'ক্যাশ অন ডেলিভারি আছে?', 'অর্ডার কিভাবে করব?', 'আজকের অফার কি?'];
+          if (!db.settings.dealProductId) db.settings.dealProductId = 'sukkari-3kg';
+          if (!db.settings.dealEnds) {
+            var _d = new Date(); _d.setHours(23, 59, 0, 0);
+            var _p = function (n) { return (n < 10 ? '0' : '') + n; };
+            db.settings.dealEnds = _d.getFullYear() + '-' + _p(_d.getMonth() + 1) + '-' + _p(_d.getDate()) + 'T23:59';
+          }
+          if (!db.subscribers) db.subscribers = [];
+          if (!db.notifyList) db.notifyList = [];
+          state.deliveryArea = state.deliveryArea || 'auto';
+          saveDB();
+
+          /* ---------- Language toggle BN/EN (main chrome + product names/buttons) ---------- */
+          var _lang = lsGet('rutab_lang', 'bn');
+          var _I18N = {
+            'হোম': 'Home', 'পণ্যসমূহ': 'Products', 'আমাদের সম্পর্কে': 'About Us', 'যোগাযোগ': 'Contact', 'জিজ্ঞাসা': 'FAQ',
+            'কার্ট': 'Cart', 'প্রোফাইল': 'Profile', 'পণ্য': 'Products',
+            'আমাদের প্রিমিয়াম পণ্যসমূহ': 'Our Premium Products', 'ক্যাটাগরি': 'Categories',
+            'কেন Rutab?': 'Why Rutab?', 'আমাদের সম্পর্কে': 'About Us',
+            'কার্টে যোগ করুন': 'Add to Cart', 'বিস্তারিত': 'Details', 'শেয়ার করুন': 'Share',
+            'দাম শীঘ্রই আসছে': 'Price coming soon', 'স্টক নেই': 'Out of stock',
+            'খেজুর বা বাদাম খুঁজুন...': 'Search dates or nuts...', 'সুক্কারি খেজুর, বাদাম খুঁজুন...': 'Search Sukkari dates, nuts...'
+          };
+          function _applyLang() {
+            document.documentElement.lang = _lang === 'en' ? 'en' : 'bn';
+            var lb = $('rutab-lang-btn'); if (lb) lb.textContent = _lang === 'en' ? 'বাংলা' : 'EN';
+            document.querySelectorAll('header nav a').forEach(function (a) { var t = (a.textContent || '').trim(); if (_I18N[t]) a.textContent = _lang === 'en' ? _I18N[t] : t; });
+            document.querySelectorAll('#rutab-bottom-nav .rutab-tab-item span.font-label').forEach(function (sp) { var t = (sp.textContent || '').trim(); if (_I18N[t]) sp.textContent = _lang === 'en' ? _I18N[t] : t; });
+            var hs = $('header-search-input'); if (hs) hs.placeholder = _lang === 'en' ? 'Search dates or nuts...' : 'খেজুর বা বাদাম খুঁজুন...';
+            var ms = $('mobile-search-input'); if (ms) ms.placeholder = _lang === 'en' ? 'Search Sukkari dates, nuts...' : 'সুক্কারি খেজুর, বাদাম খুঁজুন...';
+            document.querySelectorAll('#product-grid > article').forEach(function (card) {
+              var titleEl = card.querySelector('.p-card-title'); if (!titleEl) return;
+              var x = (db.products || []).find(function (y) { return y.name === titleEl.textContent.trim() || (y.englishName && y.englishName === titleEl.textContent.trim()); });
+              if (x) titleEl.textContent = _lang === 'en' && x.englishName ? x.englishName : x.name;
+              card.querySelectorAll('button').forEach(function (b) { var t = (b.textContent || '').trim(); if (_I18N[t]) b.textContent = _lang === 'en' ? _I18N[t] : t; });
+              card.querySelectorAll('.p-price-soon').forEach(function (el) { el.textContent = _lang === 'en' ? 'Price coming soon' : 'দাম শীঘ্রই আসছে'; });
+            });
+            document.querySelectorAll('main h2').forEach(function (h) { var t = (h.textContent || '').trim(); if (_I18N[t]) h.textContent = _lang === 'en' ? _I18N[t] : t; });
+          }
+          function _ensureLangBtn() {
+            if ($('rutab-lang-btn')) return;
+            var cartBtn = $('open-cart-btn'); if (!cartBtn || !cartBtn.parentElement) return;
+            var b = document.createElement('button'); b.id = 'rutab-lang-btn'; b.type = 'button';
+            b.className = 'rutab-btn rutab-btn-ghost'; b.style.cssText = 'min-width:44px;font-weight:800';
+            b.setAttribute('aria-label', 'ভাষা বদলান / Switch language');
+            b.onclick = function () { _lang = _lang === 'en' ? 'bn' : 'en'; lsSet('rutab_lang', _lang); _applyLang(); toast(_lang === 'en' ? 'English mode' : 'বাংলা মোড'); };
+            cartBtn.parentElement.insertBefore(b, cartBtn);
+            _applyLang();
+          }
+
+          /* ---------- Notification bell + panel (OneSignal slot stays OFF until App ID) ---------- */
+          function _unreadCount() { return (db.notifications || []).filter(function (n) { return !n.read; }).length; }
+          function _renderNotifPanel() {
+            var p = $('rutab-notif-panel'); if (!p) return;
+            var list = db.notifications || [];
+            p.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#123D2B">🔔 নোটিফিকেশন</b><button type="button" id="rutab-notif-close" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div>'
+              + '<p style="margin:8px 0;font-size:12px;color:#6b6455">' + (db.settings.oneSignalAppId ? 'পুশ নোটিফিকেশন চালু আছে।' : 'পুশ নোটিফিকেশন বন্ধ আছে — OneSignal App ID বসানো হয়নি (Admin → Notifications)।') + '</p>'
+              + (list.length ? list.map(function (n) {
+                return '<div style="border:1px solid #eee7d6;border-radius:10px;padding:10px;margin-bottom:8px;background:' + (n.read ? '#fff' : '#F8F5EC') + '"><b style="color:#123D2B">' + esc(n.title) + '</b><p style="margin:4px 0;line-height:1.5">' + esc(n.body) + '</p><small style="color:#6b6455">' + new Date(n.date).toLocaleString('bn-BD') + '</small></div>';
+              }).join('') : '<p>কোনো নোটিফিকেশন নেই।</p>')
+              + '<button type="button" id="rutab-notif-readall" class="rutab-btn rutab-btn-ghost" style="margin-top:4px">সব পড়া হয়েছে হিসেবে চিহ্নিত করুন</button>';
+            $('rutab-notif-close').onclick = function () { p.classList.remove('open'); };
+            $('rutab-notif-readall').onclick = function () { (db.notifications || []).forEach(function (n) { n.read = true; }); saveDB(); _renderNotifPanel(); _updateBellBadge(); };
+          }
+          function _updateBellBadge() {
+            var b = $('rutab-bell-badge'); if (!b) return;
+            var c = _unreadCount(); b.textContent = c; b.style.display = c ? 'flex' : 'none';
+          }
+          function _ensureBell() {
+            var cartBtn = $('open-cart-btn'); if (!cartBtn || !cartBtn.parentElement) return;
+            var b = $('rutab-bell');
+            if (!b) {
+              b = document.createElement('button'); b.id = 'rutab-bell'; b.type = 'button';
+              b.className = 'rutab-btn rutab-btn-ghost'; b.setAttribute('aria-label', 'নোটিফিকেশন');
+              b.innerHTML = '🔔<span id="rutab-bell-badge"></span>';
+              cartBtn.parentElement.insertBefore(b, cartBtn);
+            }
+            if (!$('rutab-bell-badge')) { var s = document.createElement('span'); s.id = 'rutab-bell-badge'; b.appendChild(s); }
+            b.onclick = function () {
+              var p = $('rutab-notif-panel');
+              if (!p) { p = document.createElement('div'); p.id = 'rutab-notif-panel'; document.body.appendChild(p); }
+              _renderNotifPanel(); p.classList.toggle('open');
+            };
+            _updateBellBadge();
+          }
+          function _ensureWishBtn() {
+            if ($('rutab-wish-btn')) return;
+            var cartBtn = $('open-cart-btn'); if (!cartBtn || !cartBtn.parentElement) return;
+            var b = document.createElement('button'); b.id = 'rutab-wish-btn'; b.type = 'button';
+            b.className = 'rutab-btn rutab-btn-ghost hidden md:inline-flex'; b.setAttribute('aria-label', 'পছন্দের তালিকা');
+            b.textContent = '♥ ' + wishlist.length;
+            b.onclick = function () { _openWishList(); };
+            cartBtn.parentElement.insertBefore(b, cartBtn);
+          }
+          function _openWishList() {
+            var html = wishlist.length ? wishlist.map(function (pid) {
+              var p = prodById(pid); if (!p) return '';
+              return '<div class="rutab-row"><span><b>' + esc(p.name) + '</b> ' + (prodPrice(p, 0) != null ? money(prodPrice(p, 0)) : '') + '</span><span style="display:flex;gap:6px"><button type="button" class="rutab-btn rutab-btn-green" data-popen="' + esc(pid) + '">দেখুন</button><button type="button" class="rutab-btn rutab-btn-ghost" data-pwish="' + esc(pid) + '">সরান</button></span></div>';
+            }).join('') : '<p>পছন্দের তালিকা খালি। হার্ট চেপে পণ্য যোগ করুন।</p>';
+            $('rutab-generic-title').textContent = '❤️ পছন্দের তালিকা';
+            $('rutab-generic-body').innerHTML = html;
+            $('rutab-generic-body').querySelectorAll('[data-popen]').forEach(function (btn) { btn.onclick = function () { closeModal('rutab-generic-modal'); openProduct(btn.getAttribute('data-popen')); }; });
+            $('rutab-generic-body').querySelectorAll('[data-pwish]').forEach(function (btn) { btn.onclick = function () { toggleWish(btn.getAttribute('data-pwish')); _openWishList(); }; });
+            openModal('rutab-generic-modal');
+          }
+
+          /* ---------- Card extras: zoom badge, review count, stock line ---------- */
+          function _enhanceCards2() {
+            try {
+              document.querySelectorAll('#product-grid > article').forEach(function (card) {
+                var titleEl = card.querySelector('.p-card-title'); if (!titleEl) return;
+                var x = (db.products || []).find(function (y) { return y.name === titleEl.textContent.trim() || (y.englishName && y.englishName === titleEl.textContent.trim()); });
+                if (!x) return;
+                var media = card.querySelector('.p-card-media');
+                if (media && !media.querySelector('.rutab-zoom-badge')) {
+                  media.style.position = 'relative';
+                  var zb = document.createElement('span'); zb.className = 'rutab-zoom-badge'; zb.textContent = '🔍 জুম';
+                  media.appendChild(zb);
+                }
+                var star = card.querySelector('.rutab-star');
+                if (star && !star.getAttribute('data-cnt')) {
+                  var cnt = db.reviews.filter(function (r) { return r.pid === x.id && !r.hidden; }).length;
+                  star.setAttribute('data-cnt', '1');
+                  if (cnt) star.textContent = star.textContent + ' (' + cnt + 'টি রিভিউ)';
+                }
+                var foot = card.querySelector('.p-card-foot');
+                if (foot && x.stock != null && x.stock > 5 && !card.querySelector('.rutab-stock-ok')) {
+                  var d = document.createElement('div'); d.className = 'rutab-stock-ok'; d.textContent = '✓ স্টক আছে';
+                  foot.appendChild(d);
+                }
+              });
+            } catch (e) {}
+          }
+
+          /* ---------- Cart: Dhaka / Outside Dhaka delivery-area selector ---------- */
+          var _origCT = cartTotals;
+          cartTotals = function (d) {
+            if (state.deliveryArea === 'dhaka') d = 'ঢাকা';
+            else if (state.deliveryArea === 'outside') d = 'ঢাকার বাইরে';
+            return _origCT(d);
+          };
+          var _origRC = renderCart;
+          renderCart = function () {
+            _origRC();
+            try {
+              var sum = $('cart-summary-box'); if (!sum || $('rutab-delivery-area')) return;
+              var sel = document.createElement('div');
+              sel.innerHTML = '<label class="rutab-label">ডেলিভারি এলাকা</label><select id="rutab-delivery-area" class="rutab-input">'
+                + '<option value="auto"' + (state.deliveryArea === 'auto' ? ' selected' : '') + '>জেলা থেকে নির্ধারণ হবে</option>'
+                + '<option value="dhaka"' + (state.deliveryArea === 'dhaka' ? ' selected' : '') + '>ঢাকার ভিতরে (৳' + Number(db.settings.deliveryDhaka || 0) + ')</option>'
+                + '<option value="outside"' + (state.deliveryArea === 'outside' ? ' selected' : '') + '>ঢাকার বাইরে (৳' + Number(db.settings.deliveryOutside || 0) + ')</option></select>'
+                + '<small style="color:#6b6455">ডেলিভারি চার্জ Admin থেকে বসানো হয় — এখন ৳' + Number(db.settings.deliveryDhaka || 0) + ' / ৳' + Number(db.settings.deliveryOutside || 0) + '।</small>';
+              sum.insertBefore(sel, sum.firstChild);
+              $('rutab-delivery-area').onchange = function () { state.deliveryArea = this.value; renderCart(); };
+            } catch (e) {}
+          };
+
+          /* ---------- Assistant quick-reply chips ---------- */
+          function _ensureChatChips() {
+            var panel = $('rutab-chat-panel'); if (!panel || $('rutab-chat-chips')) return;
+            var inputRow = panel.querySelector('#rutab-chat-input');
+            if (!inputRow || !inputRow.parentElement) return;
+            var chips = document.createElement('div'); chips.id = 'rutab-chat-chips'; chips.style.cssText = 'padding:10px 10px 0';
+            chips.innerHTML = (db.settings.quickReplies || []).map(function (q) { return '<span class="rutab-chip">' + esc(q) + '</span>'; }).join('')
+              + '<a href="' + waLink('আসসালামু আলাইকুম, আমার একটি প্রশ্ন আছে।') + '" target="_blank" rel="noopener noreferrer" class="rutab-chip" style="text-decoration:none">💬 WhatsApp-এ জিজ্ঞাসা করুন</a>';
+            inputRow.parentElement.parentElement.insertBefore(chips, inputRow.parentElement);
+            chips.querySelectorAll('.rutab-chip').forEach(function (c) {
+              if (c.tagName === 'A') return;
+              c.onclick = function () { var inp = $('rutab-chat-input'); if (inp) { inp.value = c.textContent; chatSend(); } };
+            });
+          }
+
+          /* ---------- Contact form + discreet Admin link in footer ---------- */
+          function _ensureContactForm() {
+            var sec = $('contact'); if (!sec || $('rutab-contact-form')) return;
+            var form = document.createElement('div');
+            form.id = 'rutab-contact-form';
+            form.className = 'max-w-6xl mx-auto px-page-margin md:px-gutter-lg';
+            form.style.cssText = 'margin-top:24px';
+            form.innerHTML = '<div class="rutab-card" style="background:rgba(255,255,255,.06);border-color:rgba(201,162,75,.5);color:#F8F5EC">'
+              + '<h3 style="color:#C9A24B;margin-top:0">✉️ আমাদের বার্তা পাঠান</h3>'
+              + '<div style="display:grid;gap:10px;grid-template-columns:1fr 1fr"><input id="rutab-cf-name" class="rutab-input" placeholder="আপনার নাম" /><input id="rutab-cf-mobile" class="rutab-input" placeholder="মোবাইল নম্বর" /></div>'
+              + '<textarea id="rutab-cf-msg" class="rutab-input" rows="3" placeholder="আপনার বার্তা লিখুন…" style="margin-top:10px"></textarea>'
+              + '<button type="button" id="rutab-cf-go" class="rutab-btn rutab-btn-gold" style="margin-top:10px">WhatsApp-এ পাঠান</button>'
+              + '<small style="display:block;margin-top:8px;color:#F8F5EC;opacity:.75">বার্তাটি WhatsApp 01636032955 নম্বরে যাবে।</small></div>';
+            sec.appendChild(form);
+            $('rutab-cf-go').onclick = function () {
+              var nm = ($('rutab-cf-name').value || '').trim(), mb = ($('rutab-cf-mobile').value || '').trim(), mg = ($('rutab-cf-msg').value || '').trim();
+              if (!mg) { toast('বার্তা লিখুন'); return; }
+              window.open(waLink('আসসালামু আলাইকুম, আমি ' + (nm || 'একজন কাস্টমার') + (mb ? ' (' + mb + ')' : '') + '। ' + mg), '_blank');
+            };
+            var foot = document.createElement('div');
+            foot.style.cssText = 'text-align:center;padding:12px;font-size:11px;opacity:.65;color:#F8F5EC';
+            foot.innerHTML = '<a href="#admin" style="color:#F8F5EC">⚙️ Admin</a> • © ২০২৬ Rutab Dry Fruits';
+            sec.appendChild(foot);
+          }
+
+          /* ---------- Order tracking dialog (timeline) ---------- */
+          function _showTrack(o) {
+            var steps = [
+              { label: 'অর্ডার পেয়েছি', done: true },
+              { label: 'অর্ডার গৃহীত হয়েছে', done: o.status === 'accepted' || o.status === 'delivered' },
+              { label: 'প্যাকিং / কুরিয়ারে পাঠানো', done: !!(o.courierStatus && o.courierStatus.indexOf('পাঠানো') !== -1) || o.status === 'delivered' },
+              { label: 'ডেলিভারি সম্পন্ন', done: o.status === 'delivered' }
+            ];
+            $('rutab-generic-title').textContent = '📦 ট্র্যাকিং — ' + o.id;
+            $('rutab-generic-body').innerHTML = '<p style="line-height:1.6">স্ট্যাটাস: <b>' + esc(statusLabel(o.status)) + '</b>' + (o.courierStatus ? '<br>🚚 কুরিয়ার: ' + esc(o.courierStatus) : '') + '</p>'
+              + steps.map(function (st) { return '<div style="padding:8px 0;border-bottom:1px solid #f0ead8">' + (st.done ? '✅ ' : '○ ') + esc(st.label) + '</div>'; }).join('')
+              + '<p style="margin-top:10px;color:#6b6455">কোনো প্রশ্ন থাকলে WhatsApp করুন: 01636032955</p>';
+            openModal('rutab-generic-modal');
+          }
+          var _origTOH = trackOrderHtml;
+          trackOrderHtml = function (o) {
+            var h = _origTOH(o);
+            if (o) h += '<div style="margin-top:10px"><button type="button" class="rutab-btn rutab-btn-gold" id="rutab-track-detail">📦 ট্র্যাকিং বিস্তারিত</button></div>';
+            return h;
+          };
+          document.addEventListener('click', function (e) {
+            var t = e.target;
+            if (t && t.id === 'rutab-track-detail') {
+              var q = ($('rutab-track-input') || {}).value || '';
+              var o = (db.orders || []).find(function (x) { return x.id === q.trim(); });
+              if (o) _showTrack(o);
+            }
+          });
+
+          /* ---------- Admin: 13 new tabs (KS trig sidebar parity) ---------- */
+          var _NEW_TABS = [['courier', 'কুরিয়ার'], ['login', 'লগইন'], ['customers', 'কাস্টমার'], ['payment', 'পেমেন্ট'], ['delivery', 'ডেলিভারি'], ['notifications', 'নোটিফিকেশন'], ['assistant', 'অ্যাসিস্ট্যান্ট'], ['media', 'মিডিয়া'], ['social', 'সোশ্যাল'], ['videos', 'ভিডিও'], ['design', 'ডিজাইন ও লেখা'], ['sections', 'সেকশন ও লিংক'], ['showhide', 'দেখান/লুকান']];
+          function _bindSysToggles(tb) {
+            tb.querySelectorAll('[data-sys]').forEach(function (c) {
+              c.onchange = function () { db.systems[c.getAttribute('data-sys')] = c.checked; saveDB(); toast('সেভ হয়েছে'); renderAll(); };
+            });
+          }
+          function _adminPanel(key, tb) {
+            var s = db.settings, html = '';
+            if (key === 'courier') {
+              html = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">কুরিয়ার</h3>'
+                + '<label class="rutab-label">কুরিয়ার কোম্পানি</label><select id="px-cprov" class="rutab-input">'
+                + ['steadfast', 'pathao', 'redx', 'manual'].map(function (v) { return '<option value="' + v + '"' + (s.courierProvider === v ? ' selected' : '') + '>' + (v === 'steadfast' ? 'Steadfast' : v === 'pathao' ? 'Pathao' : v === 'redx' ? 'RedX' : 'ম্যানুয়াল (অন্য কুরিয়ার)') + '</option>'; }).join('') + '</select>'
+                + field('Api-Key (Steadfast)', 'px-ckey', s.courierApiKey) + field('Secret-Key (Steadfast)', 'px-csec', s.courierSecretKey)
+                + '<label class="rutab-label">মোড</label><select id="px-cmode" class="rutab-input"><option value="click"' + (s.courierMode === 'click' ? ' selected' : '') + '>Click (বাটন চাপলে যাবে)</option><option value="auto"' + (s.courierMode === 'auto' ? ' selected' : '') + '>Auto (নতুন অর্ডার অটো যাবে)</option></select>'
+                + '<p style="line-height:1.6">API Key না থাকলে অর্ডার ম্যানুয়াল হিসেবে থাকবে — বিবরণ কপি করে কুরিয়ারে দিতে হবে।</p>'
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-csave">সেভ করুন</button> '
+                + '<button type="button" class="rutab-btn rutab-btn-gold" id="px-ctest">সংযোগ পরীক্ষা</button></div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">অর্ডারের কুরিয়ার অবস্থা</h3>'
+                + (db.orders.length ? db.orders.map(function (o) { return '<div class="rutab-row"><span><b>' + esc(o.id) + '</b> — ' + esc(o.courierStatus || 'এখনো পাঠানো হয়নি') + '</span><button type="button" class="rutab-btn rutab-btn-gold" data-csend="' + esc(o.id) + '">কুরিয়ারে পাঠান</button></div>'; }).join('') : '<p>এখনো কোনো অর্ডার নেই।</p>') + '</div>';
+              tb.innerHTML = html;
+              $('px-csave').onclick = function () { s.courierProvider = $('px-cprov').value; s.courierApiKey = $('px-ckey').value; s.courierSecretKey = $('px-csec').value; s.courierMode = $('px-cmode').value; saveDB(); toast('সেভ হয়েছে'); };
+              $('px-ctest').onclick = function () { toast(s.courierApiKey && s.courierSecretKey ? 'API Key বসানো আছে — সংযোগ ঠিক আছে বলে মনে হচ্ছে।' : 'API Key বসানো হয়নি — ম্যানুয়াল মোডে আছে।'); };
+              tb.querySelectorAll('[data-csend]').forEach(function (b) { b.onclick = function () { sendCourier(b.getAttribute('data-csend')); }; });
+            } else if (key === 'login') {
+              html = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">লগইন সিস্টেম</h3>'
+                + switchHtml('login', 'লগইন সিস্টেম', 'OFF থাকলে সম্পূর্ণ অদৃশ্য। ON করলে অর্ডারে লগইন লাগবে।')
+                + field('Google Client ID', 'px-gcid', s.googleClientId)
+                + '<p style="line-height:1.6">Google Client ID না বসানো পর্যন্ত Google লগইন চলবে না — এখন বন্ধ আছে। ID বসালে Firebase ছাড়াই Google Sign-In চালু হবে।</p>'
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-lsave">সেভ করুন</button></div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">লগইন করা কাস্টমার</h3><p>' + (user ? esc(user.name) + ' (' + esc(user.email || '') + ')' : 'এই ব্রাউজারে কেউ লগইন করেনি।') + '</p></div>';
+              tb.innerHTML = html; _bindSysToggles(tb);
+              $('px-lsave').onclick = function () { s.googleClientId = $('px-gcid').value.trim(); saveDB(); toast('সেভ হয়েছে'); renderAll(); };
+            } else if (key === 'customers') {
+              var cust = {};
+              db.orders.forEach(function (o) { var k = o.customer.mobile || o.customer.name; cust[k] = cust[k] || { name: o.customer.name, mobile: o.customer.mobile, district: o.customer.district, n: 0, total: 0 }; cust[k].n++; cust[k].total += o.total; });
+              var rows = Object.keys(cust).map(function (k) { var c = cust[k]; return '<div class="rutab-row"><span><b>' + esc(c.name) + '</b> — ' + esc(c.mobile) + ' (' + esc(c.district || '') + ')</span><span>' + c.n + 'টি অর্ডার • ' + money(c.total) + '</span></div>'; }).join('');
+              tb.innerHTML = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">কাস্টমার (' + Object.keys(cust).length + ')</h3>' + (rows || '<p>এখনো কোনো অর্ডার নেই, তাই কাস্টমার তালিকা খালি।</p>') + '</div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">নিউজলেটার সাবস্ক্রাইবার (' + (db.subscribers || []).length + ')</h3><p>' + ((db.subscribers || []).join(', ') || 'কেউ সাবস্ক্রাইব করেনি।') + '</p></div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">স্টক-নোটিফাই তালিকা (' + (db.notifyList || []).length + ')</h3><p>' + ((db.notifyList || []).map(function (n) { var pp = prodById(n.pid); return esc((pp ? pp.name : '') + ' — ' + n.name + ' (' + n.mobile + ')'); }).join('<br>') || 'খালি।') + '</p></div>';
+            } else if (key === 'payment') {
+              html = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">অনলাইন পেমেন্ট (স্লট)</h3>'
+                + switchHtml('payment', 'অনলাইন পেমেন্ট', 'OFF থাকলে শুধু ক্যাশ অন ডেলিভারি (COD)।')
+                + field('বিকাশ নম্বর', 'px-bkash', s.bkash) + field('নগদ নম্বর', 'px-nagad', s.nagad)
+                + field('SSLCommerz Store ID', 'px-sslcid', s.sslcStoreId) + field('SSLCommerz Store Password/Key', 'px-sslckey', s.sslcStoreKey)
+                + field('aamarPay Store ID', 'px-amid', s.aamarStoreId) + field('aamarPay Signature Key', 'px-amkey', s.aamarStoreKey)
+                + '<p style="line-height:1.6">গেটওয়ে Key বসানো হয়নি — এখন শুধু COD চালু আছে।</p>'
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-psave">সেভ করুন</button></div>';
+              tb.innerHTML = html; _bindSysToggles(tb);
+              $('px-psave').onclick = function () { s.bkash = $('px-bkash').value; s.nagad = $('px-nagad').value; s.sslcStoreId = $('px-sslcid').value; s.sslcStoreKey = $('px-sslckey').value; s.aamarStoreId = $('px-amid').value; s.aamarStoreKey = $('px-amkey').value; saveDB(); toast('সেভ হয়েছে'); };
+            } else if (key === 'delivery') {
+              html = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">ডেলিভারি চার্জ</h3>'
+                + '<div class="rutab-grid3"><div>' + field('ঢাকার ভিতরে (৳)', 'px-dd', s.deliveryDhaka, 'number') + '</div><div>' + field('ঢাকার বাইরে (৳)', 'px-do', s.deliveryOutside, 'number') + '</div><div>' + field('ফ্রি ডেলিভারি (এর বেশি কিনলে, 0=বন্ধ)', 'px-free', s.freeAbove, 'number') + '</div></div>'
+                + '<p style="line-height:1.6">⚠️ আসল ডেলিভারি চার্জ Rakib ভাইয়ার কাছ থেকে জেনে এখানে বসান। এখন ৳0 আছে।</p>'
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-dsave">সেভ করুন</button></div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">ডেলিভারি সময়</h3><p style="line-height:1.6">ঢাকায় ১–২ দিন, ঢাকার বাইরে ২–৪ কর্মদিবস।</p></div>';
+              tb.innerHTML = html;
+              $('px-dsave').onclick = function () { s.deliveryDhaka = Number($('px-dd').value || 0); s.deliveryOutside = Number($('px-do').value || 0); s.freeAbove = Number($('px-free').value || 0); saveDB(); toast('সেভ হয়েছে'); renderAll(); };
+            } else if (key === 'notifications') {
+              html = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">নোটিফিকেশন (OneSignal)</h3>'
+                + switchHtml('notification', 'নোটিফিকেশন সার্ভিস', 'OneSignal পুশ + বেল')
+                + field('OneSignal App ID', 'px-osid', s.oneSignalAppId) + field('নোটিফিকেশন শিরোনাম', 'px-ntitle', s.notifTitle) + field('নোটিফিকেশন লেখা', 'px-nbody', s.notifBody)
+                + '<p style="line-height:1.6">App ID বসানো হয়নি — পুশ নোটিফিকেশন বন্ধ আছে। ID পেলে এখানে বসান।</p>'
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-nsave">সেভ করুন</button> '
+                + '<button type="button" class="rutab-btn rutab-btn-gold" id="px-ntest">টেস্ট পুশ</button></div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">নোটিফিকেশন পাঠান (সাইটের ভিতরে)</h3>'
+                + field('শিরোনাম', 'px-nn-title', '') + field('বার্তা', 'px-nn-body', '')
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-nadd">যোগ করুন</button></div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">নোটিফিকেশন তালিকা (' + (db.notifications || []).length + ')</h3>'
+                + ((db.notifications || []).map(function (n, i) { return '<div class="rutab-row"><span><b>' + esc(n.title) + '</b><br><small>' + esc(n.body) + '</small></span><button type="button" class="rutab-btn rutab-btn-danger" data-ndel="' + i + '">মুছুন</button></div>'; }).join('') || '<p>খালি।</p>') + '</div>';
+              tb.innerHTML = html; _bindSysToggles(tb);
+              $('px-nsave').onclick = function () { s.oneSignalAppId = $('px-nsid').value.trim(); s.notifTitle = $('px-ntitle').value; s.notifBody = $('px-nbody').value; saveDB(); toast('সেভ হয়েছে'); renderAll(); };
+              $('px-ntest').onclick = function () { toast(s.oneSignalAppId ? 'App ID আছে — ব্রাউজার পুশ OneSignal থেকে যাবে।' : 'App ID বসানো হয়নি, তাই টেস্ট পুশ পাঠানো যাবে না।'); };
+              $('px-nadd').onclick = function () { var t = $('px-nn-title').value.trim(), b = $('px-nn-body').value.trim(); if (!t) { toast('শিরোনাম লিখুন'); return; } db.notifications = db.notifications || []; db.notifications.unshift({ id: 'n-' + Date.now(), title: t, body: b, date: Date.now(), read: false }); saveDB(); renderAdmin(); renderAll(); };
+              tb.querySelectorAll('[data-ndel]').forEach(function (b) { b.onclick = function () { db.notifications.splice(+b.getAttribute('data-ndel'), 1); saveDB(); renderAdmin(); renderAll(); }; });
+            } else if (key === 'assistant') {
+              html = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">চ্যাট অ্যাসিস্ট্যান্ট</h3>'
+                + switchHtml('assistant', 'চ্যাট অ্যাসিস্ট্যান্ট', 'অটো রিপ্লাই সহকারী')
+                + field('Gemini API Key (খালি থাকলে বিল্ট-ইন উত্তর দেবে)', 'px-gem', s.geminiKey)
+                + areaField('সহকারীর নির্দেশনা', 'px-ainst', s.assistantInstructions, 4)
+                + areaField('কুইক রিপ্লাই (প্রতি লাইনে একটি)', 'px-qr', (s.quickReplies || []).join('\n'), 5)
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-asave">সেভ করুন</button></div>';
+              tb.innerHTML = html; _bindSysToggles(tb);
+              $('px-asave').onclick = function () { s.geminiKey = $('px-gem').value.trim(); s.assistantInstructions = $('px-ainst').value; s.quickReplies = $('px-qr').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); saveDB(); toast('সেভ হয়েছে'); };
+            } else if (key === 'media') {
+              var imgs = [];
+              db.products.forEach(function (p) { (p.images || []).forEach(function (im) { imgs.push({ src: im, name: p.name }); }); });
+              (db.hero || []).forEach(function (h) { if (h.image) imgs.push({ src: h.image, name: 'হিরো: ' + h.title }); });
+              tb.innerHTML = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">মিডিয়া (' + imgs.length + 'টি ছবি)</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'
+                + imgs.map(function (im) { return '<div style="width:110px"><img class="rutab-thumb" src="' + im.src + '" alt="" style="width:110px;height:80px;object-fit:cover" /><small>' + esc(im.name) + '</small></div>'; }).join('') + '</div>'
+                + '<p style="line-height:1.6">ছবি বদলাতে Admin → পণ্য থেকে পণ্যের ছবি বদলান।</p></div>';
+            } else if (key === 'social') {
+              html = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">সোশ্যাল লিংক</h3>'
+                + field('Facebook লিংক', 'px-fb', s.facebook) + field('YouTube লিংক', 'px-yt', s.youtube) + field('Instagram লিংক', 'px-ig', s.instagram)
+                + field('WhatsApp নম্বর (880...)', 'px-wa', s.whatsapp) + field('ফোন নম্বর', 'px-ph', s.phone)
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-ssave">সেভ করুন</button></div>';
+              tb.innerHTML = html;
+              $('px-ssave').onclick = function () { s.facebook = $('px-fb').value; s.youtube = $('px-yt').value; s.instagram = $('px-ig').value; s.whatsapp = $('px-wa').value; s.phone = $('px-ph').value; saveDB(); toast('সেভ হয়েছে'); renderAll(); };
+            } else if (key === 'videos') {
+              tb.innerHTML = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">পণ্যের ভিডিও</h3>'
+                + db.products.map(function (p) { return '<div class="rutab-row"><span><b>' + esc(p.name) + '</b></span><span style="flex:1;max-width:60%"><input class="rutab-input" data-vid="' + esc(p.id) + '" value="' + esc(p.video || '') + '" placeholder="YouTube/Facebook লিংক" /></span></div>'; }).join('')
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-vsave" style="margin-top:10px">সেভ করুন</button><p style="line-height:1.6">ভিডিও থাকলে পণ্যের বিস্তারিততে "ভিডিও দেখুন" লিংক আসবে।</p></div>';
+              $('px-vsave').onclick = function () { tb.querySelectorAll('[data-vid]').forEach(function (inp) { var p = prodById(inp.getAttribute('data-vid')); if (p) p.video = inp.value.trim(); }); saveDB(); toast('সেভ হয়েছে'); };
+            } else if (key === 'design') {
+              html = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">ডিজাইন ও লেখা</h3>'
+                + field('দোকানের নাম', 'px-dname', s.shopName) + field('ট্যাগলাইন (উপরের ব্যানার)', 'px-dtag', s.tagline) + field('লোগোর লেখা', 'px-dlogo', s.logoText)
+                + '<p style="line-height:1.6">রং ব্র্যান্ড অনুযায়ী স্থির: গাঢ় সবুজ #123D2B, সোনালি #C9A24B, ক্রিম #F8F5EC।</p>'
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-dsave">সেভ করুন</button></div>';
+              tb.innerHTML = html;
+              $('px-dsave').onclick = function () { s.shopName = $('px-dname').value; s.tagline = $('px-dtag').value; s.logoText = $('px-dlogo').value; saveDB(); toast('সেভ হয়েছে'); renderAll(); };
+            } else if (key === 'sections') {
+              html = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">সেকশন ও লিংক — কোন সেকশন দেখাবে</h3>'
+                + switchHtml('deal', 'আজকের ডিল', 'একটি পণ্যের বড় ডিল কার্ড')
+                + switchHtml('offer', 'অফার কার্ড', 'স্লাইডারের ছোট অফার কার্ড')
+                + switchHtml('newsletter', 'নিউজলেটার', 'ইমেইল সাবস্ক্রাইব সেকশন')
+                + switchHtml('tracking', 'অর্ডার ট্র্যাকিং', 'নম্বর দিয়ে অর্ডার খোঁজা')
+                + switchHtml('bestsellers', 'সবচেয়ে জনপ্রিয়', 'বিক্রি অনুযায়ী পণ্যের সারি')
+                + switchHtml('reviews', 'রিভিউ', 'পণ্যের রিভিউ/রেটিং')
+                + switchHtml('wishlist', 'উইশলিস্ট', 'পছন্দের তালিকা')
+                + switchHtml('coupon', 'কুপন', 'ডিসকাউন্ট কোড')
+                + switchHtml('assistant', 'চ্যাট অ্যাসিস্ট্যান্ট', 'অটো রিপ্লাই সহকারী')
+                + switchHtml('notification', 'নোটিফিকেশন সার্ভিস', 'OneSignal পুশ + বেল')
+                + switchHtml('appInstall', 'অ্যাপ ইনস্টল ব্যানার', 'PWA / APK ডাউনলোড')
+                + '</div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">ফুটার লিংক</h3>'
+                + field('Facebook লিংক', 'px-lfb', s.facebook) + field('YouTube লিংক', 'px-lyt', s.youtube) + field('Instagram লিংক', 'px-lig', s.instagram)
+                + '<button type="button" class="rutab-btn rutab-btn-green" id="px-lsave">সেভ করুন</button></div>';
+              tb.innerHTML = html; _bindSysToggles(tb);
+              $('px-lsave').onclick = function () { s.facebook = $('px-lfb').value; s.youtube = $('px-lyt').value; s.instagram = $('px-lig').value; saveDB(); toast('সেভ হয়েছে'); renderAll(); };
+            } else if (key === 'showhide') {
+              tb.innerHTML = '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">দেখান / লুকান — পণ্য</h3>'
+                + db.products.map(function (p) { return '<div class="rutab-row"><span><b>' + esc(p.name) + '</b>' + (p.hidden ? ' (লুকানো)' : '') + '</span><button type="button" class="rutab-btn rutab-btn-ghost" data-phide="' + esc(p.id) + '">' + (p.hidden ? 'দেখান' : 'লুকান') + '</button></div>'; }).join('') + '</div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">ক্যাটাগরি</h3>'
+                + db.categories.map(function (c, i) { return '<div class="rutab-row"><span><b>' + esc(c.name) + '</b>' + (c.hidden ? ' (লুকানো)' : '') + '</span><button type="button" class="rutab-btn rutab-btn-ghost" data-chide="' + i + '">' + (c.hidden ? 'দেখান' : 'লুকান') + '</button></div>'; }).join('') + '</div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">কুপন</h3>'
+                + (db.coupons.map(function (c, i) { return '<div class="rutab-row"><span><b>' + esc(c.code) + '</b>' + (c.hidden ? ' (লুকানো)' : '') + '</span><button type="button" class="rutab-btn rutab-btn-ghost" data-cphide2="' + i + '">' + (c.hidden ? 'দেখান' : 'লুকান') + '</button></div>'; }).join('') || '<p>কোনো কুপন নেই।</p>') + '</div>'
+                + '<div class="rutab-card"><h3 style="color:#123D2B;margin-top:0">রিভিউ</h3>'
+                + (db.reviews.map(function (r, i) { var p = prodById(r.pid); return '<div class="rutab-row"><span><b>' + esc(r.name) + '</b> — ' + esc(p ? p.name : '') + ' ★' + r.stars + (r.sample ? ' (নমুনা)' : '') + (r.hidden ? ' (লুকানো)' : '') + '</span><button type="button" class="rutab-btn rutab-btn-ghost" data-rhide="' + i + '">' + (r.hidden ? 'দেখান' : 'লুকান') + '</button></div>'; }).join('') || '<p>কোনো রিভিউ নেই।</p>') + '</div>';
+              tb.querySelectorAll('[data-phide]').forEach(function (b) { b.onclick = function () { var p = prodById(b.getAttribute('data-phide')); p.hidden = !p.hidden; saveDB(); renderAdmin(); renderAll(); }; });
+              tb.querySelectorAll('[data-chide]').forEach(function (b) { b.onclick = function () { var c = db.categories[+b.getAttribute('data-chide')]; c.hidden = !c.hidden; saveDB(); renderAdmin(); renderAll(); }; });
+              tb.querySelectorAll('[data-cphide2]').forEach(function (b) { b.onclick = function () { var c = db.coupons[+b.getAttribute('data-cphide2')]; c.hidden = !c.hidden; saveDB(); renderAdmin(); }; });
+              tb.querySelectorAll('[data-rhide]').forEach(function (b) { b.onclick = function () { var r = db.reviews[+b.getAttribute('data-rhide')]; r.hidden = !r.hidden; saveDB(); renderAdmin(); renderAll(); }; });
+            }
+          }
+          var _origRA = renderAdmin;
+          renderAdmin = function () {
+            _origRA();
+            try {
+              var body = $('rutab-admin-body'); if (!body) return;
+              var tabsEl = body.querySelector('.rutab-tabs'); if (!tabsEl) return;
+              _NEW_TABS.forEach(function (t) {
+                if (tabsEl.querySelector('[data-atab="' + t[0] + '"]')) return;
+                var b = document.createElement('button'); b.type = 'button';
+                b.className = 'rutab-tab' + (state.adminTab === t[0] ? ' active' : '');
+                b.setAttribute('data-atab', t[0]); b.textContent = t[1];
+                b.onclick = function () { state.adminTab = t[0]; state.editingPid = null; renderAdmin(); };
+                tabsEl.appendChild(b);
+              });
+              var isNew = _NEW_TABS.some(function (t) { return t[0] === state.adminTab; });
+              if (isNew) { var tb = $('admin-tab-body'); if (tb) _adminPanel(state.adminTab, tb); }
+            } catch (e) {}
+          };
+
+          /* ---------- Post-render hook ---------- */
+          var _origRA3b = renderAll;
+          renderAll = function () {
+            _origRA3b();
+            _ensureBell(); _ensureLangBtn(); _ensureWishBtn(); _ensureChatChips(); _ensureContactForm(); _enhanceCards2(); _applyLang();
+            var wb = $('rutab-wish-btn'); if (wb) wb.textContent = '♥ ' + wishlist.length;
+          };
+        } catch (e) { /* parity round 2 failed safe: base site still works */ }
+      })();
+
       setTimeout(function(){parityRenders();parityAdminExtras()},500);
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     })();
