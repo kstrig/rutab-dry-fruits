@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<!-- RUTAB BUILD 20261208-premium -->
+<!-- RUTAB BUILD 20261208-premium2 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rutab — প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস</title>
@@ -410,6 +410,7 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 .app-ico{width:42px;height:42px;border-radius:12px;background:linear-gradient(150deg,var(--green),var(--green2));display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
 .app-x{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--muted);font-size:14px;cursor:pointer}
 @media(min-width:769px){.mobile-only{display:none!important}}
+@media(max-width:768px){.topbar .searchbar{display:none}.icobtn.headcart{display:none}}
 .entrybanner{margin:10px 12px 0;background:var(--card);border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
 .entrybanner .btn{padding:8px 12px;white-space:nowrap}
 </style>
@@ -429,7 +430,7 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
       <button class="icobtn" id="langBtn" onclick="setLang(DB.settings.lang==='en'?'bn':'en')" aria-label="Language">EN</button>
       <button class="icobtn" onclick="openNotifs()" aria-label="নোটিফিকেশন">🔔<span class="bdg hidden" id="notifBadge">0</span></button>
       <button class="icobtn" onclick="openWishlist()" aria-label="পছন্দের তালিকা">♥ <span id="wishCount">0</span></button>
-      <button class="icobtn" onclick="toggleCart()" aria-label="কার্ট">🛒 <span class="bdg" id="cartBadge">0</span></button>
+      <button class="icobtn headcart" onclick="toggleCart()" aria-label="কার্ট">🛒 <span class="bdg" id="cartBadge">0</span></button>
            <button class="icobtn desk-only" onclick="openProfile()" aria-label="প্রোফাইল">👤</button>     </div>
   </div>
   
@@ -652,7 +653,7 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 <div id="toast"></div>
 <script>
 /* ================= Rutab FRESH — Uber Eats style, dates shop ================= */
-window.RUTAB_BUILD='20261208-premium';
+window.RUTAB_BUILD='20261208-premium2';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function bn(n){var l='bn-BD';try{if(DB&&DB.settings&&DB.settings.lang==='en')l='en-US'}catch(e){}return Number(n||0).toLocaleString(l)}
