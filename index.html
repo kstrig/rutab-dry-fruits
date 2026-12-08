@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<!-- RUTAB BUILD 20261208-bottomnav -->
+<!-- RUTAB BUILD 20261208-premium -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rutab — প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস</title>
@@ -41,6 +41,9 @@ header.app{position:sticky;top:0;z-index:60;background:var(--green);color:#fff}
 .topbar .pin{font-size:12px;color:var(--soft);white-space:nowrap}
 .topbar .pin b{color:#fff}
 .brand{font-size:26px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+.brand .monogram{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1B5C3F,#081F14);border:2px solid #C9A227;color:#E8C766;font-size:25px;font-weight:800;margin-right:8px;vertical-align:middle;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.brand .brandtxt{display:inline-block;vertical-align:middle;line-height:1.05}
+.brand .brandtxt small{display:block;font-size:10px;letter-spacing:4px;color:#E8C766;font-weight:600}
 .brand span{color:var(--gold2)}
 .brand small{display:block;font-size:10px;font-weight:500;color:var(--soft);letter-spacing:2px}
 .searchrow{flex:1;display:flex;align-items:center;background:var(--card);border-radius:99px;padding:3px 3px 3px 18px;min-width:0}
@@ -146,14 +149,20 @@ footer.site h4{color:#fff;margin-bottom:8px}
 footer.site p,footer.site a{font-size:14px;line-height:1.8;color:var(--soft);text-decoration:none;display:block}
 footer.site a:hover{color:#fff}
 /* ===== Bottom nav ===== */
-nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navbg);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);min-height:70px;box-shadow:0 -6px 18px rgba(11,31,22,.10)}
-nav.bottom button{flex:1;min-height:70px;padding:10px 2px 12px;font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
-nav.bottom button .ic{font-size:27px;line-height:1}
-nav.bottom button.on{color:var(--accent2);font-weight:800}
-nav.bottom button.on::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:46px;height:4px;border-radius:0 0 6px 6px;background:var(--gold)}
+nav.bottom{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(135deg,var(--green),var(--deep));border:1px solid rgba(201,162,39,.45);border-radius:26px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.09);display:flex;padding:6px;min-height:64px}
+nav.bottom button{flex:1;min-height:56px;padding:8px 2px 7px;font-size:11px;font-weight:700;color:rgba(255,255,255,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;border-radius:20px;background:transparent;border:0}
+nav.bottom button .ic{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+nav.bottom button .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom button.on{color:#E8C766;background:rgba(201,162,39,.18);font-weight:800}
 nav.bottom button.on .ic{animation:bump .35s ease}
-nav.bottom button .cnt{position:absolute;top:8px;right:calc(50% - 20px);background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:99px;display:flex;align-items:center;justify-content:center}
-.fab-wa{position:fixed;right:14px;bottom:92px;z-index:55;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;font-size:26px;box-shadow:0 8px 22px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;text-decoration:none}
+nav.bottom button .cnt{position:absolute;top:2px;right:calc(50% - 24px);background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:99px;display:flex;align-items:center;justify-content:center;border:2px solid #081F14}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.32);transform:translateY(105%);transition:transform .35s ease;max-height:86vh;display:flex;flex-direction:column}
+.sheet.show{transform:translateY(0)}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:10px auto 2px;flex:0 0 auto}
+.srow{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.srow img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:0 0 auto}
+#searchSheet .searchrow input{flex:1;min-width:0}
+.fab-wa{position:fixed;right:14px;bottom:92px;z-index:55;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;font-size:26px;border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;text-decoration:none}
 .fab-top{position:fixed;left:14px;bottom:92px;z-index:55;background:var(--card);border:1.5px solid var(--line);width:44px;height:44px;border-radius:50%;font-size:18px;box-shadow:var(--shadow);display:none}
 /* ===== Drawer / modal / panels ===== */
 .overlay{position:fixed;inset:0;background:rgba(11,31,22,.55);z-index:80;opacity:0;visibility:hidden;transition:.3s}
@@ -412,7 +421,7 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 <!-- Header -->
 <header class="app">
   <div class="topbar">
-    <div class="brand"><img id="brandLogo" class="brandlogo hidden" alt="">Rutab<span>🌴</span><small>DRY FRUITS</small></div>     <nav class="desk" id="deskNav">     <button class="on" onclick="goHome()" data-bn="হোম" data-en="Home">হোম</button>     <button onclick="scrollToId('productsSec')" data-bn="পণ্য" data-en="Products">পণ্য</button>     <button onclick="openTrack()" data-bn="অর্ডার" data-en="Orders">অর্ডার</button>     <button onclick="scrollToId('dealsSec')" data-bn="ডিলস" data-en="Deals">ডিলস</button>     <button onclick="openProfile()" data-bn="প্রোফাইল" data-en="Profile">প্রোফাইল</button>     <button onclick="openHelp()" data-bn="সাহায্য কেন্দ্র" data-en="Help Center">সাহায্য কেন্দ্র</button>   </nav>     <div class="searchbar"><div class="searchwrap">
+    <div class="brand"><img id="brandLogo" class="brandlogo hidden" alt=""><span class="monogram">R</span><span class="brandtxt">Rutab<small>DRY FRUITS</small></span></div>     <nav class="desk" id="deskNav">     <button class="on" onclick="goHome()" data-bn="হোম" data-en="Home">হোম</button>     <button onclick="scrollToId('productsSec')" data-bn="পণ্য" data-en="Products">পণ্য</button>     <button onclick="openTrack()" data-bn="অর্ডার" data-en="Orders">অর্ডার</button>     <button onclick="scrollToId('dealsSec')" data-bn="ডিলস" data-en="Deals">ডিলস</button>     <button onclick="openProfile()" data-bn="প্রোফাইল" data-en="Profile">প্রোফাইল</button>     <button onclick="openHelp()" data-bn="সাহায্য কেন্দ্র" data-en="Help Center">সাহায্য কেন্দ্র</button>   </nav>     <div class="searchbar"><div class="searchwrap">
     <div class="searchrow"><input id="searchInput" placeholder="খেজুর, বাদাম খুঁজুন…" data-bn-ph="খেজুর, বাদাম খুঁজুন…" data-en-ph="Search dates, nuts…" autocomplete="off"><button class="search-go" onclick="doSearch()" aria-label="Search">🔍</button></div>
     <div class="sugg hidden" id="sugg"></div>
   </div></div>
@@ -520,14 +529,22 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 
 <!-- Bottom nav -->
 <nav class="bottom" id="bottomNav">
-  <button class="on" onclick="navGo('home',this)"><span class="ic">🏠</span><span data-bn="হোম" data-en="Home">হোম</span></button>
-  <button onclick="navGo('products',this)"><span class="ic">🛍️</span><span data-bn="পণ্য" data-en="Shop">পণ্য</span></button>
-  <button onclick="navGo('search',this)"><span class="ic">🔍</span><span data-bn="সার্চ" data-en="Search">সার্চ</span></button>
-  <button onclick="navGo('cart',this)"><span class="ic">🛒</span><span data-bn="কার্ট" data-en="Cart">কার্ট</span><span class="cnt hidden" id="botCartCnt">0</span></button>
-  <button onclick="navGo('profile',this)"><span class="ic">👤</span><span data-bn="প্রোফাইল" data-en="Profile">প্রোফাইল</span></button>
+  <button class="on" onclick="navGo('home',this)"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><span data-bn="হোম" data-en="Home">হোম</span></button>
+  <button onclick="navGo('products',this)"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l1.2 13H4.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span><span data-bn="পণ্য" data-en="Shop">পণ্য</span></button>
+  <button onclick="navGo('search',this)"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></span><span data-bn="সার্চ" data-en="Search">সার্চ</span></button>
+  <button onclick="navGo('cart',this)"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.4h11.2L21 8H7"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span><span data-bn="কার্ট" data-en="Cart">কার্ট</span><span class="cnt hidden" id="botCartCnt">0</span></button>
+  <button onclick="navGo('profile',this)"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.8 4.6-5.5 8-5.5s6.6 1.7 8 5.5"/></svg></span><span data-bn="প্রোফাইল" data-en="Profile">প্রোফাইল</span></button>
 </nav>
 <button class="fab-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <button class="chatfab" id="chatFab" onclick="toggleChat()">💬</button>
+<a class="fab-wa" href="https://wa.me/8801636032955" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<div class="sheet" id="searchSheet">
+  <div class="grab"></div>
+  <header style="display:flex;align-items:center;gap:10px;padding:6px 16px 10px"><b style="flex:1;font-size:18px">🔍 খুঁজুন</b><button class="back3d" style="width:38px;height:38px;font-size:16px" onclick="closeSearchSheet()">✕</button></header>
+  <div style="padding:0 16px 12px"><div class="searchrow"><input id="searchSheetInput" placeholder="খেজুর, বাদাম খুঁজুন…" autocomplete="off" oninput="renderSheetResults(this.value)" onkeydown="if(event.key==='Enter')doSheetSearch()"><button class="search-go" onclick="doSheetSearch()" aria-label="Search">🔍</button></div></div>
+  <div style="padding:0 16px 8px;display:flex;gap:8px;flex-wrap:wrap" id="sheetChips"></div>
+  <div style="flex:1;overflow-y:auto;padding:4px 16px calc(16px + env(safe-area-inset-bottom))" id="sheetResults"></div>
+</div>
 
 <!-- Chat -->
 <div class="chatbox" id="chatBox">
@@ -617,7 +634,7 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 
 <!-- Admin -->
 <div class="admin" id="adminPanel">
-  <div class="abar"><b>⚙️ Admin প্যানেল — Rutab</b><span><button class="sbtn gold" onclick="adminBackup()">💾 Backup</button> <button class="sbtn grey" onclick="closeAdmin()">✕ বন্ধ</button></span></div>
+  <div class="abar"><b>⚙️ Admin প্যানেল — Rutab</b><span><button class="sbtn gold" onclick="openAdminApp()">📱 Admin অ্যাপ</button> <button class="sbtn gold" onclick="adminBackup()">💾 Backup</button> <button class="sbtn grey" onclick="closeAdmin()">✕ বন্ধ</button></span></div>
   <div id="adminGate" style="max-width:380px;margin:60px auto;padding:20px">
     <div class="acard" style="text-align:center"><h3>🔐 Admin প্যানেল</h3><p style="color:var(--muted);font-size:14px">PIN দিন</p>
     <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:20px;margin:12px 0">
@@ -635,7 +652,7 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 <div id="toast"></div>
 <script>
 /* ================= Rutab FRESH — Uber Eats style, dates shop ================= */
-window.RUTAB_BUILD='20261208-bottomnav';
+window.RUTAB_BUILD='20261208-premium';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function bn(n){var l='bn-BD';try{if(DB&&DB.settings&&DB.settings.lang==='en')l='en-US'}catch(e){}return Number(n||0).toLocaleString(l)}
@@ -783,7 +800,7 @@ function applyHero(){
  var hi=$('#heroFloatImg');if(hi&&s.heroImg)hi.src=s.heroImg;
  var fb=$('#footAbout');if(fb&&s.footerText)fb.textContent=s.footerText;
  var hb=$('#heroBadge');if(hb)hb.textContent=en?(s.heroBadgeEn||s.heroBadgeBn||''):(s.heroBadgeBn||s.heroBadgeEn||'');
- var lg=$('#brandLogo');if(lg){if(s.logo){lg.src=s.logo;lg.classList.remove('hidden')}else{lg.classList.add('hidden')}}
+ var lg=$('#brandLogo');if(lg){if(s.logo){lg.src=s.logo;lg.classList.remove('hidden')}else{lg.classList.add('hidden')}var mg=document.querySelector('.brand .monogram');if(mg)mg.style.display=s.logo?'none':'';var bt=document.querySelector('.brand .brandtxt');if(bt)bt.style.display=s.logo?'none':''}
 }
 function applyLang(){
  var l=DB.settings.lang||'bn',en=l==='en';
@@ -1016,8 +1033,13 @@ $('#splash').addEventListener('click',function(){$('#splash').classList.add('gon
 function scrollToId(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
 function goHome(){window.scrollTo({top:0,behavior:'smooth'})}
 function navGo(v,btn){$$('#bottomNav button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');
- if(v==='home')goHome();else if(v==='products')scrollToId('productsSec');else if(v==='search')focusSearch();else if(v==='cart')toggleCart();else if(v==='profile')openProfile();}
-function focusSearch(){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){var s=$('#searchInput');if(s)s.focus();},450);}
+ if(v==='home')goHome();else if(v==='products')scrollToId('productsSec');else if(v==='search')openSearchSheet();else if(v==='cart')toggleCart();else if(v==='profile')openProfile();}
+function openSearchSheet(){var s=$('#searchSheet');if(!s)return;s.classList.add('show');$('#overlay').classList.add('show');renderSheetChips();renderSheetResults(($('#searchSheetInput')||{value:''}).value||'');setTimeout(function(){var i=$('#searchSheetInput');if(i)i.focus()},320);}
+function closeSearchSheet(){var s=$('#searchSheet');if(s)s.classList.remove('show');$('#overlay').classList.remove('show');}
+function renderSheetChips(){var box=$('#sheetChips');if(!box)return;var tags=['সুক্কারি','আজওয়া','মরিয়ম','কম্বো','গিফট'];box.innerHTML=tags.map(function(t){return '<button class="chip" onclick="sheetTag(\''+t+'\')">'+t+'</button>'}).join('');}
+function sheetTag(t){var i=$('#searchSheetInput');if(i)i.value=t;renderSheetResults(t);}
+function renderSheetResults(q){var box=$('#sheetResults');if(!box)return;q=(q||'').trim();var list=DB.products.filter(function(p){return !p.hidden&&(!q||(p.name+(p.en||'')).indexOf(q)>=0)});box.innerHTML=(q?'':'<div style="color:var(--muted);font-size:13px;margin:6px 0 10px">জনপ্রিয় খুঁজুন — নিচের যেকোনো একটিতে চাপ দিন, অথবা লিখে খুঁজুন।</div>')+(list.length?list.map(function(p){return '<div class="srow" onclick="closeSearchSheet();openProduct(\''+p.id+'\')"><img src="'+esc(p.images[0]||'')+'" alt=""><div style="flex:1;min-width:0"><b>'+esc(pName(p))+'</b><div style="font-size:13px;color:var(--muted)">'+(p.price?tk(p.price):tx('soon'))+'</div></div><span style="color:#C9A227;font-size:20px">›</span></div>'}).join(''):'<div class="empty">কোনো পণ্য পাওয়া যায়নি</div>');}
+function doSheetSearch(){var q=($('#searchSheetInput')||{value:''}).value;$('#searchInput').value=q;renderProducts();closeSearchSheet();scrollToId('productsSec');}
 window.addEventListener('scroll',function(){$('#toTop').style.display=window.scrollY>400?'block':'none'});
 /* ---- scroll reveal: animate in every time an element enters view (up or down) ---- */
 var rvObs=null;
@@ -1339,7 +1361,7 @@ function toggleCart(){$('#cartDrawer').classList.add('show');$('#overlay').class
 function prefillCheckout(){var d=(DB.addresses||[]).find(function(a){return a.def})||DB.addresses[0];if(!d)return;if(!$('#coName').value)$('#coName').value=d.name||'';if(!$('#coMobile').value)$('#coMobile').value=d.mobile||'';if(!$('#coDistrict').value)$('#coDistrict').value=d.district||'';if(!$('#coArea').value)$('#coArea').value=d.area||'';if(!$('#coAddr').value)$('#coAddr').value=d.address||'';}
 function fillAddrSel(){var s=$('#coAddrPick');if(!s)return;var list=DB.addresses||[];s.innerHTML='<option value="">'+tx('newAddr')+'</option>'+list.map(function(a,i){return '<option value="'+i+'">'+esc(a.label||a.address)+'</option>'}).join('');}
 function pickAddr(i){var a=(DB.addresses||[])[+i];if(!a)return;$('#coName').value=a.name||'';$('#coMobile').value=a.mobile||'';$('#coDistrict').value=a.district||'';$('#coArea').value=a.area||'';$('#coAddr').value=a.address||'';}
-function closeAll(){$('#cartDrawer').classList.remove('show');$('#overlay').classList.remove('show');$$('.modal').forEach(function(m){m.classList.remove('show')})}
+function closeAll(){$('#cartDrawer').classList.remove('show');var ss=$('#searchSheet');if(ss)ss.classList.remove('show');$('#overlay').classList.remove('show');$$('.modal').forEach(function(m){m.classList.remove('show')})}
 function closeModal(){$$('.modal').forEach(function(m){m.classList.remove('show')})}
 /* ---- in-site checkout (NO WhatsApp order) ---- */
 function waIntl(){return (DB.settings.wa||'8801636032955').replace(/\D/g,'')}
@@ -1384,7 +1406,7 @@ function placeOrder(){
  var sub=cartSubtotal(),discAmt=couponDiscount(sub),appDisc=appDiscount(sub),bulkDisc=bulkDiscount(sub),del=deliveryCharge(),total=sub-discAmt-appDisc-bulkDisc+del;
  var no='RTB-'+String(Math.floor(100000+Math.random()*900000));
  if(appOfferActive()){DB.appState.ordersUsed=(DB.appState.ordersUsed||0)+1;}
- var order={no:no,items:DB.cart.map(function(c){var p=prod(c.id);return{id:c.id,name:p?p.name:'',price:p?p.price:0,qty:c.qty}}),subtotal:sub,discount:discAmt,appDisc:appDisc,bulkDisc:bulkDisc,appOffer:appOfferActive()?appOfferCfg().type:null,delivery:del,total:total,name:name,mobile:mob,district:dist,area:area,address:addr,status:DB.settings.autoAccept?1:0,created:Date.now(),times:[Date.now()]};
+ var order={no:no,items:DB.cart.map(function(c){var p=prod(c.id);return{id:c.id,name:p?p.name:'',price:p?p.price:0,qty:c.qty,cost:p?(p.cost==null?null:p.cost):null}}),subtotal:sub,discount:discAmt,appDisc:appDisc,bulkDisc:bulkDisc,appOffer:appOfferActive()?appOfferCfg().type:null,delivery:del,total:total,name:name,mobile:mob,district:dist,area:area,address:addr,status:DB.settings.autoAccept?1:0,created:Date.now(),times:[Date.now()]};
  var src=DB.settings.orderSource||'both';
  if(src!=='whatsapp'){
   DB.orders.unshift(order);
@@ -1924,6 +1946,43 @@ function openPolicy(k){
  $('#policyModal').classList.add('show');
 }
 /* ---- Admin ---- */
+var BN_MONTH=['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগ','সেপ্ট','অক্টো','নভে','ডিসে'];
+function ordProfit(o){if(!o||o.cancelled)return 0;return (o.items||[]).reduce(function(a,it){var c=(it.cost!=null?it.cost:(function(){var p=prod(it.id);return p?(p.cost==null?null:p.cost):null})());if(c==null||!it.price)return a;return a+(it.price-c)*it.qty},0)}
+function ordSale(o){return (!o||o.cancelled)?0:(o.total||0)}
+function profitHTML(){
+ var now=new Date();
+ function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
+ var months=[];for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:key(d),label:BN_MONTH[d.getMonth()]})}
+ var data=months.map(function(mm){var os=DB.orders.filter(function(o){var d=new Date(o.created||0);return key(d)===mm.k});return{label:mm.label,profit:os.reduce(function(a,o){return a+ordProfit(o)},0),sale:os.reduce(function(a,o){return a+ordSale(o)},0)}});
+ var cur=data[data.length-1],prev=data[data.length-2];
+ var totP=DB.orders.reduce(function(a,o){return a+ordProfit(o)},0);
+ var deliv=DB.orders.filter(function(o){return !o.cancelled&&o.status>=3}).length,proc=DB.orders.filter(function(o){return !o.cancelled&&o.status<3}).length,canc=DB.orders.filter(function(o){return o.cancelled}).length;
+ var noCost=DB.products.filter(function(p){return p.cost==null&&p.price!=null}).length;
+ var max=Math.max.apply(null,data.map(function(d){return Math.max(d.profit,d.sale)}).concat([1]));
+ var W=560,H=180,padL=10,padB=26,padT=30;
+ function X(i){return padL+i*(W-padL*2)/5}
+ function Y(v){return H-padB-(v/max)*(H-padB-padT)}
+ var ptsP=data.map(function(d,i){return X(i)+','+Y(d.profit)}).join(' ');
+ var ptsS=data.map(function(d,i){return X(i)+','+Y(d.sale)}).join(' ');
+ var area='M'+X(0)+','+Y(0)+' L'+data.map(function(d,i){return X(i)+','+Y(d.profit)}).join(' L')+' L'+X(5)+','+Y(0)+' Z';
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block">'
+  +'<path d="'+area+'" fill="rgba(201,162,39,.14)"/>'
+  +'<polyline points="'+ptsS+'" fill="none" style="stroke:#2A7A52;stroke-width:2" stroke-dasharray="5 4"/>'
+  +'<polyline points="'+ptsP+'" fill="none" style="stroke:#C9A227;stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>'
+  +data.map(function(d,i){return '<circle cx="'+X(i)+'" cy="'+Y(d.profit)+'" r="4.5" fill="#C9A227" stroke="#fff" stroke-width="1.5"/><text x="'+X(i)+'" y="'+(Y(d.profit)-10)+'" font-size="11" font-weight="700" fill="#1C2A22" text-anchor="middle">'+bn(d.profit)+'</text><text x="'+X(i)+'" y="'+(H-8)+'" font-size="11" fill="#6B7A70" text-anchor="middle">'+d.label+'</text>'}).join('')
+  +'</svg>';
+ return '<div class="acard"><h3>📈 লাভের হিসাব (কার্ভ)</h3>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">'
+  +'<div style="background:var(--surface2);border-radius:12px;padding:12px"><div style="font-size:12px;color:var(--muted)">এই মাসের লাভ</div><b style="font-size:20px;color:var(--gold2)">'+tk(cur.profit)+'</b></div>'
+  +'<div style="background:var(--surface2);border-radius:12px;padding:12px"><div style="font-size:12px;color:var(--muted)">গত মাসের লাভ</div><b style="font-size:20px">'+tk(prev.profit)+'</b></div>'
+  +'<div style="background:var(--surface2);border-radius:12px;padding:12px"><div style="font-size:12px;color:var(--muted)">মোট লাভ (এ পর্যন্ত)</div><b style="font-size:20px">'+tk(totP)+'</b></div>'
+  +'<div style="background:var(--surface2);border-radius:12px;padding:12px"><div style="font-size:12px;color:var(--muted)">এই মাসের বিক্রি</div><b style="font-size:20px">'+tk(cur.sale)+'</b></div>'
+  +'</div>'
+  +'<div style="font-size:12px;color:var(--muted);margin-bottom:6px"><span style="color:#C9A227">━━</span> লাভ &nbsp; <span style="color:#2A7A52">┄┄</span> বিক্রি &nbsp;•&nbsp; ডেলিভারি সম্পন্ন: <b>'+bn(deliv)+'টি</b> • প্রসেসিং: <b>'+bn(proc)+'টি</b> • বাতিল: <b>'+bn(canc)+'টি</b> (ধরা হয়নি)</div>'
+  +svg
+  +(noCost?'<p style="color:var(--muted);font-size:13px;margin-top:8px">⚠️ '+bn(noCost)+'টি পণ্যের কেনা দাম বসানো হয়নি — সেগুলোর লাভ হিসাবে ধরা হয়নি। পণ্য → এডিট থেকে কেনা দাম বসান।</p>':'')
+  +'<p style="color:var(--muted);font-size:13px;margin-top:8px">লাভ = (বিক্রি দাম − কেনা দাম) × পরিমাণ। ডেলিভারি চার্জ ও ছাড় লাভে ধরা হয়নি।</p></div>';
+}
 var adminTab='dashboard',adminAuthed=false,adminProdEdit=null,adminRole=null,adminPersonName='';
 var ROLE_TABS={manager:['dashboard','products','categories','offer','orders','reviews','coupons','settings','systems','app','inbox','customers','delivery','payment','courier','notification','assistant','media','social','video','design','sections','hero','faq','testimonials','policies','login'],staff:['orders','inbox','products']};
 function allowedTabs(){if(adminRole==='owner'||!adminRole)return ADMIN_TABS.map(function(t){return t[0]});return ROLE_TABS[adminRole]||[]}
@@ -1937,6 +1996,7 @@ function openAdmin(){
  if(adminAuthed){DB.adminLastSeen=Date.now();save();renderAdmin();}
 }
 function closeAdmin(){$('#adminPanel').classList.remove('show')}
+function openAdminApp(){window.open('admin.html','_blank')}
 async function checkPin(){
  var v=$('#pinInput').value.trim();
  var h=await sha256('rutab-admin-'+v);
@@ -1962,7 +2022,7 @@ function renderAdmin(){
  var c=$('#adminContent');
  if(adminTab==='dashboard'){
   var pend=DB.orders.filter(function(o){return o.status===0}).length;
-  c.innerHTML='<div class="acard"><h3>📊 ড্যাশবোর্ড</h3><p style="color:var(--muted);line-height:1.8">লগইন: <b>'+roleLabel()+'</b><br>পেন্ডিং অর্ডার: <b>'+bn(pend)+'</b> • সাবস্ক্রাইবার: <b>'+bn(DB.subscribers.length)+'</b> • রিভিউ: <b>'+bn(DB.reviews.length)+'</b> • স্টক-নোটিফাই: <b>'+bn(DB.notifyList.length)+'</b><br>ডাটা এই ব্রাউজারেই থাকে। অন্য ডিভাইসে নিতে Backup থেকে Export করে সেখানে Import করুন।</p></div>';
+  c.innerHTML='<div class="acard"><h3>📊 ড্যাশবোর্ড</h3><p style="color:var(--muted);line-height:1.8">লগইন: <b>'+roleLabel()+'</b><br>পেন্ডিং অর্ডার: <b>'+bn(pend)+'</b> • সাবস্ক্রাইবার: <b>'+bn(DB.subscribers.length)+'</b> • রিভিউ: <b>'+bn(DB.reviews.length)+'</b> • স্টক-নোটিফাই: <b>'+bn(DB.notifyList.length)+'</b><br>ডাটা এই ব্রাউজারেই থাকে। অন্য ডিভাইসে নিতে Backup থেকে Export করে সেখানে Import করুন।</p></div>'+profitHTML();
  }else if(adminTab==='products'){
   c.innerHTML='<div class="acard"><h3>📦 পণ্য '+(adminRole==='staff'?'':'<button class="sbtn gold" style="float:right" onclick="adminAddProduct()">+ নতুন পণ্য</button>')+'</h3>'+(adminProdEdit!==null?prodFormHTML():'')+
   DB.products.map(function(p){return '<div class="arow"><img src="'+esc(p.images[0]||'')+'"><div><div class="nm">'+esc(p.name)+'</div><div class="sub">'+(p.price?tk(p.price):'দাম শীঘ্রই আসছে')+' • '+esc(p.weight)+' • '+esc(catName(p.cat))+(p.hidden?' • লুকানো':'')+'</div></div>'+(adminRole==='staff'?'':'<div class="sp"><button class="sbtn" onclick="adminEditProduct(\''+p.id+'\')">এডিট</button><button class="sbtn grey" onclick="adminToggleHide(\''+p.id+'\')">'+(p.hidden?'দেখান':'লুকান')+'</button><button class="sbtn red" onclick="adminDelProduct(\''+p.id+'\')">মুছুন</button></div>')+'</div>'}).join('')+'</div>';
@@ -2025,7 +2085,7 @@ function renderAdmin(){
  }else if(adminTab==='backup'){
   c.innerHTML='<div class="acard"><h3>💾 ব্যাকআপ / Restore</h3><p style="color:var(--muted);font-size:14px;line-height:1.7">ডাটা এই ব্রাউজারেই থাকে। অন্য ডিভাইসে নিতে Export করে ফাইলটি সেখানে Import করুন।</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="sbtn" onclick="adminBackup()">📥 Export (ডাউনলোড)</button><button class="sbtn grey" onclick="$(\'#impFile\').click()">📤 Import</button><input type="file" id="impFile" class="hidden" accept=".json" onchange="adminImport(event)"></div></div>'+
   '<div class="acard"><h3>🔐 PIN বদলান</h3><input id="newPin" placeholder="নতুন PIN" style="margin-bottom:8px"><button class="sbtn" onclick="changePin()">PIN বদলান</button></div>'+
-  '<div class="acard"><h3>📬 সাবস্ক্রাইবার ('+bn(DB.subscribers.length)+')</h3><p style="color:var(--muted);font-size:13px">'+DB.subscribers.map(esc).join('<br>')+'</p><h3 style="margin-top:12px">🔔 স্টক-নোটিফাই ('+bn(DB.notifyList.length)+')</h3><p style="color:var(--muted);font-size:13px">'+DB.notifyList.map(function(n){var p=prod(n.productId);return esc(n.mobile)+' — '+(p?p.name:'')}).join('<br>')+'</p></div>';
+  '<div class="acard"><h3>📬 সাবস্ক্রাইবার ('+bn(DB.subscribers.length)+')</h3><p style="color:var(--muted);font-size:13px">'+DB.subscribers.map(esc).join('<br>')+'</p><h3 style="margin-top:12px">🔔 স্টক-নোটিফাই ('+bn(DB.notifyList.length)+')</h3><p style="color:var(--muted);font-size:13px">'+DB.notifyList.map(function(n){var p=prod(n.productId);return esc(n.mobile)+' — '+(p?p.name:'')}).join('<br>')+'</p></div>'+'<div class="acard"><h3>📱 Admin অ্যাপ</h3><p style="color:var(--muted);font-size:14px;line-height:1.7">ফোনের হোম স্ক্রিনে আলাদা Admin অ্যাপ বসান — অ্যাপ থেকে সরাসরি Admin প্যানেল খুলবে।</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="sbtn gold" onclick="openAdminApp()">📱 Admin অ্যাপ ডাউনলোড করুন</button></div><p style="color:var(--muted);font-size:13px;margin-top:8px">অ্যাপ খুলে ব্রাউজার মেনু থেকে “Add to Home Screen” / “অ্যাপ ইনস্টল করুন” চাপলেই হোম স্ক্রিনে আইকন বসে যাবে।</p></div>';
  }else if(adminTab==='courier'){
   c.innerHTML='<div class="acard"><h3>🚚 কুরিয়ার (Steadfast)</h3><label>Api-Key</label><input id="sfKey" value="'+esc(DB.settings.steadfastKey)+'"><label>Secret-Key</label><input id="sfSec" value="'+esc(DB.settings.steadfastSecret)+'"><label>মোড</label><select id="sfMode"><option value="click"'+(DB.settings.courierMode==='click'?' selected':'')+'>Click — Admin ক্লিক করলে পাঠাবে</option><option value="auto"'+(DB.settings.courierMode==='auto'?' selected':'')+'>Auto — নতুন অর্ডার নিজে যাবে</option></select><button class="sbtn" style="margin-top:10px" onclick="DB.settings.steadfastKey=$(\'#sfKey\').value;DB.settings.steadfastSecret=$(\'#sfSec\').value;DB.settings.courierMode=$(\'#sfMode\').value;save();toast(\'সেভ হয়েছে\')">💾 সেভ করুন</button></div>';
  }else if(adminTab==='login'){
@@ -2065,7 +2125,7 @@ function renderAdmin(){
  +'<label>থিম বেছে নিন (পুরো সাইট সাথে সাথে বদলে যাবে)</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
  +THEME_LIST.map(function(t){return '<button class="sbtn" style="display:flex;align-items:center;gap:8px;padding:12px;justify-content:flex-start;'+((DB.settings.theme||'green')===t.id?'outline:3px solid var(--gold);':'')+'" onclick="setTheme(\''+t.id+'\')"><span style="width:26px;height:26px;border-radius:50%;background:'+t.dot+';border:2px solid var(--line);flex:0 0 auto"></span>'+t.name+'</button>'}).join('')
  +'</div>'
- +'<p style="color:var(--muted);font-size:13px;margin-top:8px">থিম বদলালেই পুরো সাইট সাথে সাথে বদলে যাবে — কোনো রিলোড লাগবে না।</p>'
+ +'<p style="color:var(--muted);font-size:13px;margin-top:8px">থিম বদলালেই পুরো সাইট সাথে সাথে বদলে যাবে — কোনো রিলোড লাগবে না। Admin প্যানেলের রং সবসময় একই থাকবে — থিম বদলালেও Admin বদলাবে না।</p>'
  +'<label>প্রধান সবুজ রং (শুধু ক্লাসিক সবুজ থিমে)</label><input id="dgGreen" type="color" value="'+esc(DB.settings.themeGreen)+'" style="height:44px;padding:4px"><label>সোনালি রং</label><input id="dgGold" type="color" value="'+esc(DB.settings.themeGold)+'" style="height:44px;padding:4px"><label>ফন্ট</label><select id="dgFont">'+['Hind Siliguri','Noto Sans Bengali','Baloo Da 2'].map(function(f){return '<option value="'+f+'"'+(DB.settings.font===f?' selected':'')+'>'+f+'</option>'}).join('')+'</select><button class="sbtn" style="margin-top:10px" onclick="DB.settings.themeGreen=$(\'#dgGreen\').value;DB.settings.themeGold=$(\'#dgGold\').value;DB.settings.font=$(\'#dgFont\').value;save();applyTheme();toast(\'সেভ হয়েছে\')">💾 সেভ করুন</button></div>';
  }else if(adminTab==='sections'){
   c.innerHTML='<div class="acard"><h3>🧩 সেকশন ON/OFF</h3>'+Object.keys(DB.sections).map(function(k){return '<div class="sysrow"><div><b>'+k+'</b></div><span class="tgl"><input type="checkbox" '+(DB.sections[k]?'checked':'')+' onchange="DB.sections.'+k+'=this.checked;save();renderAll()"><i></i></span></div>'}).join('')+'</div>';
@@ -2088,7 +2148,7 @@ function renderAdmin(){
   var pk=['return','refund','delivery','privacy','terms'],pn={return:'রিটার্ন নীতি',refund:'রিফান্ড নীতি',delivery:'ডেলিভারি তথ্য',privacy:'গোপনীয়তা নীতি',terms:'শর্তাবলি'};
   c.innerHTML='<div class="acard"><h3>📜 নীতিমালা</h3>'+pk.map(function(k){return '<label>'+pn[k]+'</label><textarea id="pol-'+k+'" rows="3">'+esc((DB.policies&&DB.policies[k])||'')+'</textarea>'}).join('')+'<div style="margin-top:12px"><button class="sbtn" onclick="savePolicies()">💾 সেভ করুন</button></div></div>';
  }else if(adminTab==='roles'){
-  c.innerHTML='<div class="acard"><h3>👥 রোল ও কর্মী</h3><p style="color:var(--muted);font-size:14px;line-height:1.7">Owner (PIN 2026) সবকিছু পারে। Manager — পণ্য/অর্ডার/কাস্টমার/সেটিংস; PIN বদল, ব্যাকআপ মোছা ও রোল দেওয়া যাবে না। Staff — শুধু অর্ডার ও মেসেজ দেখবে, পণ্য শুধু দেখতে পারবে।</p>'
+  c.innerHTML='<div class="acard"><h3>👥 রোল ও কর্মী</h3><p style="color:var(--muted);font-size:14px;line-height:1.7">Owner (PIN 2026) সবকিছু পারে। Manager — পণ্য/অর্ডার/কাস্টমার/সেটিংস; PIN বদল, ব্যাকআপ মোছা ও রোল দেওয়া যাবে না। Staff — শুধু অর্ডার ও মেসেজ দেখবে, পণ্য শুধু দেখতে পারবে।</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px"><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)">কাজ</th><th style="padding:6px;border-bottom:1px solid var(--line)">Owner<br><small>২৯ ট্যাব</small></th><th style="padding:6px;border-bottom:1px solid var(--line)">Manager<br><small>২৭ ট্যাব</small></th><th style="padding:6px;border-bottom:1px solid var(--line)">Staff<br><small>৩ ট্যাব</small></th></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">পণ্য যোগ / এডিট / মুছুন</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">শুধু দেখা</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">অর্ডার দেখা ও স্ট্যাটাস বদল</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">কাস্টমার মেসেজের উত্তর</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">সেটিংস / ডিজাইন / থিম</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">ব্যাকআপ ও PIN বদল</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">রোল দেওয়া / কর্মী যোগ-বাদ</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr></table>'
   +'<div style="margin:10px 0"><b>👑 Owner</b> — PIN 2026 (মাস্টার)</div>'
   +((DB.people||[]).length?(DB.people||[]).map(function(p,i){return '<div class="arow"><div><div class="nm">'+esc(p.name)+'</div><div class="sub">PIN: '+esc(p.pin)+'</div></div><div class="sp"><select onchange="adminSetPersonRole('+i+',this.value)"><option value="manager"'+(p.role==='manager'?' selected':'')+'>Manager</option><option value="staff"'+(p.role==='staff'?' selected':'')+'>Staff</option></select><button class="sbtn red" onclick="adminDelPerson('+i+')">সরান</button></div></div>'}).join(''):'<div class="empty">এখনো কেউ যোগ হয়নি</div>')
   +'<h3 style="margin-top:14px">+ নতুন কর্মী</h3><label>নাম</label><input id="npName" placeholder="যেমন: রাকিব"><label>PIN (৪ সংখ্যা)</label><input id="npPin" placeholder="যেমন: 1234"><label>রোল</label><select id="npRole"><option value="manager">Manager</option><option value="staff">Staff</option></select><div style="margin-top:10px"><button class="sbtn gold" onclick="adminAddPerson()">+ যোগ করুন</button></div></div>';
@@ -2111,6 +2171,7 @@ function applyTheme(){
  var th=THEMES[DB.settings.theme||'green']||THEMES.green;
  var r=document.documentElement.style;
  Object.keys(th).forEach(function(k){r.setProperty('--'+k,th[k])});
+ var ap=document.getElementById('adminPanel');if(ap){Object.keys(THEMES.green).forEach(function(k){ap.style.setProperty('--'+k,THEMES.green[k])});}
  if((DB.settings.theme||'green')==='green'){
   if(DB.settings.themeGreen)r.setProperty('--green2',DB.settings.themeGreen);
   if(DB.settings.themeGold)r.setProperty('--gold',DB.settings.themeGold);
@@ -2213,12 +2274,13 @@ function adminAddProduct(){if(adminRole==='staff'){toast('Staff শুধু দ
 function adminEditProduct(id){if(adminRole==='staff'){toast('Staff শুধু দেখতে পারে');return}adminProdEdit=id;renderAdmin()}
 function prodFormHTML(){
  var p=adminProdEdit==='new'?null:prod(adminProdEdit);
- var d=p||{name:'',en:'',price:null,oldPrice:null,stock:null,weight:'1 kg',cat:'dates',desc:'',featured:false,images:[]};
+ var d=p||{name:'',en:'',price:null,oldPrice:null,cost:null,stock:null,weight:'1 kg',cat:'dates',desc:'',featured:false,images:[]};
  return '<div style="border:2px solid var(--gold);border-radius:12px;padding:12px;margin:10px 0;background:#FFFDF5">'
  +'<h3 style="margin-bottom:8px">'+(p?'✏️ পণ্য এডিট করুন':'＋ নতুন পণ্য')+'</h3>'
  +'<label>পণ্যের নাম (বাংলা)</label><input id="pfName" value="'+esc(d.name)+'">'
  +'<label>নাম (English)</label><input id="pfEn" value="'+esc(d.en||'')+'">'
  +'<label>দাম (৳, খালি = শীঘ্রই আসছে)</label><input id="pfPrice" type="number" value="'+(d.price==null?'':d.price)+'">'
+ +'<label>কেনা দাম (৳, লাভ হিসাবের জন্য)</label><input id="pfCost" type="number" value="'+(d.cost==null?'':d.cost)+'">'
  +'<label>আগের দাম (৳, ছাড় দেখাতে)</label><input id="pfOld" type="number" value="'+(d.oldPrice||'')+'">'
  +'<label>স্টক (খালি = সীমাহীন)</label><input id="pfStock" type="number" value="'+(d.stock==null?'':d.stock)+'">'
  +'<label>ওজন</label><input id="pfWeight" value="'+esc(d.weight||'')+'">'
@@ -2234,16 +2296,17 @@ function adminSaveProduct(){
  if(adminRole==='staff'){toast('Staff শুধু দেখতে পারে');return}
  var name=($('#pfName').value||'').trim();if(!name){toast('পণ্যের নাম দিন');return}
  var price=$('#pfPrice').value===''?null:parseFloat($('#pfPrice').value);
+ var cost=$('#pfCost').value===''?null:parseFloat($('#pfCost').value);
  var old=$('#pfOld').value===''?null:parseFloat($('#pfOld').value);
  var stock=$('#pfStock').value===''?null:parseInt($('#pfStock').value);
  var img=($('#pfImg').value||'').trim();
  var en=($('#pfEn').value||'').trim()||name;
  var wt=($('#pfWeight').value||'').trim()||'1 kg';
  if(adminProdEdit==='new'){
-  DB.products.push({id:'p'+Date.now(),name:name,en:en,cat:$('#pfCat').value,price:price,oldPrice:old,weight:wt,images:img?[img]:[],desc:$('#pfDesc').value,rating:null,sold:null,stock:stock,featured:$('#pfFeat').checked,hidden:false});
+  DB.products.push({id:'p'+Date.now(),name:name,en:en,cat:$('#pfCat').value,price:price,cost:cost,oldPrice:old,weight:wt,images:img?[img]:[],desc:$('#pfDesc').value,rating:null,sold:null,stock:stock,featured:$('#pfFeat').checked,hidden:false});
  }else{
   var p=prod(adminProdEdit);if(!p)return;
-  p.name=name;p.en=en;p.cat=$('#pfCat').value;p.price=price;p.oldPrice=old;p.weight=wt;p.desc=$('#pfDesc').value;p.stock=stock;p.featured=$('#pfFeat').checked;if(img)p.images=[img];
+  p.name=name;p.en=en;p.cat=$('#pfCat').value;p.price=price;p.cost=cost;p.oldPrice=old;p.weight=wt;p.desc=$('#pfDesc').value;p.stock=stock;p.featured=$('#pfFeat').checked;if(img)p.images=[img];
  }
  adminProdEdit=null;save();renderAdmin();renderAll();toast('পণ্য সেভ হয়েছে ✅');
 }
