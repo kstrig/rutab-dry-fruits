@@ -2566,6 +2566,270 @@ window.__HERO_EXTRA__=[{"title": "খেজুর বাগানের সে�
       }catch(e){}
       setTimeout(function(){fixRenders();injectAdminExtras()},400);
 
+      /* ===== Parity round 2026-12-08 (KS trig 100% + standard e-commerce) ===== */
+      try{
+        db.systems=db.systems||{};
+        ['deal','newsletter','tracking','bestsellers'].forEach(function(k){if(db.systems[k]===undefined)db.systems[k]=true});
+        db.settings=db.settings||{};
+        if(db.settings.dealProductId===undefined)db.settings.dealProductId='';
+        if(db.settings.dealEnds===undefined)db.settings.dealEnds='';
+        if(db.settings.newsletterTitle===undefined)db.settings.newsletterTitle='নতুন অফার আগে জানুন';
+        if(db.settings.newsletterText===undefined)db.settings.newsletterText='নতুন খেজুর, ছাড় আর অফারের খবর ইমেইলে পান।';
+        if(!db.subscribers)db.subscribers=[];
+        if(!db.notifyList)db.notifyList=[];
+        saveDB();
+      }catch(e){}
+      (function(){
+        var st=document.createElement('style');
+        st.textContent='.rutab-deal-sec,.rutab-best-sec,.rutab-news-sec,.rutab-track-sec{max-width:72rem;margin:16px auto 0;padding:0 16px}'
+          +'.rutab-deal-card{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#123D2B,#1E6B4E);border:1px solid rgba(201,162,75,.6);border-radius:18px;padding:14px;color:#fff;box-shadow:0 10px 26px rgba(18,61,43,.25)}'
+          +'.rutab-deal-card img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}'
+          +'.rutab-tl{display:flex;gap:0;margin-top:10px}.rutab-tl div{flex:1;text-align:center;font-size:12px;color:#6b6455;padding-top:22px;position:relative}.rutab-tl div:before{content:"";position:absolute;top:6px;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:#ddd}.rutab-tl div.done{color:#123D2B;font-weight:800}.rutab-tl div.done:before{background:#1E6B4E}.rutab-tl div.bad:before{background:#B3261E}'
+          +'.rutab-prog{height:8px;background:#eee7d6;border-radius:999px;overflow:hidden;margin-top:6px}.rutab-prog i{display:block;height:100%;background:linear-gradient(90deg,#C9A24B,#1E6B4E)}'
+          +'.rutab-btt{position:fixed;left:14px;bottom:86px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,162,75,.6);background:rgba(255,255,255,.92);color:#123D2B;font-size:18px;display:none;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.18);cursor:pointer}'
+          +'.rutab-low{position:absolute;top:10px;left:10px;background:#B3261E;color:#fff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;z-index:2}';
+        document.head.appendChild(st);
+      })();
+      function bn2(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[+d]})}
+      function parityDealEnds(){try{var e=db.settings.dealEnds;if(!e)return null;var t=new Date(e).getTime();return isNaN(t)?null:t}catch(err){return null}}
+      function renderDeal(){
+        try{
+          var old=$('rutab-deal-sec'); if(old)old.remove();
+          if(!sysOn('deal'))return;
+          var pid=db.settings.dealProductId||'';
+          var p=pid?prodById(pid):null;
+          if(!p||p.hidden)return;
+          var pr=prodPrice(p,0); if(pr==null)return;
+          var disc=(p.oldPrice&&p.oldPrice>pr)?Math.round((1-pr/p.oldPrice)*100):0;
+          var anchor=$('products'); if(!anchor)return;
+          var sec=document.createElement('section'); sec.id='rutab-deal-sec'; sec.className='rutab-deal-sec';
+          sec.innerHTML='<h2 style="margin:0 0 8px;color:#123D2B">🔥 আজকের ডিল</h2><div class="rutab-deal-card">'
+            +'<img src="'+esc((p.images&&p.images[0])||'')+'" alt="" />'
+            +'<div style="flex:1;min-width:0"><b style="font-size:16px">'+esc(p.name)+'</b>'
+            +'<div style="margin-top:4px">'+(disc?'<span style="background:#B3261E;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800">-'+bn2(disc)+'% ছাড়</span> ':'')+(p.oldPrice&&p.oldPrice>pr?'<s style="opacity:.75">'+money(p.oldPrice)+'</s> ':'')+'<b style="font-size:18px">'+money(pr)+'</b></div>'
+            +'<div id="rutab-deal-count" style="margin-top:4px;font-size:13px;opacity:.95"></div>'
+            +'<button type="button" class="rutab-btn rutab-btn-gold" id="rutab-deal-buy" style="margin-top:8px;padding:6px 14px;min-height:34px">এখনই কিনুন</button></div></div>';
+          anchor.parentNode.insertBefore(sec,anchor);
+          var b=$('rutab-deal-buy'); if(b)b.onclick=function(){openProduct(p.id)};
+          var end=parityDealEnds();
+          var cd=$('rutab-deal-count');
+          function tick(){
+            if(!cd||!document.body.contains(cd))return;
+            if(!end){cd.textContent='';return}
+            var d=end-Date.now();
+            if(d<=0){cd.textContent='ডিল শেষ হয়ে গেছে';return}
+            var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+            cd.textContent='⏰ বাকি: '+bn2(h)+' ঘণ্টা '+bn2(m)+' মিনিট '+bn2(s)+' সেকেন্ড';
+          }
+          tick(); if(end)setInterval(tick,1000);
+        }catch(e){}
+      }
+      function renderBest(){
+        try{
+          var old=$('rutab-best-sec'); if(old)old.remove();
+          if(!sysOn('bestsellers'))return;
+          var items=(db.products||[]).filter(function(x){return !x.hidden&&Number(x.sold||0)>0}).sort(function(a,b){return Number(b.sold||0)-Number(a.sold||0)}).slice(0,6);
+          if(items.length<2)return;
+          var anchor=$('products'); if(!anchor)return;
+          var sec=document.createElement('section'); sec.id='rutab-best-sec'; sec.className='rutab-best-sec';
+          sec.innerHTML='<h2 style="margin:0 0 6px;color:#123D2B">🏆 সবচেয়ে জনপ্রিয়</h2><div class="rutab-flash-row">'
+            +items.map(function(x){var pr=prodPrice(x,0);return '<article class="rutab-flash-card" data-best-id="'+esc(x.id)+'"><img src="'+esc((x.images&&x.images[0])||'')+'" alt="" /><b style="display:block;margin-top:7px;color:#123D2B;font-size:13px">'+esc(x.name)+'</b>'+(pr!=null?'<div style="color:#8A4B1F;font-weight:800">'+money(pr)+'</div>':'')+'<div class="rutab-sold-txt">'+bn2(x.sold)+'টি বিক্রি হয়েছে</div></article>'}).join('')+'</div>';
+          anchor.parentNode.insertBefore(sec,anchor.nextSibling);
+          sec.querySelectorAll('[data-best-id]').forEach(function(c){c.onclick=function(){openProduct(c.getAttribute('data-best-id'))}});
+        }catch(e){}
+      }
+      function renderNews(){
+        try{
+          var old=$('rutab-news-sec'); if(old)old.remove();
+          if(!sysOn('newsletter'))return;
+          var foot=$('contact'); if(!foot)return;
+          var sec=document.createElement('section'); sec.id='rutab-news-sec'; sec.className='rutab-news-sec';
+          sec.innerHTML='<div class="rutab-card" style="text-align:center"><h2 style="margin:0;color:#123D2B">📬 '+esc(db.settings.newsletterTitle||'নতুন অফার আগে জানুন')+'</h2><p style="margin:6px 0 12px;color:#4c483c">'+esc(db.settings.newsletterText||'')+'</p><div style="display:flex;gap:8px;max-width:440px;margin:0 auto"><input id="rutab-news-email" type="email" class="rutab-input" placeholder="আপনার ইমেইল" style="flex:1" /><button type="button" id="rutab-news-go" class="rutab-btn rutab-btn-green">সাবস্ক্রাইব</button></div><small style="color:#6b6455">স্প্যাম নয় — শুধু অফারের খবর।</small></div>';
+          foot.parentNode.insertBefore(sec,foot);
+          $('rutab-news-go').onclick=function(){
+            var em=($('rutab-news-email').value||'').trim();
+            if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast('সঠিক ইমেইল লিখুন');return}
+            db.subscribers=db.subscribers||[];
+            if(db.subscribers.indexOf(em)===-1){db.subscribers.push(em);saveDB()}
+            toast('ধন্যবাদ! সাবস্ক্রাইব হয়েছে ✅'); $('rutab-news-email').value='';
+          };
+        }catch(e){}
+      }
+      function trackOrderHtml(o){
+        if(!o)return '<p style="color:#B3261E">অর্ডার পাওয়া যায়নি — অর্ডার নম্বরটি ঠিক আছে কিনা দেখুন (যেমন RTB-123456)।</p>';
+        var st=o.status;
+        var steps=st==='cancelled'
+          ? '<div class="rutab-tl"><div class="done">✅ অর্ডার হয়েছে</div><div class="bad">❌ বাতিল হয়েছে</div></div>'
+          : '<div class="rutab-tl"><div class="done">✅ অর্ডার হয়েছে</div><div class="'+(st==='accepted'||st==='delivered'?'done':'')+'">'+(st==='accepted'||st==='delivered'?'✅':'⏳')+' গৃহীত</div><div class="'+(st==='delivered'?'done':'')+'">'+(st==='delivered'?'✅':'📦')+' ডেলিভারি হয়েছে</div></div>';
+        return '<div style="border:1px solid #eee7d6;border-radius:12px;padding:12px;margin-top:10px;background:#fff"><b>'+esc(o.id)+'</b> • '+new Date(o.date).toLocaleString('bn-BD')+'<br>'
+          +o.items.map(function(it){return esc(it.name)+' x '+it.qty}).join(', ')+'<br>সর্বমোট: <b>'+money(o.total)+'</b> • '+statusLabel(o.status)
+          +(o.courierStatus?'<br>🚚 কুরিয়ার: '+esc(o.courierStatus):'')
+          +steps+'</div>';
+      }
+      function renderTrack(){
+        try{
+          var old=$('rutab-track-sec'); if(old)old.remove();
+          if(!sysOn('tracking'))return;
+          var foot=$('contact'); if(!foot)return;
+          var sec=document.createElement('section'); sec.id='rutab-track-sec'; sec.className='rutab-track-sec';
+          sec.innerHTML='<div class="rutab-card"><h2 style="margin:0;color:#123D2B">🔍 অর্ডার ট্র্যাক করুন</h2><p style="margin:6px 0 10px;color:#4c483c">অর্ডার করার পর পাওয়া নম্বরটি লিখুন (যেমন RTB-123456)।</p><div style="display:flex;gap:8px;max-width:440px"><input id="rutab-track-input" class="rutab-input" placeholder="অর্ডার নম্বর" style="flex:1" /><button type="button" id="rutab-track-go" class="rutab-btn rutab-btn-gold">খুঁজুন</button></div><div id="rutab-track-out"></div></div>';
+          foot.parentNode.insertBefore(sec,foot);
+          function go(){
+            var q=($('rutab-track-input').value||'').trim();
+            var o=(db.orders||[]).find(function(x){return x.id===q});
+            $('rutab-track-out').innerHTML=q?trackOrderHtml(o):'';
+          }
+          $('rutab-track-go').onclick=go;
+          $('rutab-track-input').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
+        }catch(e){}
+      }
+      function parityEnhance(){
+        try{
+          document.querySelectorAll('#product-grid > article').forEach(function(card){
+            if(card.getAttribute('data-parity'))return;
+            var titleEl=card.querySelector('.p-card-title'); if(!titleEl)return;
+            var x=(db.products||[]).find(function(y){return y.name===titleEl.textContent.trim()}); if(!x)return;
+            card.setAttribute('data-parity','1');
+            var media=card.querySelector('.p-card-media');
+            if(x.stock!=null&&x.stock>0&&x.stock<=5&&media){var b=document.createElement('span');b.className='rutab-low';b.textContent='মাত্র '+bn2(x.stock)+'টি বাকি';media.style.position='relative';media.appendChild(b)}
+            var foot=card.querySelector('.p-card-foot');
+            if(foot&&!foot.querySelector('.rutab-del-est')){
+              var d=document.createElement('div');d.className='rutab-del-est';d.style.cssText='font-size:12px;color:#1E6B4E';d.textContent='🚚 ঢাকায় ১–২ দিন • সারা দেশে ২–৪ দিন';
+              foot.appendChild(d);
+            }
+            if(x.stock!=null&&x.stock<=0&&foot){
+              var nb=document.createElement('button');nb.type='button';nb.className='rutab-btn rutab-btn-gold';nb.style.cssText='width:100%;margin-top:6px';nb.textContent='🔔 স্টক এলে জানাবেন';
+              nb.onclick=function(){parityNotify(x)};
+              foot.appendChild(nb);
+            }
+          });
+        }catch(e){}
+      }
+      function parityNotify(p){
+        try{
+          $('rutab-generic-title').textContent='স্টক এলে জানাবেন — '+p.name;
+          $('rutab-generic-body').innerHTML='<label class="rutab-label">আপনার নাম</label><input id="pn-name" class="rutab-input" /><label class="rutab-label">মোবাইল</label><input id="pn-mobile" class="rutab-input" placeholder="01XXXXXXXXX" /><button type="button" id="pn-save" class="rutab-btn rutab-btn-green" style="margin-top:10px">জানাবেন</button>';
+          openModal('rutab-generic-modal');
+          $('pn-save').onclick=function(){
+            var nm=$('pn-name').value.trim(), mb=$('pn-mobile').value.trim();
+            if(!nm||!mb){toast('নাম আর মোবাইল লিখুন');return}
+            db.notifyList=db.notifyList||[]; db.notifyList.unshift({pid:p.id,name:nm,mobile:mb,date:Date.now()}); saveDB();
+            closeModal('rutab-generic-modal'); toast('ধন্যবাদ! স্টক এলে জানানো হবে 🔔');
+          };
+        }catch(e){}
+      }
+      function showInvoice(oid){
+        try{
+          var o=(db.orders||[]).find(function(x){return x.id===oid}); if(!o){toast('অর্ডার পাওয়া যায়নি');return}
+          $('rutab-generic-title').textContent='ইনভয়েস — '+o.id;
+          $('rutab-generic-body').innerHTML='<div style="line-height:1.8"><b style="color:#123D2B;font-size:18px">Rutab Dry Fruits</b><br>অর্ডার নম্বর: <b>'+esc(o.id)+'</b><br>তারিখ: '+new Date(o.date).toLocaleString('bn-BD')+'<br>গ্রাহক: '+esc(o.customer.name)+' • '+esc(o.customer.mobile)+'<br>ঠিকানা: '+esc(o.customer.district)+', '+esc(o.customer.area)+', '+esc(o.customer.address)+'<hr>'
+            +o.items.map(function(it){return esc(it.name)+' ('+esc(it.opt||'')+') x '+it.qty+' = <b>'+money(it.price*it.qty)+'</b>'}).join('<br>')
+            +'<hr>পণ্যের মোট: '+money(o.sub)+'<br>ডেলিভারি: '+money(o.delivery)+(o.discount?'<br>ছাড়: -'+money(o.discount):'')+'<br><b>সর্বমোট: '+money(o.total)+'</b><br>পেমেন্ট: '+esc(o.payment)+' • '+statusLabel(o.status)
+            +'<br><br><button type="button" class="rutab-btn rutab-btn-green" onclick="window.print()">🖨️ প্রিন্ট করুন</button></div>';
+          openModal('rutab-generic-modal');
+        }catch(e){}
+      }
+      window.__rutabInvoice=showInvoice;
+      function parityRenders(){ renderDeal(); renderBest(); renderNews(); renderTrack(); parityEnhance(); }
+      try{
+        var _origRA3=renderAll;
+        renderAll=function(){ _origRA3(); parityRenders(); };
+      }catch(e){}
+      try{
+        var _origRC=renderCart;
+        renderCart=function(){
+          _origRC();
+          try{
+            var sum=$('cart-summary-box'); if(!sum)return;
+            var free=Number(db.settings.freeAbove||0);
+            if(free>0&&cart.length){
+              var t=cartTotals('');
+              if(t.sub<free){
+                var div=document.createElement('div');
+                div.innerHTML='<div style="margin-top:10px;font-size:13px;color:#123D2B">আর <b>'+money(free-t.sub)+'</b> অর্ডার করলে <b>ফ্রি ডেলিভারি</b> 🎉</div><div class="rutab-prog"><i style="width:'+Math.min(100,Math.round(t.sub/free*100))+'%"></i></div>';
+                sum.appendChild(div);
+              } else {
+                var div2=document.createElement('div');
+                div2.innerHTML='<div style="margin-top:10px;font-size:13px;color:#1E6B4E;font-weight:800">🎉 ফ্রি ডেলিভারি পেয়েছেন!</div>';
+                sum.appendChild(div2);
+              }
+            }
+          }catch(err){}
+        };
+      }catch(e){}
+      try{
+        var _origRM=renderModal;
+        renderModal=function(){
+          _origRM();
+          try{
+            var d=$('modal-product-desc'); if(!d||d.querySelector('.rutab-related'))return;
+            var p=prodById(state.modalPid); if(!p)return;
+            var rel=(db.products||[]).filter(function(x){return x.id!==p.id&&!x.hidden&&x.category===p.category}).slice(0,4);
+            if(!rel.length)return;
+            var div=document.createElement('div'); div.className='rutab-related';
+            div.innerHTML='<div style="margin-top:16px;border-top:1px solid #eee7d6;padding-top:12px"><b style="color:#123D2B">🛍️ এই ধরনের আরও পণ্য</b><div class="rutab-flash-row">'
+              +rel.map(function(x){var pr=prodPrice(x,0);return '<article class="rutab-flash-card" data-rel-id="'+esc(x.id)+'" style="min-width:130px;max-width:130px"><img src="'+esc((x.images&&x.images[0])||'')+'" alt="" style="height:80px" /><b style="display:block;margin-top:6px;color:#123D2B;font-size:12px">'+esc(x.name)+'</b>'+(pr!=null?'<div style="color:#8A4B1F;font-weight:800;font-size:13px">'+money(pr)+'</div>':'')+'</article>'}).join('')+'</div></div>';
+            d.appendChild(div);
+            div.querySelectorAll('[data-rel-id]').forEach(function(c){c.onclick=function(){openProduct(c.getAttribute('data-rel-id'))}});
+          }catch(err){}
+        };
+      }catch(e){}
+      function parityAdminExtras(){
+        try{
+          var body=$('rutab-admin-body'); if(!body||body.querySelector('#rutab-parity-admin'))return;
+          var low=(db.products||[]).filter(function(x){return x.stock!=null&&x.stock<=5});
+          var card=document.createElement('div'); card.className='rutab-card'; card.id='rutab-parity-admin';
+          card.innerHTML='<h3 style="color:#123D2B;margin-top:0">🆕 নতুন ফিচার (KS trig প্যারিটি)</h3>'
+           +'<label class="rutab-label">আজকের ডিলের পণ্য</label><select class="rutab-input" id="px-deal-prod"><option value="">— কোনো ডিল নয় —</option>'+(db.products||[]).map(function(x){return '<option value="'+esc(x.id)+'"'+(db.settings.dealProductId===x.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>'
+           +'<label class="rutab-label">ডিল শেষের সময় (খালি থাকলে টাইমার দেখাবে না)</label><input class="rutab-input" id="px-deal-ends" type="datetime-local" value="'+esc(db.settings.dealEnds||'')+'">'
+           +'<label class="rutab-label">নিউজলেটার শিরোনাম</label><input class="rutab-input" id="px-news-title" value="'+esc(db.settings.newsletterTitle||'')+'">'
+           +'<label class="rutab-label">নিউজলেটার লেখা</label><input class="rutab-input" id="px-news-text" value="'+esc(db.settings.newsletterText||'')+'">'
+           +'<p style="margin:10px 0"><b>📬 সাবস্ক্রাইবার ('+((db.subscribers||[]).length)+')</b>: '+((db.subscribers||[]).length?esc(db.subscribers.join(', ')):'এখনো কেউ সাবস্ক্রাইব করেনি।')+'</p>'
+           +'<p style="margin:10px 0"><b>🔔 স্টক-নোটিফাই তালিকা ('+((db.notifyList||[]).length)+')</b>: '+((db.notifyList||[]).length?db.notifyList.map(function(n){var pp=prodById(n.pid);return esc((pp?pp.name:'')+' — '+n.name+' ('+n.mobile+')')}).join('<br>'):'খালি।')+'</p>'
+           +'<p style="margin:10px 0"><b>⚠️ কম স্টক ('+low.length+')</b>: '+(low.length?low.map(function(x){return esc(x.name+' — '+(x.stock<=0?'স্টক নেই':x.stock+'টি'))}).join(', '):'সব পণ্যের স্টক ঠিক আছে।')+'</p>'
+           +'<button type="button" class="rutab-btn rutab-btn-green" id="px-save" style="margin-top:8px">সেভ করুন</button>'
+           +'<p class="rutab-note" style="margin-top:10px">আজকের ডিল, নিউজলেটার, অর্ডার ট্র্যাকিং, সবচেয়ে জনপ্রিয় — এগুলোর ON/OFF <b>সিস্টেমসমূহ</b> ট্যাবে পাবেন।</p>';
+          body.appendChild(card);
+          $('px-save').onclick=function(){
+            db.settings.dealProductId=$('px-deal-prod').value; db.settings.dealEnds=$('px-deal-ends').value;
+            db.settings.newsletterTitle=$('px-news-title').value; db.settings.newsletterText=$('px-news-text').value;
+            saveDB(); toast('সেভ হয়েছে'); renderAll();
+          };
+          var sysCard=null;
+          body.querySelectorAll('.rutab-card').forEach(function(c){if(c.textContent.indexOf('সিস্টেম')!==-1)sysCard=c});
+          if(sysCard&&!sysCard.querySelector('[data-sys="deal"]')){
+            [['deal','আজকের ডিল','একটি পণ্যের বড় ডিল কার্ড'],['newsletter','নিউজলেটার','ইমেইল সাবস্ক্রাইব সেকশন'],['tracking','অর্ডার ট্র্যাকিং','নম্বর দিয়ে অর্ডার খোঁজা'],['bestsellers','সবচেয়ে জনপ্রিয়','বিক্রি অনুযায়ী পণ্যের সারি']].forEach(function(it){
+              var row=document.createElement('div'); row.className='rutab-row';
+              row.innerHTML='<span><b>'+it[1]+'</b><br><small>'+it[2]+'</small></span><label class="rutab-switch"><input type="checkbox" data-sys="'+it[0]+'" '+(db.systems[it[0]]!==false?'checked':'')+'><i></i></label>';
+              sysCard.appendChild(row);
+              row.querySelector('input').onchange=function(ev){db.systems[it[0]]=ev.target.checked;saveDB();toast('সেভ হয়েছে');renderAll()};
+            });
+          }
+        }catch(e){}
+      }
+      try{
+        var _origRA4=renderAdmin;
+        renderAdmin=function(){
+          _origRA4();
+          try{
+            var tb=$('admin-tab-body'); if(!tb)return;
+            tb.querySelectorAll('[data-ocopy]').forEach(function(b){
+              if(b.parentNode.querySelector('[data-oinv]'))return;
+              var inv=document.createElement('button'); inv.type='button'; inv.className='rutab-btn rutab-btn-ghost'; inv.setAttribute('data-oinv',b.getAttribute('data-ocopy')); inv.textContent='🧾 ইনভয়েস';
+              inv.onclick=function(){showInvoice(inv.getAttribute('data-oinv'))};
+              b.parentNode.insertBefore(inv,b);
+            });
+            parityAdminExtras();
+          }catch(err){}
+        };
+      }catch(e){}
+      (function(){
+        var b=document.createElement('button'); b.id='rutab-btt'; b.className='rutab-btt'; b.textContent='↑'; b.title='উপরে যান';
+        b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+        document.body.appendChild(b);
+        window.addEventListener('scroll',function(){ b.style.display=(window.scrollY>400)?'flex':'none'; },{passive:true});
+      })();
+      setTimeout(function(){parityRenders();parityAdminExtras()},500);
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     })();
 
