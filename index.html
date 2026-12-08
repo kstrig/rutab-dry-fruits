@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
+<!-- RUTAB BUILD 20261208-migfix -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rutab — প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস</title>
@@ -191,7 +192,7 @@ nav.bottom button .cnt{position:absolute;top:8px;right:calc(50% - 20px);backgrou
 .panel.show{display:block}
 .panel header{background:var(--green);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:2}
 .panel header button:not(.back3d){color:#fff;font-size:20px}
-.panel header .back3d{color:#0B3D2E}
+.panel header .back3d{color:#0B3D2E;background:linear-gradient(180deg,#FFF3C4 0%,#F6DE8A 35%,#E3B93B 70%,#C9A227 100%);border:2px solid #0B3D2E;outline:2px solid rgba(201,162,39,.45);outline-offset:2px;box-shadow:0 6px 0 #7A5E10,0 10px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(122,94,16,.35)}
 .brandlogo{width:44px;height:44px;border-radius:12px;object-fit:cover;vertical-align:middle;margin-right:8px}
 .steps{margin:14px 0}
 .step{display:flex;gap:12px;padding:12px 0;border-left:3px solid var(--line);padding-left:16px;position:relative;margin-left:8px}
@@ -634,6 +635,7 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 <div id="toast"></div>
 <script>
 /* ================= Rutab FRESH — Uber Eats style, dates shop ================= */
+window.RUTAB_BUILD='20261208-migfix';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function bn(n){var l='bn-BD';try{if(DB&&DB.settings&&DB.settings.lang==='en')l='en-US'}catch(e){}return Number(n||0).toLocaleString(l)}
@@ -855,6 +857,25 @@ var DB;
 try{DB=JSON.parse(localStorage.getItem('rutabFreshV1')||'null')||seedDB()}catch(e){DB=seedDB()}
 DB.settings=DB.settings||{};DB.settings.lang=DB.settings.lang||'bn';DB.settings.notifOn=DB.settings.notifOn!==false;
 DB.messages=DB.messages||[];DB.requests=DB.requests||[];DB.notifs=DB.notifs||[];DB.addresses=DB.addresses||[];
+/* ---- MIGFIX 20261208: seed images live in the code, never in localStorage ---- */
+var SEED_IMGS={},SEED_CAT_ICONS={},SEED_HERO_IMGS=[];
+try{seedProducts().forEach(function(p){SEED_IMGS[p.id]=(p.images||[]).slice();});}catch(e){}
+try{seedDB().categories.forEach(function(c){if(c.icon)SEED_CAT_ICONS[c.id]=c.icon;});}catch(e){}
+try{seedDB().hero.forEach(function(h){SEED_HERO_IMGS.push(h.image||'');});}catch(e){}
+function _seedImg(key,pid){if(typeof key!=='string'||key.indexOf('seed:')!==0)return key;var a=key.split(':'),arr=SEED_IMGS[a[1]]||SEED_IMGS[pid]||[];var im=arr[parseInt(a[2]||'0',10)]||arr[0];return im||key;}
+function _rehydrateImages(){
+ (DB.products||[]).forEach(function(p){
+  p.images=(p.images||[]).map(function(im){return _seedImg(im,p.id);}).filter(function(x){return !!x;});
+  if(!p.images.length){var sd=SEED_IMGS[p.id]||SEED_IMGS['sukkari-1kg'];if(sd&&sd.length)p.images=sd.slice();}
+ });
+ (DB.hero||[]).forEach(function(h){
+  if(typeof h.image==='string'&&h.image.indexOf('seedhero:')===0){var ix=parseInt(h.image.split(':')[1]||'0',10);if(SEED_HERO_IMGS[ix])h.image=SEED_HERO_IMGS[ix];}
+ });
+ (DB.categories||[]).forEach(function(c){
+  if(typeof c.icon==='string'&&c.icon.indexOf('seedcat:')===0){var cid=c.icon.split(':')[1];if(SEED_CAT_ICONS[cid])c.icon=SEED_CAT_ICONS[cid];}
+ });
+}
+_rehydrateImages();
 /* FB page (rutabbd) migration: saved DBs keep old data, so seed new items in once */
 if(!DB._fbMig){DB._fbMig=1;
 var _fresh=seedProducts();var _byId={};DB.products.forEach(function(p){_byId[p.id]=p;});
@@ -904,13 +925,84 @@ if(_rm.indexOf(DB.offer.productId)>=0)DB.offer.productId='sukkari-3kg';
 if(_rm.indexOf(DB.dealProductId)>=0)DB.dealProductId='sukkari-3kg';
 save();
 }
+/* ---- MIGFIX 20261208 (_mig2): old-browser cleanup — only the 8 FB-page products, force natural badge, drop footer Admin, drop nuts ---- */
+if(!DB._mig2){DB._mig2=1;
+var _keep8=['sukkari-1kg','sukkari-3kg','ajwa-1kg','kalmi-maryam-1kg','mabroom-maryam-1kg','chhara-1kg','pregnancy-care-combo','gift-combo'];
+var _badIds=['premium-dates-1kg','medjool-1kg','safawi-1kg','almonds-500g','cashews-500g','walnuts-500g','pistachios-500g','mixed-nuts-500g','premium','medjool','safawi','almonds','cashews','walnuts','pistachios','mixed-nuts'];
+var _badNames=['premium','medjool','safawi','almond','cashew','walnut','pistachio','mixed nut','মেডজুল','সাফাভি','প্রিমিয়াম','কাঠবাদাম','কাজু','আখরোট','পেস্তা','মিক্সড নাটস'];
+function _badProd(p){
+ if(!p)return true;
+ if(_keep8.indexOf(p.id)>=0)return false;
+ if(_badIds.indexOf(p.id)>=0)return true;
+ var n=(((p.name||'')+' '+(p.en||''))).toLowerCase();
+ for(var i=0;i<_badNames.length;i++){if(n.indexOf(_badNames[i])>=0)return true;}
+ return true;
+}
+DB.products=(DB.products||[]).filter(function(p){return !_badProd(p);});
+DB.cart=(DB.cart||[]).filter(function(c){return _keep8.indexOf(c.id)>=0;});
+DB.wishlist=(DB.wishlist||[]).filter(function(x){var id=(typeof x==='string'?x:x.id);return _keep8.indexOf(id)>=0;});
+DB.recent=(DB.recent||[]).filter(function(x){var id=(typeof x==='string'?x:x.id);return _keep8.indexOf(id)>=0;});
+DB.reviews=(DB.reviews||[]).filter(function(r){return _keep8.indexOf(r.productId)>=0;});
+DB.notifyList=(DB.notifyList||[]).filter(function(n){return _keep8.indexOf(n.productId)>=0;});
+if(DB.offer&&_keep8.indexOf(DB.offer.productId)<0)DB.offer.productId='sukkari-3kg';
+if(_keep8.indexOf(DB.dealProductId)<0)DB.dealProductId='sukkari-3kg';
+if(!DB.settings.heroBadgeBn||/ফ্রি ডেলিভারি|Free Delivery/i.test(DB.settings.heroBadgeBn))DB.settings.heroBadgeBn='🌿 ১০০% ন্যাচারাল প্রডাক্ট';
+if(!DB.settings.heroBadgeEn||/ফ্রি ডেলিভারি|Free Delivery/i.test(DB.settings.heroBadgeEn))DB.settings.heroBadgeEn='🌿 100% Natural Product';
+['footerLinks','footerNav'].forEach(function(k){
+ if(Array.isArray(DB.settings[k]))DB.settings[k]=DB.settings[k].filter(function(l){var t=(((l&&(l.text||l.label||''))||'')+' '+((l&&(l.href||l.url||''))||''));return !/admin/i.test(t);});
+});
+if(Array.isArray(DB.footerLinks))DB.footerLinks=DB.footerLinks.filter(function(l){var t=(((l&&(l.text||l.label||''))||'')+' '+((l&&(l.href||l.url||''))||''));return !/admin/i.test(t);});
+DB.categories=(DB.categories||[]).filter(function(c){var n=(((c.name||'')+' '+(c.id||''))).toLowerCase();return c.id!=='nuts'&&n.indexOf('নাটস')<0&&n.indexOf('nuts')<0&&n.indexOf('বাদাম')<0;});
+save();
+}
 if(DB.settings&&!DB.settings.theme)DB.settings.theme='green';
 if(!DB.settings.appOffer)DB.settings.appOffer={on:true,type:'freeDelivery',value:0,days:30,orders:5,end:''};
 if(!DB.appState)DB.appState={installedAt:null,ordersUsed:0,bannerDismissed:false};
 if(!DB._appOn){DB.systems.appInstall=true;DB._appOn=1}
  if(!DB.settings.freeRules)DB.settings.freeRules={amount:{on:true,min:(DB.settings.freeAbove>0?DB.settings.freeAbove:3000),show:true},count:{on:false,min:0,show:true},box:{on:DB.settings.free3kg!==false,show:true}};
  if(!DB.settings.dealAud)DB.settings.dealAud='all';if(!DB.settings.flashAud)DB.settings.flashAud='all';if(!DB.settings.bulkTiers)DB.settings.bulkTiers=[{min:3,pct:5,on:true},{min:5,pct:10,on:true},{min:10,pct:15,on:true}];DB.coupons.forEach(function(c){if(!c.aud)c.aud='all'});if(!DB.offer.aud)DB.offer.aud='all';if(DB.offer.bannerOn===undefined){DB.offer.bannerOn=false;DB.offer.bannerText='';DB.offer.bannerLink='';DB.offer.bannerStart='';DB.offer.bannerEnd='';}if(DB.settings.dealBannerOn===undefined){DB.settings.dealBannerOn=false;DB.settings.dealBannerText='';DB.settings.dealBannerLink='';DB.settings.dealBannerStart='';DB.settings.dealBannerEnd='';}
-function save(){try{localStorage.setItem('rutabFreshV1',JSON.stringify(DB))}catch(e){toast('সেভ করা যায়নি — ব্রাউজারের জায়গা শেষ হতে পারে। Backup নিন।')}}
+function _imgKey(img,pid){
+ if(typeof img!=='string'||!img)return '';
+ if(img.indexOf('data:')!==0)return img;
+ var arr=SEED_IMGS[pid]||[];
+ for(var i=0;i<arr.length;i++){if(arr[i]===img)return 'seed:'+pid+':'+i;}
+ for(var k in SEED_IMGS){var a=SEED_IMGS[k];for(var j=0;j<a.length;j++){if(a[j]===img)return 'seed:'+k+':'+j;}}
+ return img;
+}
+function _saveableDB(){
+ var d;
+ try{d=JSON.parse(JSON.stringify(DB));}catch(e){return DB;}
+ (d.products||[]).forEach(function(p){
+  var imgs=(p.images||[]).map(function(im){return _imgKey(im,p.id);}).filter(function(x){return !!x;});
+  p.images=imgs.length?imgs:(SEED_IMGS[p.id]&&SEED_IMGS[p.id].length?['seed:'+p.id+':0']:[]);
+ });
+ (d.categories||[]).forEach(function(c){
+  if(typeof c.icon==='string'&&c.icon.indexOf('data:')===0){c.icon=SEED_CAT_ICONS[c.id]?('seedcat:'+c.id):'';}
+ });
+ (d.hero||[]).forEach(function(h){
+  if(typeof h.image==='string'&&h.image.indexOf('data:')===0){var ix=SEED_HERO_IMGS.indexOf(h.image);h.image=ix>=0?('seedhero:'+ix):h.image;}
+ });
+ return d;
+}
+function _stripDataUri(d){
+ var found=null;
+ (function walk(o){
+  if(!o||typeof o!=='object')return;
+  for(var k in o){var v=o[k];
+   if(typeof v==='string'&&v.indexOf('data:')===0){if(!found||v.length>found.len)found={o:o,k:k,len:v.length};}
+   else if(v&&typeof v==='object')walk(v);
+  }
+ })(d);
+ if(found){found.o[found.k]='';return true;}
+ return false;
+}
+function save(){try{
+ var d=_saveableDB();
+ var s=JSON.stringify(d);
+ var guard=0;
+ while(s.length>1000000&&guard<40){if(!_stripDataUri(d))break;s=JSON.stringify(d);guard++;}
+ localStorage.setItem('rutabFreshV1',s);
+}catch(e){toast('সেভ করা যায়নি — ব্রাউজারের জায়গা শেষ হতে পারে। Backup নিন।')}}
 function sysOn(k){return DB.systems[k]!==false}
 function secOn(k){return DB.sections[k]!==false}
 function prod(id){return DB.products.find(function(p){return p.id===id})}
