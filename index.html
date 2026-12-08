@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<!-- RUTAB BUILD 20261208-premium3 -->
+<!-- RUTAB BUILD 20261208-premium5 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rutab — প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস</title>
@@ -156,7 +156,7 @@ nav.bottom button .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;s
 nav.bottom button.on{color:#E8C766;background:rgba(201,162,39,.18);font-weight:800}
 nav.bottom button.on .ic{animation:bump .35s ease}
 nav.bottom button .cnt{position:absolute;top:2px;right:calc(50% - 24px);background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:99px;display:flex;align-items:center;justify-content:center;border:2px solid #081F14}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.32);transform:translateY(105%);transition:transform .35s ease;max-height:86vh;display:flex;flex-direction:column}
+.sheet{position:fixed;inset:0;z-index:95;background:var(--bg);transform:translateY(100%);transition:transform .35s ease;display:flex;flex-direction:column}
 .sheet.show{transform:translateY(0)}
 .sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:10px auto 2px;flex:0 0 auto}
 .srow{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -553,10 +553,11 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 <button class="chatfab" id="chatFab" onclick="toggleChat()">💬</button>
 <a class="fab-wa" href="https://wa.me/8801636032955" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <div class="sheet" id="searchSheet">
-  <div class="grab"></div>
-  <header style="display:flex;align-items:center;gap:10px;padding:6px 16px 10px"><b style="flex:1;font-size:18px">🔍 খুঁজুন</b><button class="back3d" style="width:38px;height:38px;font-size:16px" onclick="closeSearchSheet()">✕</button></header>
-  <div style="padding:0 16px 12px"><div class="searchrow"><input id="searchSheetInput" placeholder="খেজুর, বাদাম খুঁজুন…" autocomplete="off" oninput="renderSheetResults(this.value)" onkeydown="if(event.key==='Enter')doSheetSearch()"><button class="search-go" onclick="doSheetSearch()" aria-label="Search">🔍</button></div></div>
-  <div style="padding:0 16px 8px;display:flex;gap:8px;flex-wrap:wrap" id="sheetChips"></div>
+  <header style="display:flex;align-items:center;gap:10px;padding:14px 16px 10px">
+    <button class="back3d" style="width:42px;height:42px;font-size:18px;flex:0 0 auto" onclick="closeSearchSheet()">←</button>
+    <div class="searchrow" style="flex:1"><input id="searchSheetInput" placeholder="খেজুর, বাদাম খুঁজুন…" autocomplete="off" oninput="renderSheetResults(this.value)" onkeydown="if(event.key==='Enter')doSheetSearch()"><button class="search-go" onclick="doSheetSearch()" aria-label="Search">🔍</button></div>
+  </header>
+  <div style="padding:4px 16px 8px;display:flex;gap:8px;flex-wrap:wrap" id="sheetChips"></div>
   <div style="flex:1;overflow-y:auto;padding:4px 16px calc(16px + env(safe-area-inset-bottom))" id="sheetResults"></div>
 </div>
 
@@ -666,7 +667,8 @@ nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
 <div id="toast"></div>
 <script>
 /* ================= Rutab FRESH — Uber Eats style, dates shop ================= */
-window.RUTAB_BUILD='20261208-premium3';
+window.RUTAB_BUILD='20261208-premium5';
+window.__datesImg=(document.querySelector('#heroFloatImg')||{}).src||'';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function bn(n){var l='bn-BD';try{if(DB&&DB.settings&&DB.settings.lang==='en')l='en-US'}catch(e){}return Number(n||0).toLocaleString(l)}
@@ -807,11 +809,12 @@ helpTopics:{bn:'📚 সাহায্যের বিষয়',en:'📚 Help 
 function tx(k){var l=(DB.settings&&DB.settings.lang)||'bn';var o=I18N[k];return o?(o[l]||o.bn):k}
 function pName(p){return (DB.settings.lang==='en'&&p.en)?p.en:p.name}
 function setLang(l){DB.settings.lang=l;save();renderAll();applyLang();if($('#profilePanel').classList.contains('show'))renderProfile();if($('#helpPanel').classList.contains('show'))renderHelp();toast(l==='en'?'Language: English':'ভাষা: বাংলা')}
+function pImg(p){if(p&&p.images&&p.images[0])return p.images[0];return window.__datesImg||''}
 function applyHero(){
  var s=DB.settings,en=(s.lang||'bn')==='en';
  var h1=$('#heroH1');if(h1)h1.innerHTML=en?(s.heroTitleEn||s.heroTitleBn||''):(s.heroTitleBn||s.heroTitleEn||'');
  var hp=$('#heroP');if(hp)hp.textContent=en?(s.heroSubEn||s.heroSubBn||''):(s.heroSubBn||s.heroSubEn||'');
- var hi=$('#heroFloatImg');if(hi&&s.heroImg)hi.src=s.heroImg;
+ var hi=$('#heroFloatImg');if(hi)hi.src=s.heroImg||window.__datesImg||hi.src;
  var fb=$('#footAbout');if(fb&&s.footerText)fb.textContent=s.footerText;
  var hb=$('#heroBadge');if(hb)hb.textContent=en?(s.heroBadgeEn||s.heroBadgeBn||''):(s.heroBadgeBn||s.heroBadgeEn||'');
  var lg=$('#brandLogo');if(lg){if(s.logo){lg.src=s.logo;lg.classList.remove('hidden')}else{lg.classList.add('hidden')}var mg=document.querySelector('.brand .monogram');if(mg)mg.style.display=s.logo?'none':'';var bt=document.querySelector('.brand .brandtxt');if(bt)bt.style.display=s.logo?'none':''}
@@ -956,6 +959,7 @@ if(_rm.indexOf(DB.offer.productId)>=0)DB.offer.productId='sukkari-3kg';
 if(_rm.indexOf(DB.dealProductId)>=0)DB.dealProductId='sukkari-3kg';
 save();
 }
+if(!DB._mig3){DB._mig3=1;DB.settings.heroImg='';save();}
 /* ---- MIGFIX 20261208 (_mig2): old-browser cleanup — only the 8 FB-page products, force natural badge, drop footer Admin, drop nuts ---- */
 if(!DB._mig2){DB._mig2=1;
 var _keep8=['sukkari-1kg','sukkari-3kg','ajwa-1kg','kalmi-maryam-1kg','mabroom-maryam-1kg','chhara-1kg','pregnancy-care-combo','gift-combo'];
@@ -1052,7 +1056,7 @@ function openSearchSheet(){var s=$('#searchSheet');if(!s)return;s.classList.add(
 function closeSearchSheet(){var s=$('#searchSheet');if(s)s.classList.remove('show');$('#overlay').classList.remove('show');}
 function renderSheetChips(){var box=$('#sheetChips');if(!box)return;var tags=['সুক্কারি','আজওয়া','মরিয়ম','কম্বো','গিফট'];box.innerHTML=tags.map(function(t){return '<button class="chip" onclick="sheetTag(\''+t+'\')">'+t+'</button>'}).join('');}
 function sheetTag(t){var i=$('#searchSheetInput');if(i)i.value=t;renderSheetResults(t);}
-function renderSheetResults(q){var box=$('#sheetResults');if(!box)return;q=(q||'').trim();var list=DB.products.filter(function(p){return !p.hidden&&(!q||(p.name+(p.en||'')).indexOf(q)>=0)});box.innerHTML=(q?'':'<div style="color:var(--muted);font-size:13px;margin:6px 0 10px">জনপ্রিয় খুঁজুন — নিচের যেকোনো একটিতে চাপ দিন, অথবা লিখে খুঁজুন।</div>')+(list.length?list.map(function(p){return '<div class="srow" onclick="closeSearchSheet();openProduct(\''+p.id+'\')"><img src="'+esc(p.images[0]||'')+'" alt=""><div style="flex:1;min-width:0"><b>'+esc(pName(p))+'</b><div style="font-size:13px;color:var(--muted)">'+(p.price?tk(p.price):tx('soon'))+'</div></div><span style="color:#C9A227;font-size:20px">›</span></div>'}).join(''):'<div class="empty">কোনো পণ্য পাওয়া যায়নি</div>');}
+function renderSheetResults(q){var box=$('#sheetResults');if(!box)return;q=(q||'').trim();var list=DB.products.filter(function(p){return !p.hidden&&(!q||(p.name+(p.en||'')).indexOf(q)>=0)});box.innerHTML=(q?'':'<div style="color:var(--muted);font-size:13px;margin:6px 0 10px">জনপ্রিয় খুঁজুন — নিচের যেকোনো একটিতে চাপ দিন, অথবা লিখে খুঁজুন।</div>')+(list.length?list.map(function(p){return '<div class="srow" onclick="closeSearchSheet();openProduct(\''+p.id+'\')"><img src="'+esc(pImg(p))+'" alt=""><div style="flex:1;min-width:0"><b>'+esc(pName(p))+'</b><div style="font-size:13px;color:var(--muted)">'+(p.price?tk(p.price):tx('soon'))+'</div></div><span style="color:#C9A227;font-size:20px">›</span></div>'}).join(''):'<div class="empty">কোনো পণ্য পাওয়া যায়নি</div>');}
 function doSheetSearch(){var q=($('#searchSheetInput')||{value:''}).value;$('#searchInput').value=q;renderProducts();closeSearchSheet();scrollToId('productsSec');}
 function toggleDotsMenu(ev){if(ev)ev.stopPropagation();var m=$('#dotsMenu');if(m)m.classList.toggle('hidden')}
 function closeDotsMenu(){var m=$('#dotsMenu');if(m)m.classList.add('hidden')}
@@ -1148,7 +1152,7 @@ function cardHTML(p,compact){
  var d=disc(p);
  var rating=p.rating?'<span class="st">★ '+p.rating+'</span> • ':'';
  var sold=p.sold?bn(p.sold)+'টি বিক্রি • ':'';
- return '<div class="card rv"><div class="im"><img src="'+esc(p.images[0]||'')+'" alt="'+esc(pName(p))+'" onclick="openProduct(\''+p.id+'\')"> '+
+ return '<div class="card rv"><div class="im"><img src="'+esc(pImg(p))+'" alt="'+esc(pName(p))+'" onclick="openProduct(\''+p.id+'\')"> '+
  (d?'<span class="badge">-'+bn(d)+'%</span>':'')+
  '<button class="wish'+(DB.wishlist.indexOf(p.id)>=0?' on':'')+'" onclick="toggleWish(\''+p.id+'\',this)">♥</button></div>'+
  '<div class="bd"><h3 onclick="openProduct(\''+p.id+'\')" style="cursor:pointer">'+esc(pName(p))+'</h3>'+
@@ -1203,7 +1207,7 @@ function renderDeal(){
  var p=prod(DB.dealProductId);
  if(!p){box.innerHTML='';return}
  var d=disc(p);
- box.innerHTML='<div class="deal"><img src="'+esc(p.images[0]||'')+'" alt=""><div style="flex:1"><span style="font-size:12px;font-weight:700;color:var(--gold2)">'+tx('dealToday')+'</span><h3 style="font-size:19px;margin:2px 0">'+esc(pName(p))+'</h3><div style="font-size:14px;color:var(--soft)">'+(p.oldPrice?'<s>'+tk(p.oldPrice)+'</s> → ':'')+'<b style="color:#fff;font-size:18px">'+(p.price?tk(p.price):'দাম শীঘ্রই আসছে')+'</b>'+(d?' <span style="color:var(--gold2)">-'+bn(d)+'%</span>':'')+'</div><div class="cd2" id="dealCd"></div></div><button class="btn" onclick="openProduct(\''+p.id+'\')">কিনুন</button></div>';
+ box.innerHTML='<div class="deal"><img src="'+esc(pImg(p))+'" alt=""><div style="flex:1"><span style="font-size:12px;font-weight:700;color:var(--gold2)">'+tx('dealToday')+'</span><h3 style="font-size:19px;margin:2px 0">'+esc(pName(p))+'</h3><div style="font-size:14px;color:var(--soft)">'+(p.oldPrice?'<s>'+tk(p.oldPrice)+'</s> → ':'')+'<b style="color:#fff;font-size:18px">'+(p.price?tk(p.price):'দাম শীঘ্রই আসছে')+'</b>'+(d?' <span style="color:var(--gold2)">-'+bn(d)+'%</span>':'')+'</div><div class="cd2" id="dealCd"></div></div><button class="btn" onclick="openProduct(\''+p.id+'\')">কিনুন</button></div>';
 }
 function renderBest(){
  var sec=$('#bestSec');
@@ -1276,7 +1280,7 @@ function addToCart(id,qty,ev){
  var ex=DB.cart.find(function(c){return c.id===id});
  if(ex)ex.qty+=qty;else DB.cart.push({id:id,qty:qty});
  save();updateBadges();renderCart();
- var img=p.images[0];
+ var img=pImg(p);
  flyToCart(img,ev&&ev.target?ev.target.closest('.card'):null);
  toast(p.name+' কার্টে যোগ হয়েছে ✅');
 }
@@ -1365,7 +1369,7 @@ function renderCart(){
  $('#cartN').textContent=bn(cartCount());
  var sub=cartSubtotal(),discAmt=couponDiscount(sub),appDisc=appDiscount(sub),bulkDisc=bulkDiscount(sub),del=DB.cart.length?deliveryCharge():0,total=sub-discAmt-appDisc-bulkDisc+del;
  if(!DB.cart.length){box.innerHTML='<div class="empty">'+tx('cartEmpty')+'</div>'}
- else box.innerHTML=DB.cart.map(function(c){var p=prod(c.id);if(!p)return '';return '<div class="citem"><img src="'+esc(p.images[0]||'')+'"><div><div class="nm">'+esc(pName(p))+'</div><div class="pr">'+tk(p.price)+' × '+bn(c.qty)+' = '+tk(p.price*c.qty)+'</div></div><div class="q"><button onclick="setQty(\''+p.id+'\',-1)">−</button><b>'+bn(c.qty)+'</b><button onclick="setQty(\''+p.id+'\',1)">+</button></div></div>'}).join('');
+ else box.innerHTML=DB.cart.map(function(c){var p=prod(c.id);if(!p)return '';return '<div class="citem"><img src="'+esc(pImg(p))+'"><div><div class="nm">'+esc(pName(p))+'</div><div class="pr">'+tk(p.price)+' × '+bn(c.qty)+' = '+tk(p.price*c.qty)+'</div></div><div class="q"><button onclick="setQty(\''+p.id+'\',-1)">−</button><b>'+bn(c.qty)+'</b><button onclick="setQty(\''+p.id+'\',1)">+</button></div></div>'}).join('');
  var fb=$('#freeBar');
  fb.innerHTML=freeRuleHintHTML();
  var frA=freeRuleApplied();
@@ -1512,7 +1516,7 @@ var curProd=null,curTab='desc',pmQty=1;
 function openProduct(id){
  var p=prod(id);if(!p)return;curProd=p;curTab='desc';pmQty=1;
  DB.recent=DB.recent.filter(function(x){return x!==id});DB.recent.unshift(id);DB.recent=DB.recent.slice(0,8);save();renderRecent();
- $('#pmImg').src=p.images[0]||'';$('#pmRot').src=p.images[0]||'';
+ $('#pmImg').src=pImg(p);$('#pmRot').src=pImg(p);
  renderPmBody();
  $('#pModal').classList.add('show');
 }
@@ -1601,7 +1605,7 @@ function renderProfile(){
   +'<div class="acard" id="addrForm"><h3>'+(addrEdit>=0?tx('editAddr'):tx('addAddr'))+'</h3><label class="flabel">'+tx('label')+'</label><input id="adLabel" placeholder="বাড়ি / অফিস"><label class="flabel">'+tx('yourName')+'</label><input id="adName"><label class="flabel">'+tx('yourMobile')+'</label><input id="adMobile" inputmode="tel"><label class="flabel">'+tx('district')+'</label><input id="adDistrict"><label class="flabel">'+tx('area')+'</label><input id="adArea"><label class="flabel">'+tx('fullAddr')+'</label><textarea id="adAddr" rows="2"></textarea><div style="margin-top:12px"><button class="btn block" onclick="saveAddress()">'+tx('save')+'</button></div></div>';
  }else if(profView==='wishlist'){
   var wish=DB.wishlist.map(function(id){return prod(id)}).filter(Boolean);
-  out=profBack()+'<div class="acard"><h3>'+tx('wishlist')+' ('+bn(wish.length)+')</h3>'+(wish.length?wish.map(function(p){return '<div class="arow"><img src="'+esc(p.images[0]||'')+'"><div><div class="nm">'+esc(pName(p))+'</div><div class="sub">'+(p.price?tk(p.price):tx('soon'))+'</div></div><div class="sp">'+(p.price?'<button class="sbtn" onclick="addToCart(\''+p.id+'\',1,event);renderProfile()">'+tx('addCart')+'</button>':'')+'<button class="sbtn grey" onclick="openProfile(\'wishlist\');closePanel(\'profilePanel\');openProduct(\''+p.id+'\')">'+tx('view')+'</button></div></div>'}).join(''):'<div class="empty">'+tx('noWish')+'</div>')+'</div>';
+  out=profBack()+'<div class="acard"><h3>'+tx('wishlist')+' ('+bn(wish.length)+')</h3>'+(wish.length?wish.map(function(p){return '<div class="arow"><img src="'+esc(pImg(p))+'"><div><div class="nm">'+esc(pName(p))+'</div><div class="sub">'+(p.price?tk(p.price):tx('soon'))+'</div></div><div class="sp">'+(p.price?'<button class="sbtn" onclick="addToCart(\''+p.id+'\',1,event);renderProfile()">'+tx('addCart')+'</button>':'')+'<button class="sbtn grey" onclick="openProfile(\'wishlist\');closePanel(\'profilePanel\');openProduct(\''+p.id+'\')">'+tx('view')+'</button></div></div>'}).join(''):'<div class="empty">'+tx('noWish')+'</div>')+'</div>';
  }else if(profView==='notif'){
   var ns=DB.notifs||[];
   out=profBack()+'<div class="acard"><h3>'+tx('notifs')+' ('+bn(ns.length)+')</h3>'+(ns.length?ns.map(function(n){return '<div class="arow"><div><div class="nm">'+esc(n.title)+'</div><div class="sub">'+esc(n.body)+'<br>'+new Date(n.at).toLocaleString(DB.settings.lang==='en'?'en-US':'bn-BD')+'</div></div></div>'}).join(''):'<div class="empty">'+tx('noNotif')+'</div>')+'</div>';
@@ -2042,7 +2046,7 @@ function renderAdmin(){
   c.innerHTML='<div class="acard"><h3>📊 ড্যাশবোর্ড</h3><p style="color:var(--muted);line-height:1.8">লগইন: <b>'+roleLabel()+'</b><br>পেন্ডিং অর্ডার: <b>'+bn(pend)+'</b> • সাবস্ক্রাইবার: <b>'+bn(DB.subscribers.length)+'</b> • রিভিউ: <b>'+bn(DB.reviews.length)+'</b> • স্টক-নোটিফাই: <b>'+bn(DB.notifyList.length)+'</b><br>ডাটা এই ব্রাউজারেই থাকে। অন্য ডিভাইসে নিতে Backup থেকে Export করে সেখানে Import করুন।</p></div>'+profitHTML();
  }else if(adminTab==='products'){
   c.innerHTML='<div class="acard"><h3>📦 পণ্য '+(adminRole==='staff'?'':'<button class="sbtn gold" style="float:right" onclick="adminAddProduct()">+ নতুন পণ্য</button>')+'</h3>'+(adminProdEdit!==null?prodFormHTML():'')+
-  DB.products.map(function(p){return '<div class="arow"><img src="'+esc(p.images[0]||'')+'"><div><div class="nm">'+esc(p.name)+'</div><div class="sub">'+(p.price?tk(p.price):'দাম শীঘ্রই আসছে')+' • '+esc(p.weight)+' • '+esc(catName(p.cat))+(p.hidden?' • লুকানো':'')+'</div></div>'+(adminRole==='staff'?'':'<div class="sp"><button class="sbtn" onclick="adminEditProduct(\''+p.id+'\')">এডিট</button><button class="sbtn grey" onclick="adminToggleHide(\''+p.id+'\')">'+(p.hidden?'দেখান':'লুকান')+'</button><button class="sbtn red" onclick="adminDelProduct(\''+p.id+'\')">মুছুন</button></div>')+'</div>'}).join('')+'</div>';
+  DB.products.map(function(p){return '<div class="arow"><img src="'+esc(pImg(p))+'"><div><div class="nm">'+esc(p.name)+'</div><div class="sub">'+(p.price?tk(p.price):'দাম শীঘ্রই আসছে')+' • '+esc(p.weight)+' • '+esc(catName(p.cat))+(p.hidden?' • লুকানো':'')+'</div></div>'+(adminRole==='staff'?'':'<div class="sp"><button class="sbtn" onclick="adminEditProduct(\''+p.id+'\')">এডিট</button><button class="sbtn grey" onclick="adminToggleHide(\''+p.id+'\')">'+(p.hidden?'দেখান':'লুকান')+'</button><button class="sbtn red" onclick="adminDelProduct(\''+p.id+'\')">মুছুন</button></div>')+'</div>'}).join('')+'</div>';
  }else if(adminTab==='categories'){
   c.innerHTML='<div class="acard"><h3>🗂️ ক্যাটাগরি</h3>'+(adminCatEdit!==null?catFormHTML():'')+DB.categories.map(function(x){return '<div class="arow">'+(x.icon?'<img src="'+esc(x.icon)+'">':'')+'<div><div class="nm">'+esc(x.name)+'</div><div class="sub">'+esc(x.id)+(x.hidden?' • লুকানো':'')+'</div></div><div class="sp"><button class="sbtn" onclick="adminEditCat(\''+x.id+'\')">এডিট</button><button class="sbtn grey" onclick="adminCatHide(\''+x.id+'\')">'+(x.hidden?'দেখান':'লুকান')+'</button><button class="sbtn red" onclick="adminDelCat(\''+x.id+'\')">মুছুন</button></div></div>'}).join('')+'<div style="margin-top:12px"><button class="sbtn gold" onclick="adminAddCat()">+ নতুন ক্যাটাগরি</button></div></div>';
  }else if(adminTab==='offer'){
@@ -2132,7 +2136,7 @@ function renderAdmin(){
   +'<label>Gemini API Key (ঐচ্ছিক — না থাকলে বিল্ট-ইন উত্তর চলবে)</label><input id="gmkey" value="'+esc(DB.settings.geminiKey)+'">'
   +'<div style="margin-top:12px"><button class="sbtn" onclick="saveAssistant()">💾 সেভ করুন</button></div></div>';
  }else if(adminTab==='media'){
-  c.innerHTML='<div class="acard"><h3>🖼️ মিডিয়া</h3><p style="color:var(--muted);font-size:14px">সাইটের ছবিগুলো (হিরো + পণ্য):</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+DB.products.map(function(p){return '<img src="'+esc(p.images[0]||'')+'" style="width:80px;height:80px;object-fit:cover;border-radius:10px" title="'+esc(p.name)+'">'}).join('')+'</div></div>';
+  c.innerHTML='<div class="acard"><h3>🖼️ মিডিয়া</h3><p style="color:var(--muted);font-size:14px">সাইটের ছবিগুলো (হিরো + পণ্য):</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+DB.products.map(function(p){return '<img src="'+esc(pImg(p))+'" style="width:80px;height:80px;object-fit:cover;border-radius:10px" title="'+esc(p.name)+'">'}).join('')+'</div></div>';
  }else if(adminTab==='social'){
   c.innerHTML='<div class="acard"><h3>🔗 সোশ্যাল লিংক</h3><label>Facebook</label><input id="scFb" value="'+esc(DB.settings.fb)+'"><label>YouTube</label><input id="scYt" value="'+esc(DB.settings.yt)+'"><label>Instagram</label><input id="scIg" value="'+esc(DB.settings.ig)+'"><button class="sbtn" style="margin-top:10px" onclick="DB.settings.fb=$(\'#scFb\').value;DB.settings.yt=$(\'#scYt\').value;DB.settings.ig=$(\'#scIg\').value;save();toast(\'সেভ হয়েছে\')">💾 সেভ করুন</button></div>';
  }else if(adminTab==='video'){
@@ -2155,7 +2159,7 @@ function renderAdmin(){
   '<label>সাবটেক্সট (English)</label><textarea id="hrSubEn" rows="2">'+esc(hs.heroSubEn||'')+'</textarea>'+
   '<label>হিরো ছবি (লিংক)</label><input id="hrImg" value="'+esc(hs.heroImg||'')+'" placeholder="https://...">'+
   '<label>হিরো ছবি আপলোড</label><input type="file" accept="image/*" onchange="adminHeroPhoto(event)">'+
-  (hs.heroImg?'<img src="'+esc(hs.heroImg)+'" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:8px">':'')+
+  '<img id="hrPrev" src="'+esc(hs.heroImg||'')+'" style="'+(hs.heroImg?'':'display:none;')+'width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:8px"><div style="margin-top:8px"><button type="button" class="sbtn red" onclick="adminDelHeroPhoto()">🗑️ ছবি মুছুন (খেজুরের ছবি ফিরবে)</button></div>'+
   '<div style="margin-top:12px"><button class="sbtn" onclick="saveHero()">💾 সেভ করুন</button></div></div>';
 }else if(adminTab==='faq'){
   c.innerHTML='<div class="acard"><h3>❓ FAQ</h3>'+(DB.faqs.length?DB.faqs.map(function(f,i){return '<div class="arow"><div><div class="nm">'+esc(f.q)+'</div><div class="sub">'+esc(f.a)+(f.hidden?' • লুকানো':'')+'</div></div><div class="sp"><button class="sbtn" onclick="adminFaqEdit('+i+')">এডিট</button><button class="sbtn grey" onclick="DB.faqs['+i+'].hidden=!DB.faqs['+i+'].hidden;save();renderAdmin();renderFaq()">'+(f.hidden?'দেখান':'লুকান')+'</button><button class="sbtn red" onclick="DB.faqs.splice('+i+',1);save();renderAdmin();renderFaq()">মুছুন</button></div></div>'}).join(''):'<div class="empty">কোনো FAQ নেই</div>')+'<div style="margin-top:12px"><button class="sbtn gold" onclick="adminFaqAdd()">+ নতুন FAQ</button></div></div>';
@@ -2263,12 +2267,13 @@ function catFormHTML(){
  +'<label>ক্যাটাগরির নাম</label><input id="cfName" value="'+esc(d.name)+'">'
  +'<label>ছবির লিংক (খালি রাখা যাবে)</label><input id="cfImg" value="'+esc(d.icon||'')+'" placeholder="https://...">'
  +'<label>ছবি আপলোড</label><input type="file" accept="image/*" onchange="adminCatPhoto(event)">'
- +(d.icon?'<img id="cfPrev" src="'+esc(d.icon)+'" style="width:80px;height:80px;object-fit:cover;border-radius:50%;margin-top:6px">':'<img id="cfPrev" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:50%;margin-top:6px">')
+ +'<div style="display:flex;gap:10px;align-items:center;margin-top:6px"><img id="cfPrev" src="'+esc(d.icon||'')+'" style="'+(d.icon?'':'display:none;')+'width:80px;height:80px;object-fit:cover;border-radius:50%"><button type="button" class="sbtn red" onclick="adminDelCatPhoto()">🗑️ ছবি মুছুন</button></div>'
  +'<div style="display:flex;gap:8px;margin-top:12px"><button class="sbtn gold" onclick="adminSaveCat()">💾 সেভ করুন</button><button class="sbtn grey" onclick="adminCatEdit=null;renderAdmin()">বাতিল</button></div></div>';
 }
 function adminAddCat(){adminCatEdit='new';renderAdmin()}
 function adminEditCat(id){adminCatEdit=id;renderAdmin()}
 function adminCatPhoto(ev){adminImgFile(ev,function(u){var i=$('#cfImg');if(i)i.value=u;var p=$('#cfPrev');if(p){p.src=u;p.style.display=''}toast('ছবি যোগ হয়েছে ✅')})}
+function adminDelCatPhoto(){var i=$('#cfImg');if(i)i.value='';var p=$('#cfPrev');if(p)p.style.display='none';toast('ছবি মুছা হয়েছে — সেভ করলে কার্যকর হবে')}
 function adminSaveCat(){var n=($('#cfName').value||'').trim();if(!n){toast('ক্যাটাগরির নাম দিন');return}var ic=($('#cfImg').value||'').trim();if(adminCatEdit==='new'){DB.categories.push({id:'c'+Date.now(),name:n,icon:ic,hidden:false})}else{var c=DB.categories.find(function(x){return x.id===adminCatEdit});if(!c)return;c.name=n;c.icon=ic}adminCatEdit=null;save();renderAdmin();renderChips();toast('ক্যাটাগরি সেভ হয়েছে ✅')}
 function adminDelCat(id){var c=DB.categories.find(function(x){return x.id===id});if(!c)return;if(DB.categories.length<=1){toast('শেষ ক্যাটাগরি মুছা যাবে না');return}var n=DB.products.filter(function(p){return p.cat===id}).length;var other=DB.categories.find(function(x){return x.id!==id});if(!confirm('“'+c.name+'” ক্যাটাগরি মুছে ফেলবেন?'+(n?' এর '+n+'টি পণ্য “'+other.name+'” ক্যাটাগরিতে চলে যাবে।':'')))return;DB.products.forEach(function(p){if(p.cat===id)p.cat=other.id});DB.categories=DB.categories.filter(function(x){return x.id!==id});if(adminCatEdit===id)adminCatEdit=null;save();renderAdmin();renderChips();renderProducts();toast('ক্যাটাগরি মুছা হয়েছে 🗑️')}
 function saveSettings(){
@@ -2319,7 +2324,7 @@ function prodFormHTML(){
  +'<label>বিবরণ</label><textarea id="pfDesc" rows="2">'+esc(d.desc||'')+'</textarea>'
  +'<label>ছবির লিংক</label><input id="pfImg" value="'+esc(d.images[0]||'')+'" placeholder="https://...">'
  +'<label>ছবি আপলোড</label><input type="file" accept="image/*" onchange="adminProdPhoto(event)">'
- +(d.images[0]?'<img src="'+esc(d.images[0])+'" style="width:90px;height:90px;object-fit:cover;border-radius:10px;margin-top:6px">':'')
+ +'<div style="display:flex;gap:10px;align-items:center;margin-top:6px"><img id="pfPrev" src="'+esc(d.images[0]||'')+'" style="'+(d.images[0]?'':'display:none;')+'width:90px;height:90px;object-fit:cover;border-radius:10px"><button type="button" class="sbtn red" onclick="adminDelProdPhoto()">🗑️ ছবি মুছুন</button></div>'
  +'<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="pfFeat" '+(d.featured?'checked':'')+'> ফিচার্ড পণ্য</label>'
  +'<div style="display:flex;gap:8px;margin-top:12px"><button class="sbtn gold" onclick="adminSaveProduct()">💾 সেভ করুন</button><button class="sbtn grey" onclick="adminProdEdit=null;renderAdmin()">বাতিল</button></div></div>';
 }
@@ -2337,7 +2342,7 @@ function adminSaveProduct(){
   DB.products.push({id:'p'+Date.now(),name:name,en:en,cat:$('#pfCat').value,price:price,cost:cost,oldPrice:old,weight:wt,images:img?[img]:[],desc:$('#pfDesc').value,rating:null,sold:null,stock:stock,featured:$('#pfFeat').checked,hidden:false});
  }else{
   var p=prod(adminProdEdit);if(!p)return;
-  p.name=name;p.en=en;p.cat=$('#pfCat').value;p.price=price;p.cost=cost;p.oldPrice=old;p.weight=wt;p.desc=$('#pfDesc').value;p.stock=stock;p.featured=$('#pfFeat').checked;if(img)p.images=[img];
+  p.name=name;p.en=en;p.cat=$('#pfCat').value;p.price=price;p.cost=cost;p.oldPrice=old;p.weight=wt;p.desc=$('#pfDesc').value;p.stock=stock;p.featured=$('#pfFeat').checked;p.images=img?[img]:[];
  }
  adminProdEdit=null;save();renderAdmin();renderAll();toast('পণ্য সেভ হয়েছে ✅');
 }
@@ -2347,8 +2352,10 @@ function adminImgFile(ev,cb){
  r.onload=function(e){var im=new Image();im.onload=function(){var c=document.createElement('canvas');var sc=Math.min(1,800/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.85))};im.src=e.target.result};
  r.readAsDataURL(f);
 }
-function adminProdPhoto(ev){adminImgFile(ev,function(u){var i=$('#pfImg');if(i)i.value=u;toast('ছবি যোগ হয়েছে ✅')})}
-function adminHeroPhoto(ev){adminImgFile(ev,function(u){var i=$('#hrImg');if(i)i.value=u;toast('ছবি যোগ হয়েছে ✅')})}
+function adminProdPhoto(ev){adminImgFile(ev,function(u){var i=$('#pfImg');if(i)i.value=u;var p=$('#pfPrev');if(p){p.src=u;p.style.display=''}toast('ছবি যোগ হয়েছে ✅')})}
+function adminDelProdPhoto(){var i=$('#pfImg');if(i)i.value='';var p=$('#pfPrev');if(p)p.style.display='none';toast('ছবি মুছা হয়েছে — সেভ করলে কার্যকর হবে')}
+function adminHeroPhoto(ev){adminImgFile(ev,function(u){var i=$('#hrImg');if(i)i.value=u;var p=$('#hrPrev');if(p){p.src=u;p.style.display=''}toast('ছবি যোগ হয়েছে ✅')})}
+function adminDelHeroPhoto(){var i=$('#hrImg');if(i)i.value='';var p=$('#hrPrev');if(p)p.style.display='none';toast('ছবি মুছা হয়েছে — সেভ করলে খেজুরের ছবি ফিরবে')}
 function adminLogoPhoto(ev){adminImgFile(ev,function(u){var i=$('#stLogo');if(i)i.value=u;toast('লোগো যোগ হয়েছে ✅')})}
 function adminToggleHide(id){if(adminRole==='staff'){toast('Staff শুধু দেখতে পারে');return}var p=prod(id);p.hidden=!p.hidden;save();renderAdmin();renderAll()}
 function adminDelProduct(id){if(adminRole==='staff'){toast('Staff শুধু দেখতে পারে');return}if(confirm('পণ্যটি মুছবেন?')){DB.products=DB.products.filter(function(p){return p.id!==id});save();renderAdmin();renderAll()}}
