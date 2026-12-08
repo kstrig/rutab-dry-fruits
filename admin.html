@@ -2269,12 +2269,7 @@ function copyOrder(i){
 function printInvoice(i){
  var o=DB.orders[i];
  var w=window.open('','_blank');
- w.document.write('<html><head><title>Invoice '+o.no+'</title></head><body style="font-family:sans-serif;padding:20px"><h2>Rutab Dry Fruits — ইনভয়েস</h2><p>অর্ডার: <b>'+o.no+'</b><br>তারিখ: '+new Date(o.created).toLocaleString('bn-BD')+'<br>নাম: '+esc(o.name)+'<br>মোবাইল: '+esc(o.mobile)+'<br>ঠিকানা: '+esc(o.district)+', '+esc(o.address)+'</p><hr>'+o.items.map(function(it){return '<p>'+esc(it.name)+' × '+it.qty+' — '+tk(it.price*it.qty)+'</p>'}).join('')+'<hr><p>পণ্যের মোট: '+tk(o.subtotal)+'<br>ছাড়: −'+tk(o.discount)+'<br>ডেলিভারি: '+tk(o.delivery)+'<br><b>সর্বমোট: '+tk(o.total)+'</b> (ক্যাশ অন ডেলিভারি)</p><script>window.print()<\/script>
-<button id="adminInstallBtn" class="hidden" style="position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:200;background:linear-gradient(135deg,#C9A227,#A8861B);color:#081F14;font-weight:800;font-size:16px;padding:14px;border:0;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.35)">📱 অ্যাপ ইনস্টল করুন</button>
-<script>
-(function(){var btn=document.getElementById('adminInstallBtn');var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(btn)btn.classList.remove('hidden')});if(btn)btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;btn.classList.add('hidden')})});if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}})();
-</script>
-</body></html>');
+ w.document.write('<html><head><title>Invoice '+o.no+'</title></head><body style="font-family:sans-serif;padding:20px"><h2>Rutab Dry Fruits — ইনভয়েস</h2><p>অর্ডার: <b>'+o.no+'</b><br>তারিখ: '+new Date(o.created).toLocaleString('bn-BD')+'<br>নাম: '+esc(o.name)+'<br>মোবাইল: '+esc(o.mobile)+'<br>ঠিকানা: '+esc(o.district)+', '+esc(o.address)+'</p><hr>'+o.items.map(function(it){return '<p>'+esc(it.name)+' × '+it.qty+' — '+tk(it.price*it.qty)+'</p>'}).join('')+'<hr><p>পণ্যের মোট: '+tk(o.subtotal)+'<br>ছাড়: −'+tk(o.discount)+'<br>ডেলিভারি: '+tk(o.delivery)+'<br><b>সর্বমোট: '+tk(o.total)+'</b> (ক্যাশ অন ডেলিভারি)</p><script>window.print()<\/script></body></html>');
  w.document.close();
 }
 function editOrder(i){
@@ -2367,6 +2362,11 @@ function routeHash(){
 window.addEventListener('hashchange',routeHash);
 renderAll();
 routeHash();
+</script>
+
+<button id="adminInstallBtn" class="hidden" style="position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:200;background:linear-gradient(135deg,#C9A227,#A8861B);color:#081F14;font-weight:800;font-size:16px;padding:14px;border:0;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.35)">📱 অ্যাপ ইনস্টল করুন</button>
+<script>
+(function(){var btn=document.getElementById('adminInstallBtn');var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(btn)btn.classList.remove('hidden')});if(btn)btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;btn.classList.add('hidden')})});if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}})();
 </script>
 </body>
 </html>
