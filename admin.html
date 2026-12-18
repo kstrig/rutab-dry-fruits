@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<!-- RUTAB BUILD 20261218-final4 -->
+<!-- RUTAB BUILD 20261218-final5 -->
 <!-- RUTAB ADMIN APP — standalone admin app built from index.html -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -938,7 +938,7 @@ body.admin-open header.app,body.admin-open nav.bottom,body.admin-open .fab-wa,bo
 <div id="toast"></div>
 <script>
 /* ================= Rutab FRESH — Uber Eats style, dates shop ================= */
-window.RUTAB_BUILD='20261218-final4';
+window.RUTAB_BUILD='20261218-final5';
 window.__datesImg=(document.querySelector('#heroFloatImg')||{}).src||'';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -2206,6 +2206,8 @@ function requestReturn(no){var o=DB.orders.find(function(x){return x.no===no});i
 /* ---- app download (PWA/APK) + app offer ---- */
 var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;renderAppBanner()});
+/* shop PWA service worker — shop page only, never admin.html (Admin has its own sw.js) */
+if('serviceWorker' in navigator&&!/admin\.html$/.test(location.pathname)){window.addEventListener('load',function(){navigator.serviceWorker.register('shop-sw.js').catch(function(){})})}
 window.addEventListener('appinstalled',function(){markAppInstalled(true)});
 function isMobileView(){return window.matchMedia&&window.matchMedia('(max-width:768px)').matches}
 var appRelatedInstalled=false,appRelatedChecked=false;
@@ -3256,7 +3258,7 @@ routeHash();
 
 <button id="adminInstallBtn" class="hidden" style="position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:200;background:linear-gradient(135deg,#C9A227,#A8861B);color:#081F14;font-weight:800;font-size:16px;padding:14px;border:0;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.35)">📱 অ্যাপ ইনস্টল করুন</button>
 <script>
-(function(){var btn=document.getElementById('adminInstallBtn');var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(btn)btn.classList.remove('hidden')});if(btn)btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;btn.classList.add('hidden')})});if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}})();
+(function(){var btn=document.getElementById('adminInstallBtn');var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(btn)btn.classList.remove('hidden')});if(btn)btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;btn.classList.add('hidden')})});if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'admin.html'}).catch(function(){})})}})();
 </script>
 </body>
 </html>

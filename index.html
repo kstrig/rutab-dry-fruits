@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<!-- RUTAB BUILD 20261218-final4 -->
+<!-- RUTAB BUILD 20261218-final5 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rutab — প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস</title>
@@ -11,6 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kstrig.github.io/rutab-dry-fruits/">
 <meta property="og:image" content="https://kstrig.github.io/rutab-dry-fruits/admin-icon-512.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1F16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rutab">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Baloo+Da+2:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -931,7 +939,7 @@ body.admin-open header.app,body.admin-open nav.bottom,body.admin-open .fab-wa,bo
 <div id="toast"></div>
 <script>
 /* ================= Rutab FRESH — Uber Eats style, dates shop ================= */
-window.RUTAB_BUILD='20261218-final4';
+window.RUTAB_BUILD='20261218-final5';
 window.__datesImg=(document.querySelector('#heroFloatImg')||{}).src||'';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -2199,6 +2207,8 @@ function requestReturn(no){var o=DB.orders.find(function(x){return x.no===no});i
 /* ---- app download (PWA/APK) + app offer ---- */
 var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;renderAppBanner()});
+/* shop PWA service worker — shop page only, never admin.html (Admin has its own sw.js) */
+if('serviceWorker' in navigator&&!/admin\.html$/.test(location.pathname)){window.addEventListener('load',function(){navigator.serviceWorker.register('shop-sw.js').catch(function(){})})}
 window.addEventListener('appinstalled',function(){markAppInstalled(true)});
 function isMobileView(){return window.matchMedia&&window.matchMedia('(max-width:768px)').matches}
 var appRelatedInstalled=false,appRelatedChecked=false;
