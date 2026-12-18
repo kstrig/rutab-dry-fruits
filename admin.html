@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<!-- RUTAB BUILD 20261218-final2 -->
+<!-- RUTAB BUILD 20261218-final3 -->
 <!-- RUTAB ADMIN APP — standalone admin app built from index.html -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,8 +43,7 @@ a{color:inherit}
 @keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(380%)}}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 /* ===== Header ===== */
 header.app{position:sticky;top:0;z-index:60;background:var(--green);color:#fff}
@@ -204,7 +203,7 @@ nav.bottom button .cnt{position:absolute;top:2px;right:calc(50% - 24px);backgrou
 @keyframes sheetUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
 .modal .hero-img{position:relative;height:250px;overflow:hidden;background:var(--green)}
 .modal .hero-img img{width:100%;height:100%;object-fit:cover}
-.modal .hero-img .rot{position:absolute;right:14px;bottom:-34px;width:110px;height:110px;border-radius:50%;border:4px solid #fff;object-fit:cover;box-shadow:var(--shadow);animation:spinSlow 14s linear infinite}
+.modal .hero-img .rot{position:absolute;right:14px;bottom:-34px;width:110px;height:110px;border-radius:50%;border:4px solid #fff;object-fit:cover;box-shadow:var(--shadow)}
 .modal .pad{padding:16px}
 .tabs{display:flex;gap:6px;margin:12px 0}
 .tabs button{flex:1;padding:9px;border-radius:99px;background:var(--surface2);font-weight:600}
@@ -562,6 +561,123 @@ body.appban .fab-wa{bottom:164px}body.appban .chatfab{bottom:222px}body.appban .
  .topbar .pin{font-size:11px;white-space:nowrap}
  header.app .topbar:last-child{padding-top:0;padding-bottom:9px}
 }
+
+/* ===== final3: professional Admin (language, dashboard, roles, isolation) ===== */
+.admin{z-index:500;background:#F4EFE3;overscroll-behavior:contain}
+body.admin-open{overflow:hidden;padding-bottom:0}
+body.admin-open header.app,body.admin-open nav.bottom,body.admin-open .fab-wa,body.admin-open .chatfab,body.admin-open .fab-top,body.admin-open .appbanner,body.admin-open .dotsmenu,body.admin-open .chatbox,body.admin-open #searchSheet,body.admin-open .drawer,body.admin-open .overlay,body.admin-open .modal,body.admin-open .panel{display:none!important}
+#adminInstallBtn{z-index:600!important}
+.admin .abar{box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.admin .abar-title{font-size:17px;letter-spacing:.2px;white-space:nowrap}
+.admin .abar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.admin-lang{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px}
+.admin-lang button{color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800;line-height:1}
+.admin-lang button.on{background:#fff;color:#123D2B}
+.admin .tabs2{top:var(--adminHeadH,52px);box-shadow:0 3px 12px rgba(11,31,22,.06)}
+.admin .tabs2 button{border:1px solid transparent}
+.admin .tabs2 button.on{border-color:#123D2B}
+.admin .abody{max-width:1080px;padding:18px 14px 34px}
+.admin .acard{border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(11,31,22,.055)}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:2px 0 14px}
+.dash-head h2{font-size:26px;line-height:1.2;color:var(--green2)}
+.dash-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.dash-user{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--green2)}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(11,31,22,.055);min-width:0}
+.kpi .klabel{font-size:13px;color:var(--muted);font-weight:700}
+.kpi .kval{font-size:27px;font-weight:800;color:var(--green2);line-height:1.25;margin-top:5px;white-space:nowrap}
+.kpi .ksub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.kpi.gold{border-top:4px solid var(--gold)}
+.kpi.green{border-top:4px solid var(--green3)}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.chart-head h3{margin:0;font-size:19px;color:var(--green2)}
+.chart-head p{color:var(--muted);font-size:13px;margin-top:4px}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted)}
+.chart-legend i{display:inline-block;width:22px;height:4px;border-radius:99px;vertical-align:middle;margin-right:6px}
+.dash-chart{width:100%;height:auto;display:block;margin-top:8px}
+.dash-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.dash-metric{background:var(--surface2);border-radius:14px;padding:12px 14px}
+.dash-metric span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.dash-metric b{font-size:19px;color:var(--green2)}
+.dash-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.dash-list{display:grid;gap:0}
+.dash-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.dash-row:last-child{border-bottom:0}
+.dash-row .grow{flex:1;min-width:0}
+.dash-row .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-row .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.status-pill{flex:0 0 auto;background:#E7F2EA;color:#14532D;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800}
+.status-pill.warn{background:#FFF3D6;color:#7A5A00}
+.status-pill.bad{background:#FDE8E5;color:#A93226}
+.dash-empty{color:var(--muted);font-size:14px;padding:12px 0;line-height:1.7}
+.dash-note{color:var(--muted);font-size:13px;line-height:1.7;margin-top:10px}
+.role-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+.role-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:#FFFDF5}
+.role-card h4{font-size:16px;color:var(--green2);margin-bottom:5px}
+.role-card p{font-size:13px;color:var(--muted);line-height:1.7}
+.role-add{font-size:15px!important;padding:12px 18px!important}
+.admin-table-wrap{overflow-x:auto;margin-top:12px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.admin-table th,.admin-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.admin-table th{background:var(--surface2);color:var(--green2)}
+.perm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:8px}
+@media(min-width:769px){.kpi-grid{grid-template-columns:repeat(4,1fr)}.dash-metrics{grid-template-columns:repeat(4,1fr)}.dash-grid{grid-template-columns:1.25fr .75fr}.role-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.admin .abar{padding:10px 12px}.admin .abar-title{font-size:15px}.admin .abar-actions{gap:5px}.admin .abar .sbtn{padding:7px 9px;font-size:12px}.admin-lang button{padding:6px 9px;font-size:12px}.admin .abody{padding:14px 10px 30px}.admin .acard{padding:15px}.kpi{padding:13px}.kpi .kval{font-size:22px}.perm-grid{grid-template-columns:1fr}}
+
+
+/* final3 product detail: no rotation, mobile full-screen, clean share icon */
+.pm-top .pm-share{display:inline-flex;align-items:center;justify-content:center}
+.pm-top .pm-share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pModal .hero-img img{animation:none}
+@media(max-width:768px){
+ #pModal{padding:0;align-items:stretch;justify-content:stretch}
+ #pModal .sheet{width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;margin:0}
+ #pModal .pm-top{top:0;padding-top:calc(10px + env(safe-area-inset-top))}
+}
+
+
+/* final3 professional app download section */
+.appdl{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 14px 36px rgba(11,31,22,.12);overflow:hidden}
+.appdl-body{min-width:0}
+.appdl-eyebrow{display:inline-flex;background:rgba(201,162,39,.16);color:var(--golddeep);border:1px solid rgba(201,162,39,.45);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.appdl-body h3{font-size:30px;line-height:1.25;color:var(--green2);margin-top:14px}
+.appdl-sub{color:var(--muted);font-size:15px;line-height:1.7;margin-top:8px;max-width:520px}
+.appdl-benefits{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:15px;color:var(--ink)}
+.appdl-benefits li{display:flex;align-items:center;gap:10px}
+.appdl-benefits li::before{content:"✓";flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#E7F2EA;color:#14532D;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+.appdl-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.appdl-btn{margin-top:0}
+.appdl-store{display:inline-flex;align-items:center;gap:12px;background:#111;color:#fff;border:1px solid #111;border-radius:16px;padding:11px 18px 11px 13px;box-shadow:0 10px 24px rgba(0,0,0,.22);text-align:left}
+.appdl-play{width:38px;height:38px;border-radius:50%;background:var(--gold);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.appdl-play svg{width:20px;height:20px;fill:#111;margin-left:2px}
+.appdl-store-text{display:grid;line-height:1.15}
+.appdl-store-text small{font-size:11px;opacity:.75;font-weight:700}
+.appdl-store-text b{font-size:17px}
+.appdl-apk{display:inline-flex;align-items:center;background:transparent;color:var(--green2);border:1.5px solid var(--line);border-radius:16px;padding:15px 18px;font-weight:800;box-shadow:none}
+.appdl-done{margin-top:22px;display:inline-flex;background:#E7F2EA;border:1px solid #BFE3CC;color:#14532D;border-radius:99px;padding:12px 20px;font-weight:800}
+.appdl-hint{margin-top:20px;font-size:14px;color:var(--muted);background:var(--surface2);border-radius:14px;padding:13px 15px;line-height:1.6}
+.appdl-visual{display:flex;justify-content:center;background:linear-gradient(150deg,var(--green),var(--deep));border-radius:22px;padding:24px 14px;min-height:340px;align-items:center}
+.appdl-phone{width:190px;height:380px;background:#101010;border-radius:34px;padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.4);transform:none;position:relative;flex:none}
+.appdl-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:64px;height:16px;background:#101010;border-radius:0 0 12px 12px;z-index:2}
+.appdl-screen{height:100%;border-radius:27px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:stretch;padding:24px 12px 12px;gap:10px;overflow:hidden}
+.appdl-mini-head{display:flex;align-items:center;gap:8px}
+.appdl-logo{width:36px;height:36px;font-size:19px;background:var(--green);color:var(--gold2)}
+.appdl-mini-head b{display:block;font-size:16px;line-height:1;color:var(--green2)}
+.appdl-mini-head small{display:block;font-size:8px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.appdl-bell{margin-left:auto;font-size:15px}
+.appdl-search{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 11px;font-size:11px;color:var(--muted)}
+.appdl-mini-hero{background:linear-gradient(135deg,var(--green2),var(--green3));color:#fff;border-radius:16px;padding:13px}
+.appdl-mini-hero b{display:block;font-size:16px}
+.appdl-mini-hero span{display:block;font-size:11px;color:var(--gold2);margin-top:4px;line-height:1.5}
+.appdl-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.appdl-mini-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px;display:grid;gap:4px;min-width:0}
+.appdl-mini-card img{width:100%;height:62px;object-fit:cover;border-radius:10px}
+.appdl-mini-card b{font-size:10px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appdl-mini-card span{font-size:11px;font-weight:800;color:var(--green2)}
+.appdl-mini-card i{font-style:normal;background:var(--green2);color:#fff;border-radius:99px;text-align:center;font-size:10px;font-weight:800;padding:5px}
+.appdl-mini-nav{margin-top:auto;background:var(--green);color:#fff;border-radius:18px;display:flex;justify-content:space-around;padding:9px 4px;font-size:15px}
+@media(max-width:768px){.appdl{grid-template-columns:1fr;gap:20px;padding:22px 18px}.appdl-body h3{font-size:25px}.appdl-visual{min-height:0;padding:20px 10px}.appdl-phone{width:176px;height:356px}}
+
 </style>
 </head>
 <body>
@@ -769,8 +885,8 @@ body.appban .fab-wa{bottom:164px}body.appban .chatfab{bottom:222px}body.appban .
 
 <!-- Product modal -->
 <div class="modal" id="pModal"><div class="sheet">
-  <div class="pm-top"><button class="back3d pm-back" onclick="closeModal()" aria-label="ফিরে যান">←</button><b id="pmTopTitle"></b><button class="back3d pm-share" onclick="shareProduct(curProd.id)" aria-label="শেয়ার">↗</button></div>
-  <div class="hero-img"><img id="pmImg" src="" alt="" onclick="zoomImg(this.src)" style="cursor:zoom-in"><img class="rot" id="pmRot" src="" alt=""></div>
+  <div class="pm-top"><button class="back3d pm-back" onclick="closeModal()" aria-label="ফিরে যান">←</button><b id="pmTopTitle"></b><button class="back3d pm-share" onclick="shareProduct(curProd.id)" aria-label="শেয়ার"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button></div>
+  <div class="hero-img"><img id="pmImg" src="" alt="" onclick="zoomImg(this.src)" style="cursor:zoom-in"></div>
   <div class="pad" id="pmBody"></div>
 </div></div>
 <div class="zoom" id="zoomBox" onclick="this.classList.remove('show')"><img id="zoomImg" src=""></div>
@@ -803,16 +919,15 @@ body.appban .fab-wa{bottom:164px}body.appban .chatfab{bottom:222px}body.appban .
 
 <!-- Admin -->
 <div class="admin" id="adminPanel">
-  <div class="abar"><b>⚙️ Admin প্যানেল — Rutab</b><span><button class="sbtn gold" onclick="openAdminApp()">📱 Admin অ্যাপ</button> <button class="sbtn gold" onclick="adminBackup()">💾 Backup</button> <button class="sbtn grey" onclick="closeAdmin()">✕ বন্ধ</button></span></div>
+  <div class="abar"><b class="abar-title" id="adminTitle">⚙️ Admin প্যানেল — Rutab</b><span class="abar-actions"><span class="admin-lang" role="group" aria-label="Admin language"><button id="adminLangBn" onclick="setAdminLang('bn')">বাংলা</button><button id="adminLangEn" onclick="setAdminLang('en')">English</button></span><button class="sbtn gold" id="adminAppBtn" onclick="openAdminApp()">📱 Admin অ্যাপ</button><button class="sbtn gold" id="adminBackupBtn" onclick="adminBackup()">💾 Backup</button><button class="sbtn grey" id="adminCloseBtn" onclick="closeAdmin()">✕ বন্ধ</button></span></div>
   <div id="adminGate" style="max-width:380px;margin:60px auto;padding:20px">
-    <div class="acard" style="text-align:center"><h3>🔐 Admin প্যানেল</h3><p style="color:var(--muted);font-size:14px">PIN দিন</p>
+    <div class="acard" style="text-align:center"><h3 id="adminGateTitle">🔐 Admin প্যানেল</h3><p id="adminGateText" style="color:var(--muted);font-size:14px">PIN দিন</p>
     <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:20px;margin:12px 0">
-    <button class="btn block" onclick="checkPin()">ঢুকুন</button><p id="pinErr" style="color:var(--red);margin-top:8px;font-size:14px"></p></div>
+    <button class="btn block" id="adminGateBtn" onclick="checkPin()">ঢুকুন</button><p id="pinErr" style="color:var(--red);margin-top:8px;font-size:14px"></p></div>
   </div>
   <div id="adminBody" class="hidden">
     <div class="tabs2" id="adminTabs"></div>
     <div class="abody">
-      <div class="statgrid" id="adminStats"></div>
       <div id="adminContent"></div>
     </div>
   </div>
@@ -821,7 +936,7 @@ body.appban .fab-wa{bottom:164px}body.appban .chatfab{bottom:222px}body.appban .
 <div id="toast"></div>
 <script>
 /* ================= Rutab FRESH — Uber Eats style, dates shop ================= */
-window.RUTAB_BUILD='20261218-final2';
+window.RUTAB_BUILD='20261218-final3';
 window.__datesImg=(document.querySelector('#heroFloatImg')||{}).src||'';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1006,7 +1121,7 @@ function applyLang(){
 function pushNotif(title,body){DB.notifs.unshift({title:title,body:body,at:Date.now(),read:false});DB.notifs=DB.notifs.slice(0,30);save();updateBadges()}
 function openNotifs(){openProfile('notif')}
 
-function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(function(){t.classList.remove('show')},2600)}
+function toast(m){var t=$('#toast');if(document.body&&document.body.classList.contains('admin-open')&&window.adminTranslateText)m=window.adminTranslateText(m);t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(function(){t.classList.remove('show')},2600)}
 var WA_NUM='01636032955';
 var PIN_HASH='c9f3c8252a0787f6fa514cb035412b6dc8dbb80c18037475c49eeac897e5335a';
 /* ---- seed ---- */
@@ -1055,14 +1170,14 @@ function seedDB(){return {
 {q:'খেজুরে পোকা বা ধুলোবালি থাকলে কী করব?',a:'খেজুরে পোকা বা ধুলোবালি থাকলে সাথে সাথে রিটার্ন করা যাবে — সাহায্য কেন্দ্র থেকে জানান।',hidden:false},
 {q:'খেজুর কি এ বছরের নতুন?',a:'হ্যাঁ — আমরা শুধু এ বছরের নতুন খেজুর দিই।',hidden:false}],
  subscribers:[],notifyList:[],customers:[],
- settings:{shopName:'Rutab Dry Fruits',tagline:'প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস',phone:WA_NUM,wa:'8801636032955',deliveryDhaka:0,deliveryOutside:0,freeAbove:0,freeRules:{amount:{on:true,min:3000,show:true},count:{on:false,min:0,show:true},box:{on:true,show:true}},autoAccept:false,dealAud:'all',flashAud:'all',bulkTiers:[{min:3,pct:5,on:true},{min:5,pct:10,on:true},{min:10,pct:15,on:true}],orderSource:'both',chatMode:'whatsapp',theme:'green',heroBadgeBn:'🌿 ১০০% ন্যাচারাল প্রডাক্ট',heroBadgeEn:'🌿 100% Natural Product',courierMode:'click',steadfastKey:'',steadfastSecret:'',bkash:'',nagad:'',googleClientId:'',oneSignalAppId:'',geminiKey:'',apkLink:'',appOffer:{on:true,type:'freeDelivery',value:0,days:30,orders:5,end:''},fb:'https://www.facebook.com/rutabbd',yt:'',ig:'https://instagram.com/rutabdryfruits',shopRating:'',shopResponse:'',shopFollowers:'',newsText:'ইমেইল দিন — নতুন অফার ও ডিলের খবর সবার আগে পাবেন।',videoLink:'',themeGreen:'#123D2B',themeGold:'#C9A227',pin:'2026',lang:'bn',notifOn:true,messenger:'https://m.me/rutabbd',address:'ঢাকা, বাংলাদেশ',email:'',aboutText:'Rutab Dry Fruits — প্রিমিয়াম খেজুরের বিশ্বস্ত ঠিকানা, প্রতিটি দানার স্বাদ, প্রতিটি অর্ডারে বিশ্বাস। আমরা শুধু এ বছরের নতুন খেজুর দিই — পুরনো খেজুর বিক্রি করি না। এক টাকাও অগ্রিম দিতে হবে না: পণ্য হাতে পেয়ে যাচাই করে ক্যাশ অন ডেলিভারিতে টাকা পরিশোধ করবেন। খেজুরে পোকা বা ধুলোবালি থাকলে সাথে সাথে রিটার্ন করা যাবে। ঢাকায় আমাদের অফলাইন আউটলেটও আছে, আর সারা বাংলাদেশে হোম ডেলিভারি দেওয়া হয় — ঢাকায় ১–২ দিন, সারা দেশে ২–৪ দিন।',courierName:'',totalCustomers:'',trustPhotos:[],stackDiscount:false,dealEnd:'',flashEnd:'',fbPixelId:'',gaId:'',heroTitleBn:'আজই খান <em>সেরা খেজুর</em><br>মদিনার খাঁটি স্বাদ',heroTitleEn:'Eat the <em>best dates</em> today<br>Pure taste of Madina',heroSubBn:'বাছাইকৃত প্রিমিয়াম খেজুর ও স্বাস্থ্যকর নাটস — সরাসরি আপনার ঘরে। ক্যাশ অন ডেলিভারি সারা দেশে। প্রতিটি দানার স্বাদ, প্রতিটি অর্ডারে বিশ্বাস।',heroSubEn:'Handpicked premium dates & healthy nuts — delivered to your door. Cash on Delivery all over the country. The taste of every grain, trust in every order.',heroImg:'',logo:'',font:'Hind Siliguri',footerText:'Rutab Dry Fruits — প্রিমিয়াম খেজুরের বিশ্বস্ত ঠিকানা। প্রতিটি দানার স্বাদ, প্রতিটি অর্ডারে বিশ্বাস। মদিনার খাঁটি খেজুর ও বাছাইকৃত নাটস সরাসরি আপনার ঘরে পৌঁছে দেওয়াই আমাদের প্রতিশ্রুতি।'},
+ settings:{shopName:'Rutab Dry Fruits',tagline:'প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস',phone:WA_NUM,wa:'8801636032955',deliveryDhaka:0,deliveryOutside:0,freeAbove:0,freeRules:{amount:{on:true,min:3000,show:true},count:{on:false,min:0,show:true},box:{on:true,show:true}},autoAccept:false,dealAud:'all',flashAud:'all',bulkTiers:[{min:3,pct:5,on:true},{min:5,pct:10,on:true},{min:10,pct:15,on:true}],orderSource:'both',chatMode:'whatsapp',theme:'green',heroBadgeBn:'🌿 ১০০% ন্যাচারাল প্রডাক্ট',heroBadgeEn:'🌿 100% Natural Product',courierMode:'click',steadfastKey:'',steadfastSecret:'',bkash:'',nagad:'',googleClientId:'',oneSignalAppId:'',geminiKey:'',apkLink:'',appOffer:{on:true,type:'freeDelivery',value:0,days:30,orders:5,end:''},fb:'https://www.facebook.com/rutabbd',yt:'',ig:'https://instagram.com/rutabdryfruits',shopRating:'',shopResponse:'',shopFollowers:'',newsText:'ইমেইল দিন — নতুন অফার ও ডিলের খবর সবার আগে পাবেন।',videoLink:'',themeGreen:'#123D2B',themeGold:'#C9A227',pin:'2026',lang:'bn',adminLang:'bn',notifOn:true,messenger:'https://m.me/rutabbd',address:'ঢাকা, বাংলাদেশ',email:'',aboutText:'Rutab Dry Fruits — প্রিমিয়াম খেজুরের বিশ্বস্ত ঠিকানা, প্রতিটি দানার স্বাদ, প্রতিটি অর্ডারে বিশ্বাস। আমরা শুধু এ বছরের নতুন খেজুর দিই — পুরনো খেজুর বিক্রি করি না। এক টাকাও অগ্রিম দিতে হবে না: পণ্য হাতে পেয়ে যাচাই করে ক্যাশ অন ডেলিভারিতে টাকা পরিশোধ করবেন। খেজুরে পোকা বা ধুলোবালি থাকলে সাথে সাথে রিটার্ন করা যাবে। ঢাকায় আমাদের অফলাইন আউটলেটও আছে, আর সারা বাংলাদেশে হোম ডেলিভারি দেওয়া হয় — ঢাকায় ১–২ দিন, সারা দেশে ২–৪ দিন।',courierName:'',totalCustomers:'',trustPhotos:[],stackDiscount:false,dealEnd:'',flashEnd:'',fbPixelId:'',gaId:'',heroTitleBn:'আজই খান <em>সেরা খেজুর</em><br>মদিনার খাঁটি স্বাদ',heroTitleEn:'Eat the <em>best dates</em> today<br>Pure taste of Madina',heroSubBn:'বাছাইকৃত প্রিমিয়াম খেজুর ও স্বাস্থ্যকর নাটস — সরাসরি আপনার ঘরে। ক্যাশ অন ডেলিভারি সারা দেশে। প্রতিটি দানার স্বাদ, প্রতিটি অর্ডারে বিশ্বাস।',heroSubEn:'Handpicked premium dates & healthy nuts — delivered to your door. Cash on Delivery all over the country. The taste of every grain, trust in every order.',heroImg:'',logo:'',font:'Hind Siliguri',footerText:'Rutab Dry Fruits — প্রিমিয়াম খেজুরের বিশ্বস্ত ঠিকানা। প্রতিটি দানার স্বাদ, প্রতিটি অর্ডারে বিশ্বাস। মদিনার খাঁটি খেজুর ও বাছাইকৃত নাটস সরাসরি আপনার ঘরে পৌঁছে দেওয়াই আমাদের প্রতিশ্রুতি।'},
  systems:{login:false,payment:false,notification:false,assistant:false,courier:false,offer:true,appInstall:true,reviews:true,wishlist:true,coupon:true,flash:true,deal:true,newsletter:true,tracking:true,best:true,chatFab:true},
  sections:{hero:true,chips:true,voucher:true,flash:false,deal:true,products:true,best:true,recent:true,shopinfo:true,newsletter:true,testimonials:true,faq:true},
  cart:[],wishlist:[],recent:[],appliedCoupon:null,messages:[],requests:[],notifs:[],addresses:[],appState:{installedAt:null,ordersUsed:0,bannerDismissed:false}
 }}
 var DB;
 try{DB=JSON.parse(localStorage.getItem('rutabFreshV1')||'null')||seedDB()}catch(e){DB=seedDB()}
-DB.settings=DB.settings||{};DB.settings.lang=DB.settings.lang||'bn';DB.settings.notifOn=DB.settings.notifOn!==false;
+DB.settings=DB.settings||{};DB.settings.lang=DB.settings.lang||'bn';DB.settings.adminLang=(DB.settings.adminLang==='en'?'en':'bn');DB.settings.notifOn=DB.settings.notifOn!==false;
 DB.messages=DB.messages||[];DB.requests=DB.requests||[];DB.notifs=DB.notifs||[];DB.addresses=DB.addresses||[];
 /* ---- MIGFIX 20261208: seed images live in the code, never in localStorage ---- */
 var SEED_IMGS={},SEED_CAT_ICONS={},SEED_HERO_IMGS=[];
@@ -1811,7 +1926,7 @@ var curProd=null,curTab='desc',pmQty=1;
 function openProduct(id){
  var p=prod(id);if(!p)return;curProd=p;curTab='desc';pmQty=1;
  DB.recent=DB.recent.filter(function(x){return x!==id});DB.recent.unshift(id);DB.recent=DB.recent.slice(0,8);save();renderRecent();
- $('#pmImg').src=pImg(p);$('#pmRot').src=pImg(p);
+ $('#pmImg').src=pImg(p);
  var _pt=$('#pmTopTitle');if(_pt)_pt.textContent=pName(p);
  renderPmBody();
  $('#pModal').classList.add('show');
@@ -1838,7 +1953,7 @@ function renderPmBody(){
  '<div>'+tab+'</div>'+
  (rel.length?'<h3 style="margin:16px 0 8px">'+tx('related')+'</h3><div class="hscroll">'+rel.map(function(x){return cardHTML(x,true)}).join('')+'</div>':'');
 }
-function pmThumb(el,src){$('#pmImg').src=src;$('#pmRot').src=src;$$('.thumbs img').forEach(function(x){x.classList.remove('on')});if(el)el.classList.add('on')}
+function pmThumb(el,src){$('#pmImg').src=src;$$('.thumbs img').forEach(function(x){x.classList.remove('on')});if(el)el.classList.add('on')}
 function setPmTab(t){curTab=t;renderPmBody()}
 function pmQtyCh(d){pmQty=Math.max(1,Math.min(99,pmQty+d));var n=$('#pmQtyN');if(n)n.textContent=bn(pmQty)}
 function buyNow(id,q){addToCart(id,q||1,event);closeModal();toggleCart()}
@@ -2016,9 +2131,13 @@ function requestReturn(no){var o=DB.orders.find(function(x){return x.no===no});i
 /* ---- app download (PWA/APK) + app offer ---- */
 var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;renderAppBanner()});
-window.addEventListener('appinstalled',function(){markAppInstalled()});
+window.addEventListener('appinstalled',function(){markAppInstalled(true)});
 function isMobileView(){return window.matchMedia&&window.matchMedia('(max-width:768px)').matches}
-function isAppMode(){try{if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return true}catch(e){} if(window.navigator&&window.navigator.standalone)return true; return !!(DB.appState&&DB.appState.installedAt)}
+var appRelatedInstalled=false,appRelatedChecked=false;
+function isStandaloneApp(){try{if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return true}catch(e){}return !!(window.navigator&&window.navigator.standalone)}
+function checkInstalledRelatedApps(){if(appRelatedChecked||!window.navigator||typeof navigator.getInstalledRelatedApps!=='function')return;appRelatedChecked=true;try{navigator.getInstalledRelatedApps().then(function(apps){if(apps&&apps.length){appRelatedInstalled=true;renderAppBanner();renderAppSection()}}).catch(function(){})}catch(e){}}
+function isAppInstalledConfirmed(){return isStandaloneApp()||appRelatedInstalled}
+function isAppMode(){return isAppInstalledConfirmed()}
 function appOfferCfg(){return DB.settings.appOffer||{on:true,type:'freeDelivery',value:0,days:30,orders:5,end:''}}
 function appOfferSnap(){var s=DB.appState||{},c=appOfferCfg();return {days:(s.offerDays!=null?s.offerDays:(c.days||0)),orders:(s.offerOrders!=null?s.offerOrders:(c.orders||0)),end:(s.offerEnd!=null?s.offerEnd:(c.end||'')),type:(s.offerType||c.type),value:(s.offerValue!=null?s.offerValue:(c.value||0))}}
 function appOfferLeft(){
@@ -2064,14 +2183,15 @@ function appDiscount(sub){
  if(cfg.type==='flat')return Math.min(cfg.value||0,sub);
  return 0;
 }
-function markAppInstalled(){
+function markAppInstalled(confirmed){
  DB.appState=DB.appState||{installedAt:null,ordersUsed:0,bannerDismissed:false};
- if(!DB.appState.installedAt){
+ if(!DB.appState.installedAt||(confirmed&&!DB.appState.confirmedAt)){
   DB.appState.installedAt=Date.now();
   var cfg=appOfferCfg();
   DB.appState.offerDays=cfg.days;DB.appState.offerOrders=cfg.orders;DB.appState.offerEnd=cfg.end||'';DB.appState.offerType=cfg.type;DB.appState.offerValue=cfg.value||0;
   DB.appState.ordersUsed=0;
  }
+ if(confirmed)DB.appState.confirmedAt=Date.now();
  save();renderAppBanner();renderAppSection();renderCart();
 }
 function dismissAppBanner(){
@@ -2083,18 +2203,19 @@ function installApp(){
  if(deferredPrompt){
   var dp=deferredPrompt;deferredPrompt=null;
   dp.prompt();
-  if(dp.userChoice)dp.userChoice.then(function(r){if(r&&r.outcome==='accepted')markAppInstalled()});
+  if(dp.userChoice)dp.userChoice.then(function(r){if(r&&r.outcome==='accepted'){markAppInstalled(true);appRelatedChecked=false;checkInstalledRelatedApps()}});
   return;
  }
- if(DB.settings.apkLink){markAppInstalled();window.open(DB.settings.apkLink,'_blank');return}
+ if(DB.settings.apkLink){window.open(DB.settings.apkLink,'_blank');return}
  toast(DB.settings.lang==='en'?'Open the browser menu → Add to Home Screen to install the app.':'ব্রাউজার মেনু → Add to Home Screen চেপে অ্যাপটি ইনস্টল করুন।');
 }
 function renderAppBanner(){
  var b=$('#appBanner');if(!b)return;
  if(!sysOn('appInstall')||!isMobileView()){b.style.display='none';document.body.classList.remove('appban');return}
  DB.appState=DB.appState||{installedAt:null,ordersUsed:0,bannerDismissed:false};
- if(isAppMode()&&!DB.appState.installedAt){markAppInstalled();return}
- if(DB.appState.bannerDismissed||DB.appState.installedAt){b.style.display='none';document.body.classList.remove('appban');return}
+ checkInstalledRelatedApps();
+ if(isStandaloneApp()&&!DB.appState.confirmedAt){markAppInstalled(true);return}
+ if(DB.appState.bannerDismissed||isAppInstalledConfirmed()){b.style.display='none';document.body.classList.remove('appban');return}
  var sub=$('#appBannerSub');if(sub)sub.textContent=appOfferText();
  b.style.display='flex';document.body.classList.add('appban');
 }
@@ -2103,20 +2224,35 @@ function renderAppSection(){
  if(!sysOn('appInstall')){w.style.display='none';return}
  w.style.display='block';
  var box=$('#appSec');if(!box)return;
+ checkInstalledRelatedApps();
+ if(isStandaloneApp()&&DB.appState&&!DB.appState.confirmedAt){markAppInstalled(true);return}
  var en=DB.settings.lang==='en';
- var installed=!!(DB.appState&&DB.appState.installedAt)||isAppMode();
+ var installed=isAppInstalledConfirmed();
+ var playSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
  var action='';
  if(installed){
   action='<div class="appdl-done">✅ '+(en?'App installed':'অ্যাপ ইনস্টল করা আছে')+'</div>'+appOfferLineHTML();
  }else if(isMobileView()){
-  action='<button class="appdl-btn" onclick="installApp()">📱 '+(en?'Install the App':'অ্যাপ ইনস্টল করুন')+'</button>'+(DB.settings.apkLink?' <a class="appdl-btn" href="'+esc(DB.settings.apkLink)+'" target="_blank" rel="noopener">📥 APK</a>':'');
+  action='<div class="appdl-actions"><button class="appdl-btn appdl-store" onclick="installApp()"><span class="appdl-play">'+playSvg+'</span><span class="appdl-store-text"><small>'+(en?'Get it on Android':'Android-এ পান')+'</small><b>'+(en?'Install the App':'অ্যাপ ইনস্টল করুন')+'</b></span></button>'
+   +(DB.settings.apkLink?'<a class="appdl-btn appdl-apk" href="'+esc(DB.settings.apkLink)+'" target="_blank" rel="noopener">📥 APK</a>':'')+'</div>';
  }else{
   action='<div class="appdl-hint">📱 '+(en?'Open this website on your mobile to install the app.':'মোবাইলে এই ওয়েবসাইট খুলে অ্যাপটি ইনস্টল করুন।')+'</div>';
  }
- box.innerHTML='<div class="appdl"><div class="appdl-phone"><div class="appdl-screen"><div class="appdl-logo">R</div><div class="appdl-name">Rutab</div><div class="appdl-bar gold"></div><div class="appdl-bar"></div><div class="appdl-bar"></div><div class="appdl-bar gold"></div></div></div>'
- +'<div class="appdl-body"><h3>'+(en?'Download the Rutab App':'Rutab অ্যাপ ডাউনলোড করুন')+'</h3>'
- +'<ul class="appdl-benefits"><li>'+esc(appOfferText())+'</li><li>'+(en?'Faster, easier ordering':'দ্রুত ও সহজে অর্ডার')+'</li><li>'+(en?'New offers first':'নতুন অফার সবার আগে')+'</li></ul>'
- +action+'</div></div>';
+ var p1=DB.products[0],p2=DB.products[2]||DB.products[1]||p1;
+ function miniCard(p){return '<div class="appdl-mini-card"><img src="'+esc(pImg(p))+'" alt=""><b>'+esc(en?(p.en||p.name):p.name)+'</b><span>'+(p.price?tk(p.price):(en?'Coming soon':'শীঘ্রই আসছে'))+'</span><i>'+(en?'Add':'যোগ করুন')+'</i></div>'}
+ box.innerHTML='<div class="appdl"><div class="appdl-body">'
+  +'<span class="appdl-eyebrow">📱 Rutab App</span>'
+  +'<h3>'+(en?'Download the Rutab App':'Rutab অ্যাপ ডাউনলোড করুন')+'</h3>'
+  +'<p class="appdl-sub">'+(en?'Order premium dates faster from your home screen — with app-only offers.':'হোম স্ক্রিন থেকে দ্রুত প্রিমিয়াম খেজুর অর্ডার করুন — অ্যাপের বিশেষ অফারসহ।')+'</p>'
+  +'<ul class="appdl-benefits"><li>'+esc(appOfferText())+'</li><li>'+(en?'Faster, easier ordering':'দ্রুত ও সহজে অর্ডার')+'</li><li>'+(en?'New offers first':'নতুন অফার সবার আগে')+'</li></ul>'
+  +action+'</div>'
+  +'<div class="appdl-visual"><div class="appdl-phone"><div class="appdl-notch"></div><div class="appdl-screen">'
+  +'<div class="appdl-mini-head"><span class="appdl-logo">R</span><span><b>Rutab</b><small>DRY FRUITS</small></span><span class="appdl-bell">🔔</span></div>'
+  +'<div class="appdl-search">🔍 '+(en?'Search dates…':'খেজুর খুঁজুন…')+'</div>'
+  +'<div class="appdl-mini-hero"><b>'+(en?'Premium Dates':'প্রিমিয়াম খেজুর')+'</b><span>'+esc(appOfferText())+'</span></div>'
+  +'<div class="appdl-mini-grid">'+miniCard(p1)+miniCard(p2)+'</div>'
+  +'<div class="appdl-mini-nav"><span>⌂</span><span>▦</span><span>🛒</span><span>👤</span></div>'
+  +'</div></div></div></div>';
 }
 function saveAppSettings(){
  var s=DB.settings;
@@ -2315,12 +2451,35 @@ function openPolicy(k){
  $('#policyModal').classList.add('show');
 }
 /* ---- Admin ---- */
+
+function adminLang(){return (DB.settings&&DB.settings.adminLang==='en')?'en':'bn'}
+function AL(bn,en){return adminLang()==='en'?en:bn}
+function abn(n){return Number(n||0).toLocaleString(adminLang()==='en'?'en-US':'bn-BD')}
+function atk(n){return '৳'+abn(n)}
+var ADMIN_I18N={"Admin প্যানেল": "Admin Panel", "Admin অ্যাপ ডাউনলোড করুন": "Download Admin App", "Admin অ্যাপ": "Admin App", "✕ বন্ধ": "✕ Close", "PIN দিন": "Enter PIN", "ঢুকুন": "Enter", "ভুল PIN — আবার চেষ্টা করুন।": "Wrong PIN — please try again.", "কোনো ক্ষমতা দেওয়া হয়নি": "No permissions assigned", "Owner আপনাকে এখনো কোনো কাজের ক্ষমতা দেননি। Owner-এর সঙ্গে যোগাযোগ করুন।": "The Owner has not assigned you any permissions yet. Please contact the Owner.", "ড্যাশবোর্ড": "Dashboard", "অর্ডার": "Orders", "কর্মী ও ক্ষমতা": "Staff & Permissions", "পণ্য": "Products", "ক্যাটাগরি": "Categories", "অফার": "Offers", "রিভিউ": "Reviews", "কুপন": "Coupons", "সেটিংস": "Settings", "সিস্টেমসমূহ": "Systems", "অ্যাপ": "App", "ইনবক্স": "Inbox", "ব্যাকআপ": "Backup", "কুরিয়ার": "Courier", "লগইন": "Login", "কাস্টমার": "Customers", "পেমেন্ট": "Payment", "ডেলিভারি": "Delivery", "নোটিফিকেশন": "Notifications", "অ্যাসিস্ট্যান্ট": "Assistant", "মিডিয়া": "Media", "সোশ্যাল": "Social", "ভিডিও": "Video", "ডিজাইন": "Design", "সেকশন": "Sections", "হিরো": "Hero", "মতামত": "Testimonial", "নীতিমালা": "Policies", "নতুন পণ্য": "New Product", "নতুন ক্যাটাগরি": "New Category", "নতুন কুপন কোড": "New coupon code", "নতুন FAQ": "New FAQ", "নতুন মতামত": "New Testimonial", "নতুন কর্মী যোগ করুন": "Add New Staff", "নতুন কর্মী": "New Staff", "এডিট": "Edit", "মুছুন": "Delete", "দেখান": "Show", "লুকান": "Hide", "লুকানো": "Hidden", "সেভ করুন": "Save", "বাতিল": "Cancel", "কপি": "Copy", "ইনভয়েস": "Invoice", "একসেপ্ট": "Accept", "সরান": "Remove", "চালু": "On", "বন্ধ": "Off", "দেখা হয়েছে": "Seen", "সম্পন্ন": "Done", "নতুন": "New", "উত্তর দিন": "Reply", "উত্তর বদলান": "Edit Reply", "উত্তর": "Reply", "ছবি আপলোড": "Upload Photo", "ছবির লিংক": "Photo Link", "ছবি মুছুন": "Delete Photo", "ছবি যোগ করুন": "Add Photo", "দাম শীঘ্রই আসছে": "Price coming soon", "সর্বনিম্ন": "Minimum", "শুধু অ্যাপের জন্য": "App only", "শুধু অ্যাপ": "App only", "সবার জন্য": "For everyone", "সবাই": "Everyone", "ব্যানার": "Banner", "অফার কার্ড": "Offer Card", "অফার শিরোনাম": "Offer title", "অফার লেখা": "Offer text", "অফারের পণ্য": "Offer product", "শেষের তারিখ ও সময়": "End date & time", "কার জন্য": "Audience", "ঢোকার সময় ব্যানার": "Entry banner", "ঢোকার সময় ব্যানারে দেখান": "Show in entry banner", "ব্যানারের লেখা": "Banner text", "ব্যানার লিংক (খালি থাকলে অফার দেখাবে)": "Banner link (blank shows the offer)", "শুরুর তারিখ (ঐচ্ছিক)": "Start date (optional)", "শেষের তারিখ (ঐচ্ছিক)": "End date (optional)", "আজকের ডিল শেষের তারিখ ও সময় (খালি = আজ রাত ১২টা)": "Deal of the Day end date & time (blank = midnight)", "ফ্ল্যাশ সেল শেষের তারিখ ও সময় (খালি = অফারের শেষ সময়)": "Flash sale end date & time (blank = offer end)", "ফ্ল্যাশ সেল কার জন্য": "Flash sale audience", "বাল্ক ডিসকাউন্ট (বেশি কিনলে বেশি ছাড়)": "Bulk Discount (buy more, save more)", "টি+ পণ্যে": "+ items:", "% ছাড়": "% discount", "কুপন + বাল্ক ছাড় একসঙ্গে প্রযোজ্য": "Coupon + bulk discount stack together", "(বন্ধ থাকলে বড় ছাড়টিই প্রযোজ্য হবে)": "(when off, only the larger discount applies)", "টিয়ার যোগ করুন": "Add Tier", "কতটি পণ্য": "How many items", "ছাড় %": "Discount %", "অটো অর্ডার একসেপ্ট": "Auto-accept orders", "অর্ডার নেওয়ার মাধ্যম": "Order intake channel", "দুটোই — WhatsApp + সাইট (Admin)": "Both — WhatsApp + Website (Admin)", "শুধু WhatsApp": "WhatsApp only", "শুধু সাইট (Admin)": "Website only (Admin)", "এখনো কোনো অর্ডার নেই": "No orders yet", "অর্ডার পেয়েছি": "Order received", "প্যাকিং চলছে": "Packing", "ডেলিভারিতে": "Out for delivery", "ডেলিভারি সম্পন্ন": "Delivered", "কোনো রিভিউ নেই": "No reviews yet", "ছাড় (৳)": "Discount (৳)", "সর্বনিম্ন অর্ডার (৳)": "Minimum order (৳)", "কুপন যোগ করুন": "Add Coupon", "সাইট সেটিংস": "Site Settings", "দোকানের নাম": "Shop name", "ফোন / WhatsApp নম্বর": "Phone / WhatsApp number", "WhatsApp নম্বর — অর্ডার যাবে (দেশের কোডসহ)": "WhatsApp number for orders (with country code)", "ঢাকার ভেতরে ডেলিভারি চার্জ (৳)": "Delivery charge inside Dhaka (৳)", "ঢাকার বাইরে ডেলিভারি চার্জ (৳)": "Delivery charge outside Dhaka (৳)", "ফ্রি ডেলিভারি সীমা (৳, ০ হলে বন্ধ)": "Free delivery threshold (৳, 0 = off)", "আজকের ডিলের পণ্য": "Deal of the Day product", "ডিল কার জন্য": "Deal audience", "ডিল ঢোকার সময় ব্যানারে দেখান": "Show deal in entry banner", "ডিল ব্যানারের লেখা": "Deal banner text", "ডিল ব্যানার লিংক": "Deal banner link", "ডিল ব্যানার শুরু (ঐচ্ছিক)": "Deal banner start (optional)", "ডিল ব্যানার শেষ (ঐচ্ছিক)": "Deal banner end (optional)", "নিউজলেটার লেখা": "Newsletter text", "লোগো ছবি (লিংক)": "Logo image (link)", "লোগো আপলোড": "Upload Logo", "ফুটার লেখা": "Footer text", "যোগাযোগ ও বিশ্বাস": "Contact & Trust", "Messenger লিংক": "Messenger link", "দোকানের ঠিকানা / এলাকা": "Shop address / area", "ঢাকা, বাংলাদেশ": "Dhaka, Bangladesh", "ইমেইল (খালি থাকলে দেখাবে না)": "Email (hidden if blank)", "কুরিয়ারের নাম (খালি থাকলে দেখাবে না)": "Courier name (hidden if blank)", "মোট সন্তুষ্ট ক্রেতা (খালি থাকলে দেখাবে না)": "Total happy customers (hidden if blank)", "যেমন:": "e.g.", "আমাদের সম্পর্কে লেখা": "About text", "হিরো ব্যাজ লেখা (বাংলা)": "Hero badge text (Bengali)", "লগইন সিস্টেম": "Login System", "চালু হলে অর্ডার/রিভিউ করতে লগইন লাগবে": "Login required for orders/reviews when on", "অনলাইন পেমেন্ট": "Online Payment", "বিকাশ/নগদ স্লট": "bKash/Nagad slot", "সহকারী চ্যাট": "Assistant Chat", "ভাসমান চ্যাট বাটন": "Floating chat button", "Steadfast ইন্টিগ্রেশন": "Steadfast integration", "স্লাইডারের ছোট অফার কার্ড": "Small offer card", "অ্যাপ ইনস্টল": "App Install", "PWA/APK ব্যানার": "PWA/APK banner", "পণ্যে রিভিউ": "Product reviews", "উইশলিস্ট": "Wishlist", "পছন্দের তালিকা": "Wishlist", "কুপন/ভাউচার": "Coupons/Vouchers", "ভাউচার স্ট্রিপ": "Voucher strip", "ফ্ল্যাশ সেল": "Flash Sale", "আজকের ডিল": "Deal of the Day", "নিউজলেটার": "Newsletter", "অর্ডার ট্র্যাকিং": "Order Tracking", "সবচেয়ে জনপ্রিয়": "Best Sellers", "চ্যাট বাটন": "Chat Button", "অ্যাপ ডাউনলোড + অফার": "App Download + Offer", "APK লিংক (খালি থাকলে শুধু PWA ইনস্টল চলবে)": "APK link (blank = PWA install only)", "অ্যাপ অফার চালু": "App offer on", "(মাস্টার সুইচ — বন্ধ করলে অফার পুরোপুরি বন্ধ)": "(master switch — off disables the offer completely)", "অফারের ধরন": "Offer type", "ডেলিভারি ফ্রি": "Free delivery", "৳ ছাড়": "৳ discount", "ছাড়ের পরিমাণ (% বা ৳ — ডেলিভারি ফ্রি হলে ০)": "Discount amount (% or ৳ — 0 for free delivery)", "মেয়াদ — কতদিনের জন্য (০ = আনলিমিটেড)": "Validity in days (0 = unlimited)", "শেষ তারিখ (ঐচ্ছিক — দিলে দিনের হিসাবের সাথে যেটা আগে শেষ হবে সেটাই প্রযোজ্য)": "End date (optional — whichever ends first applies)", "কয়টা অর্ডারের জন্য (০ = আনলিমিটেড)": "Number of orders (0 = unlimited)", "দিন/অর্ডার বদলালে নতুন ইনস্টলে প্রযোজ্য হবে। ইনস্টলের দিন থেকে গণনা শুরু হয়; দিন ও অর্ডার — যেটা আগে শেষ হবে, অফার সেখানেই থামবে।": "Day/order changes apply to new installs. Counting starts on install day; the offer stops when days or orders run out, whichever comes first.", "ইনবক্স — গ্রাহকের বার্তা": "Inbox — Customer Messages", "কোনো বার্তা নেই": "No messages yet", "অর্ডার অনুরোধ (বাতিল/রিটার্ন)": "Order Requests (Cancel/Return)", "রিটার্ন/রিফান্ড": "Return/Refund", "কোনো অনুরোধ নেই": "No requests yet", "লাইভ চ্যাট": "Live Chat", "কোনো লাইভ চ্যাট নেই": "No live chats yet", "উত্তর লিখুন…": "Write a reply…", "পাঠান": "Send", "ব্যাকআপ / Restore": "Backup / Restore", "ডাটা এই ব্রাউজারেই থাকে। অন্য ডিভাইসে নিতে Export করে ফাইলটি সেখানে Import করুন।": "Data stays in this browser. To move to another device, Export here and Import the file there.", "Export (ডাউনলোড)": "Export (Download)", "PIN বদলান": "Change PIN", "নতুন PIN": "New PIN", "সাবস্ক্রাইবার": "Subscribers", "স্টক-নোটিফাই": "Stock Notify", "ফোনের হোম স্ক্রিনে আলাদা Admin অ্যাপ বসান — অ্যাপ থেকে সরাসরি Admin প্যানেল খুলবে।": "Install the separate Admin app on the phone home screen — it opens the Admin panel directly.", "অ্যাপ খুলে ব্রাউজার মেনু থেকে “Add to Home Screen” / “অ্যাপ ইনস্টল করুন” চাপলেই হোম স্ক্রিনে আইকন বসে যাবে।": "Open the app, then use the browser menu “Add to Home Screen” / “Install app” to add the home-screen icon.", "কুরিয়ার (Steadfast)": "Courier (Steadfast)", "মোড": "Mode", "Click — Admin ক্লিক করলে পাঠাবে": "Click — send when Admin clicks", "Auto — নতুন অর্ডার নিজে যাবে": "Auto — new orders send automatically", "লগইন সিস্টেম (Gmail)": "Login System (Gmail)", "লগইন এখন": "Login is currently", "আছে।": "", "ট্যাব থেকে চালু/বন্ধ করুন।": "tab to turn it on/off.", "চালু থাকলে ক্রেতাকে অর্ডারের আগে": "When on, customers must log in before ordering with", "Gmail (Google) দিয়ে লগইন": "Gmail (Google)", "করতে হবে। অর্ডার একসেপ্ট করার আগ পর্যন্ত ক্রেতা নিজের অর্ডার এডিট/বাতিল করতে পারবে — একসেপ্ট হয়ে গেলে আর পারবে না।": ". Customers can edit/cancel their order until it is accepted — after acceptance they cannot.", "বন্ধ থাকলে কোনো লগইন লাগবে না, সবাই অতিথি হিসেবে অর্ডার করতে পারবে।": "When off, no login is needed and everyone can order as a guest.", "Gmail লগইন চালু করতে Google Cloud Console থেকে তৈরি": "To enable Gmail login, create a", "Google Client ID": "Google Client ID", "এখানে বসান": "and paste it here", "এখনো কোনো কাস্টমার নেই": "No customers yet", "অনলাইন পেমেন্ট স্লট": "Online Payment Slot", "পেমেন্ট সিস্টেম এখন": "Payment system is currently", "। চালু হলে চেকআউটে বিকাশ/নগদ দেখাবে।": ". When on, bKash/Nagad shows at checkout.", "বিকাশ নম্বর": "bKash number", "নগদ নম্বর": "Nagad number", "ডেলিভারি সেটিংস": "Delivery Settings", "এখানে চার্জ বসালে তা পণ্যের পাতা, FAQ, ডেলিভারি নীতি, ফুটার ও কার্ট — সারা সাইটে দেখাবে। চার্জ ০ থাকলে ফ্রি-ডেলিভারি নিয়মের লেখা দেখাবে।": "Charges set here appear site-wide: product page, FAQ, delivery policy, footer and cart. If a charge is 0, the free-delivery rules text shows instead.", "ঢাকার ভেতরে চার্জ (৳)": "Charge inside Dhaka (৳)", "ঢাকার বাইরে চার্জ (৳)": "Charge outside Dhaka (৳)", "অটো ফ্রি-ডেলিভারি নিয়ম (যেকোনো একটা মিললেই ডেলিভারি ফ্রি)": "Auto Free-Delivery Rules (any one match = free delivery)", "টাকার নিয়ম": "Amount rule", "কত টাকার অর্ডারে ফ্রি (৳)": "Free delivery at order amount (৳)", "হিন্ট দেখান": "Show hint", "(কার্টে \"আর ৳X অর্ডার করলেই ডেলিভারি ফ্রি\")": "(cart hint: “Order ৳X more for free delivery”)", "পণ্য-সংখ্যার নিয়ম": "Item-count rule", "কয়টি পণ্য অর্ডারে ফ্রি": "Free delivery at item count", "(কার্টে \"আর Nটি পণ্য নিলেই ডেলিভারি ফ্রি\")": "(cart hint: “Add N more items for free delivery”)", "৩ কেজি বক্সে ফ্রি ডেলিভারি": "Free delivery on 3kg box", "(FB পেজ নীতি: ৩ কেজি বক্স = ফ্রি ডেলিভারি)": "(FB Page policy: 3kg box = free delivery)", "নোটিফিকেশন (OneSignal)": "Notifications (OneSignal)", "নোটিফিকেশন এখন": "Notifications are currently", "সহকারী চালু": "Assistant on", "(বন্ধ থাকলে চ্যাট বাটন দেখাবে না)": "(chat button hidden when off)", "চ্যাটের মাধ্যম (লগইন চালু থাকলে)": "Chat channel (when login is on)", "WhatsApp চ্যাট": "WhatsApp Chat", "লাইভ চ্যাট (Admin)": "Live Chat (Admin)", "সহকারীর নাম": "Assistant name", "ছবি/অ্যাভাটার (লিংক)": "Photo/avatar (link)", "স্বাগত বার্তা": "Welcome message", "কুইক রিপ্লাই (প্রতি লাইনে একটি)": "Quick replies (one per line)", "Master Instructions (সহকারী কীভাবে উত্তর দেবে)": "Master Instructions (how the assistant replies)", "Gemini API Key (ঐচ্ছিক — না থাকলে বিল্ট-ইন উত্তর চলবে)": "Gemini API Key (optional — built-in replies work without it)", "সাইটের ছবিগুলো (হিরো + পণ্য):": "Site photos (hero + products):", "প্যাকিং ও ডেলিভারির ছবি": "Packing & Delivery Photos", "আসল প্যাকিং/পাঠানোর ছবি যোগ করলে হোমপেজে \"📦 প্যাকিং ও ডেলিভারি\" অংশে দেখাবে। ছবি না থাকলে অংশটি লুকানো থাকবে।": "Add real packing/dispatch photos and they will show in the homepage “Packing & Delivery” section. The section stays hidden with no photos.", "সোশ্যাল লিংক": "Social Links", "ট্র্যাকিং (খালি থাকলে কিছুই লোড হবে না)": "Tracking (nothing loads while blank)", "ভিডিও লিংক (YouTube/Facebook)": "Video link (YouTube/Facebook)", "ভিডিও দেখুন": "Watch Video", "ডিজাইন / থিম": "Design / Theme", "থিম বেছে নিন (পুরো সাইট সাথে সাথে বদলে যাবে)": "Choose a theme (the whole site changes instantly)", "ক্লাসিক সবুজ": "Classic Green", "কালো (Dark)": "Black (Dark)", "লাইট (Light)": "Light", "চকলেট বাদামি": "Chocolate Brown", "থিম বদলালেই পুরো সাইট সাথে সাথে বদলে যাবে — কোনো রিলোড লাগবে না। Admin প্যানেলের রং সবসময় একই থাকবে — থিম বদলালেও Admin বদলাবে না।": "Changing the theme updates the whole site instantly — no reload needed. The Admin panel colour always stays the same, even when the theme changes.", "প্রধান সবুজ রং (শুধু ক্লাসিক সবুজ থিমে)": "Main green colour (Classic Green theme only)", "সোনালি রং": "Gold colour", "ফন্ট": "Font", "সেকশন ON/OFF": "Sections ON/OFF", "হিরো সেকশন": "Hero Section", "শিরোনাম (বাংলা)": "Title (Bengali)", "শিরোনাম (English)": "Title (English)", "সাবটেক্সট (বাংলা)": "Subtitle (Bengali)", "সাবটেক্সট (English)": "Subtitle (English)", "হিরো ছবি (লিংক)": "Hero photo (link)", "হিরো ছবি আপলোড": "Upload Hero Photo", "ছবি মুছুন (খেজুরের ছবি ফিরবে)": "Delete Photo (dates photo returns)", "কোনো FAQ নেই": "No FAQs yet", "কাস্টমার মতামত": "Customer Testimonials", "কোনো মতামত নেই": "No testimonials yet", "রিটার্ন নীতি": "Return Policy", "রিফান্ড নীতি": "Refund Policy", "ডেলিভারি তথ্য": "Delivery Information", "গোপনীয়তা নীতি": "Privacy Policy", "শর্তাবলি": "Terms & Conditions", "কর্মী এডিট করুন": "Edit Staff", "নাম": "Name", "PIN (৪ সংখ্যা)": "PIN (4 digits)", "যেমন: রাকিব": "e.g. Rakib", "যেমন: 1234": "e.g. 1234", "প্রিসেট": "Preset", "কী কী করতে পারবেন — টিক দিন": "What they can do — tick the boxes", "মতামত এডিট করুন": "Edit Testimonial", "ঠিকানা/এলাকা": "Address/Area", "ছবির লিংক (ঐচ্ছিক)": "Photo link (optional)", "ছবি আপলোড (ঐচ্ছিক)": "Upload photo (optional)", "তারিখ (ঐচ্ছিক)": "Date (optional)", "কোন পণ্য কিনেছেন (ঐচ্ছিক)": "Product purchased (optional)", "— বেছে নিন —": "— Select —", "ক্যাটাগরি এডিট করুন": "Edit Category", "ক্যাটাগরির নাম": "Category name", "ছবির লিংক (খালি রাখা যাবে)": "Photo link (may stay blank)", "পণ্য এডিট করুন": "Edit Product", "পণ্যের নাম (বাংলা)": "Product name (Bengali)", "নাম (English)": "Name (English)", "দাম (৳, খালি = শীঘ্রই আসছে)": "Price (৳, blank = coming soon)", "কেনা দাম (৳, লাভ হিসাবের জন্য)": "Cost price (৳, for profit)", "আগের দাম (৳, ছাড় দেখাতে)": "Old price (৳, to show discount)", "স্টক (খালি = সীমাহীন)": "Stock (blank = unlimited)", "ওজন": "Weight", "বিবরণ": "Description", "অতিরিক্ত ছবি (গ্যালারি)": "Extra Photos (Gallery)", "প্যাকেটের ছবি (লিংক)": "Packet photo (link)", "ওজনের ছবি (লিংক)": "Scale/weight photo (link)", "হাতে ধরা ছবি (লিংক)": "Hand-held photo (link)", "ফিচার্ড পণ্য": "Featured product", "ছবি (লিংক)": "Photo (link)", "সেভ হয়েছে": "Saved", "আপডেট হয়েছে": "Updated", "যোগ হয়েছে": "Added", "বদলানো হয়েছে": "Changed", "সরানো হয়েছে": "Removed", "ক্ষমতা আপনার নেই": "You do not have permission for this", "এই কাজের ক্ষমতা আপনার নেই": "You do not have permission for this action", "শুধু Owner বা রোল-ক্ষমতাপ্রাপ্ত কর্মী": "Only the Owner or staff with role permission", "এটা করতে পারে": "can do this", "রোল বদলাতে পারে": "can change roles", "সরাতে পারে": "can remove staff", "নাম ও PIN দিন": "Enter name and PIN", "এই PIN Owner-এর — অন্য PIN দিন": "This PIN belongs to the Owner — use another PIN", "এই PIN আগেই ব্যবহার হয়েছে": "This PIN is already in use", "অন্তত একটি ক্ষমতা টিক দিন": "Tick at least one permission", "কর্মীর ক্ষমতা আপডেট হয়েছে": "Staff permissions updated", "কর্মী যোগ হয়েছে": "Staff added", "রোল বদলানো হয়েছে": "Role changed", "Admin-এ স্বাগতম": "Welcome to Admin", "থিম বদলানো হয়েছে": "Theme changed", "ডিজাইন বদলানোর ক্ষমতা আপনার নেই": "You do not have permission to change design", "মেসেজের উত্তর দেওয়ার ক্ষমতা আপনার নেই": "You do not have permission to reply to messages", "উত্তর পাঠানো হয়েছে": "Reply sent", "স্ট্যাটাস বদলানো হয়েছে": "Status changed", "ডেলিভারি সেটিংস সেভ হয়েছে": "Delivery settings saved", "অফার সেভ হয়েছে": "Offer saved", "হিরো সেভ হয়েছে": "Hero saved", "নীতিমালা সেভ হয়েছে": "Policies saved", "সহকারী সেভ হয়েছে": "Assistant saved", "ছবি যোগ হয়েছে": "Photo added", "অর্ডার বদলানোর ক্ষমতা আপনার নেই": "You do not have permission to change orders"};
+var ADMIN_I18N_KEYS=Object.keys(ADMIN_I18N).sort(function(a,b){return b.length-a.length});
+function adminTranslateText(t){if(adminLang()!=='en'||typeof t!=='string')return t;var out=t,changed=false;ADMIN_I18N_KEYS.forEach(function(k){if(out.indexOf(k)>=0){out=out.split(k).join(ADMIN_I18N[k]);changed=true}});if(changed)out=out.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)});return out}
+window.adminTranslateText=adminTranslateText;
+function translateAdmin(){var root=document.getElementById('adminPanel');if(!root||adminLang()!=='en')return;
+ var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){var tag=n.parentNode&&n.parentNode.tagName;if(tag==='TEXTAREA'||tag==='SCRIPT'||tag==='STYLE')return;var v=adminTranslateText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
+ root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(function(el){['placeholder','title','aria-label'].forEach(function(a){var v=el.getAttribute(a);if(v){var nv=adminTranslateText(v);if(nv!==v)el.setAttribute(a,nv)}})});
+}
+function applyAdminChrome(){var en=adminLang()==='en';var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};
+ set('adminTitle',en?'⚙️ Admin Panel — Rutab':'⚙️ Admin প্যানেল — Rutab');
+ set('adminAppBtn',en?'📱 Admin App':'📱 Admin অ্যাপ');set('adminBackupBtn','💾 Backup');set('adminCloseBtn',en?'✕ Close':'✕ বন্ধ');
+ set('adminGateTitle',en?'🔐 Admin Panel':'🔐 Admin প্যানেল');set('adminGateText',en?'Enter PIN':'PIN দিন');set('adminGateBtn',en?'Enter':'ঢুকুন');
+ var b=document.getElementById('adminLangBn'),e=document.getElementById('adminLangEn');if(b)b.classList.toggle('on',!en);if(e)e.classList.toggle('on',en);
+ var bar=document.querySelector('#adminPanel .abar');if(bar&&bar.offsetHeight)document.documentElement.style.setProperty('--adminHeadH',bar.offsetHeight+'px');
+}
+function setAdminLang(l){DB.settings.adminLang=(l==='en'?'en':'bn');save();applyAdminChrome();if(typeof adminAuthed!=='undefined'&&adminAuthed)renderAdmin();else translateAdmin();toast(adminLang()==='en'?'Admin language: English':'Admin ভাষা: বাংলা')}
+
 var BN_MONTH=['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগ','সেপ্ট','অক্টো','নভে','ডিসে'];
 function ordProfit(o){if(!o||o.cancelled)return 0;return (o.items||[]).reduce(function(a,it){var c=(it.cost!=null?it.cost:(function(){var p=prod(it.id);return p?(p.cost==null?null:p.cost):null})());if(c==null||!it.price)return a;return a+(it.price-c)*it.qty},0)}
 function ordSale(o){return (!o||o.cancelled)?0:(o.total||0)}
 function animateDash(){
  document.querySelectorAll('.pcount').forEach(function(el){var target=parseFloat(el.getAttribute('data-v'))||0,t0=null;
-  function step(ts){if(!t0)t0=ts;var pr=Math.min(1,(ts-t0)/900);var e=1-Math.pow(1-pr,3);el.textContent=tk(Math.round(target*e));if(pr<1)requestAnimationFrame(step)}
+  function step(ts){if(!t0)t0=ts;var pr=Math.min(1,(ts-t0)/900);var e=1-Math.pow(1-pr,3);el.textContent=atk(Math.round(target*e));if(pr<1)requestAnimationFrame(step)}
   requestAnimationFrame(step)});
  var line=document.querySelector('.pline');
  if(line&&line.getTotalLength){try{var L=line.getTotalLength();line.style.strokeDasharray=L;line.style.strokeDashoffset=L;line.getBoundingClientRect();line.style.transition='stroke-dashoffset 1.2s ease';line.style.strokeDashoffset='0'}catch(e){}}
@@ -2328,62 +2487,71 @@ function animateDash(){
 function profitHTML(){
  var now=new Date();
  function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
- var months=[];for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:key(d),label:BN_MONTH[d.getMonth()]})}
+ var ENM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var months=[];for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:key(d),label:adminLang()==='en'?ENM[d.getMonth()]:BN_MONTH[d.getMonth()]})}
  var data=months.map(function(mm){var os=DB.orders.filter(function(o){var d=new Date(o.created||0);return key(d)===mm.k});return{label:mm.label,profit:os.reduce(function(a,o){return a+ordProfit(o)},0),sale:os.reduce(function(a,o){return a+ordSale(o)},0)}});
  var cur=data[data.length-1],prev=data[data.length-2];
  var totP=DB.orders.reduce(function(a,o){return a+ordProfit(o)},0);
  var deliv=DB.orders.filter(function(o){return !o.cancelled&&o.status>=3}).length,proc=DB.orders.filter(function(o){return !o.cancelled&&o.status<3}).length,canc=DB.orders.filter(function(o){return o.cancelled}).length;
  var noCost=DB.products.filter(function(p){return p.cost==null&&p.price!=null}).length;
- function chip(cv,pv){if(pv>0){var pc=Math.round((cv-pv)/pv*100);var up=pc>=0;return ' <span style="font-size:11px;font-weight:700;color:'+(up?'#1E7A46':'#C0392B')+'">'+(up?'▲':'▼')+' '+bn(Math.abs(pc))+'%</span>'}if(cv>0)return ' <span style="font-size:11px;font-weight:700;color:#1E7A46">▲ বেড়েছে</span>';return ''}
+ function chip(cv,pv){if(pv>0){var pc=Math.round((cv-pv)/pv*100);var up=pc>=0;return ' <span style="font-size:12px;font-weight:800;color:'+(up?'#1E7A46':'#C0392B')+'">'+(up?'▲':'▼')+' '+abn(Math.abs(pc))+'%</span>'}if(cv>0)return ' <span style="font-size:12px;font-weight:800;color:#1E7A46">▲ '+AL('বেড়েছে','up')+'</span>';return ''}
  var max=Math.max.apply(null,data.map(function(d){return Math.max(d.profit,d.sale)}).concat([1]));
- var W=560,H=180,padL=10,padB=26,padT=30;
- function X(i){return padL+i*(W-padL*2)/5}
- function Y(v){return H-padB-(v/max)*(H-padB-padT)}
- var ptsP=data.map(function(d,i){return X(i)+','+Y(d.profit)}).join(' ');
- var ptsS=data.map(function(d,i){return X(i)+','+Y(d.sale)}).join(' ');
- var area='M'+X(0)+','+Y(0)+' L'+data.map(function(d,i){return X(i)+','+Y(d.profit)}).join(' L')+' L'+X(5)+','+Y(0)+' Z';
- var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block">'
-  +'<path class="parea" d="'+area+'" fill="rgba(201,162,39,.14)"/>'
-  +'<polyline points="'+ptsS+'" fill="none" style="stroke:#2A7A52;stroke-width:2" stroke-dasharray="5 4"/>'
-  +'<polyline class="pline" points="'+ptsP+'" fill="none" style="stroke:#C9A227;stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>'
-  +data.map(function(d,i){return '<circle class="pdot" style="animation-delay:'+(0.15*i)+'s" cx="'+X(i)+'" cy="'+Y(d.profit)+'" r="4.5" fill="#C9A227" stroke="#fff" stroke-width="1.5"/><text x="'+X(i)+'" y="'+(Y(d.profit)-10)+'" font-size="11" font-weight="700" fill="#1C2A22" text-anchor="middle">'+bn(d.profit)+'</text><text x="'+X(i)+'" y="'+(H-8)+'" font-size="11" fill="#6B7A70" text-anchor="middle">'+d.label+'</text>'}).join('')
+ var W=640,H=250,padL=54,padR=18,padB=34,padT=18,plotW=W-padL-padR,plotH=H-padB-padT;
+ function X(i){return padL+i*plotW/5}
+ function Y(v){return padT+plotH-(v/max)*plotH}
+ function smooth(vals){var pts=vals.map(function(v,i){return [X(i),Y(v)]});var d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);for(var i=0;i<pts.length-1;i++){var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];var c1x=p1[0]+(p2[0]-p0[0])/6,c1y=p1[1]+(p2[1]-p0[1])/6,c2x=p2[0]-(p3[0]-p1[0])/6,c2y=p2[1]-(p3[1]-p1[1])/6;d+=' C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1)}return d}
+ var profitPath=smooth(data.map(function(d){return d.profit})),salePath=smooth(data.map(function(d){return d.sale}));
+ var areaP=profitPath+' L'+X(5)+','+Y(0)+' L'+X(0)+','+Y(0)+' Z',areaS=salePath+' L'+X(5)+','+Y(0)+' L'+X(0)+','+Y(0)+' Z';
+ var grid=[0,.25,.5,.75,1].map(function(f){var v=max*f,y=Y(v);return '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#E5DECB" stroke-width="1"/><text x="'+(padL-8)+'" y="'+(y+4)+'" font-size="11" fill="#6B7A70" text-anchor="end">'+abn(Math.round(v))+'</text>'}).join('');
+ var svg='<svg class="dash-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+AL('গত ৬ মাসের বিক্রি ও লাভ','Sales and profit, last 6 months')+'">'
+  +grid
+  +'<path class="parea" d="'+areaS+'" fill="rgba(42,122,82,.10)"/>'
+  +'<path class="parea" d="'+areaP+'" fill="rgba(201,162,39,.16)"/>'
+  +'<path d="'+salePath+'" fill="none" stroke="#2A7A52" stroke-width="2.5" stroke-linecap="round"/>'
+  +'<path class="pline" d="'+profitPath+'" fill="none" stroke="#C9A227" stroke-width="3" stroke-linecap="round"/>'
+  +data.map(function(d,i){return '<circle class="pdot" cx="'+X(i)+'" cy="'+Y(d.sale)+'" r="3.5" fill="#2A7A52" stroke="#fff" stroke-width="1.5"><title>'+d.label+' — '+AL('বিক্রি','Sales')+': '+atk(d.sale)+'</title></circle>'
+   +'<circle class="pdot" cx="'+X(i)+'" cy="'+Y(d.profit)+'" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.5"><title>'+d.label+' — '+AL('লাভ','Profit')+': '+atk(d.profit)+'</title></circle>'
+   +'<text x="'+X(i)+'" y="'+(H-10)+'" font-size="12" fill="#6B7A70" text-anchor="middle">'+d.label+'</text>'}).join('')
   +'</svg>';
  setTimeout(animateDash,40);
- return '<div class="acard pcard" style="animation-delay:.08s"><h3>📈 লাভের হিসাব (কার্ভ)</h3>'
-  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">'
-  +'<div class="pcard" style="background:var(--surface2);border-radius:12px;padding:12px;animation-delay:.05s"><div style="font-size:12px;color:var(--muted)">এই মাসের লাভ</div><b class="pcount" data-v="'+cur.profit+'" style="font-size:20px;color:var(--gold2)">'+tk(cur.profit)+'</b>'+chip(cur.profit,prev.profit)+'</div>'
-  +'<div class="pcard" style="background:var(--surface2);border-radius:12px;padding:12px;animation-delay:.12s"><div style="font-size:12px;color:var(--muted)">গত মাসের লাভ</div><b class="pcount" data-v="'+prev.profit+'" style="font-size:20px">'+tk(prev.profit)+'</b></div>'
-  +'<div class="pcard" style="background:var(--surface2);border-radius:12px;padding:12px;animation-delay:.19s"><div style="font-size:12px;color:var(--muted)">মোট লাভ (এ পর্যন্ত)</div><b class="pcount" data-v="'+totP+'" style="font-size:20px">'+tk(totP)+'</b></div>'
-  +'<div class="pcard" style="background:var(--surface2);border-radius:12px;padding:12px;animation-delay:.26s"><div style="font-size:12px;color:var(--muted)">এই মাসের বিক্রি</div><b class="pcount" data-v="'+cur.sale+'" style="font-size:20px">'+tk(cur.sale)+'</b>'+chip(cur.sale,prev.sale)+'</div>'
-  +'</div>'
-  +'<div style="font-size:12px;color:var(--muted);margin-bottom:6px"><span style="color:#C9A227">━━</span> লাভ &nbsp; <span style="color:#2A7A52">┄┄</span> বিক্রি &nbsp;•&nbsp; ডেলিভারি সম্পন্ন: <b>'+bn(deliv)+'টি</b> • প্রসেসিং: <b>'+bn(proc)+'টি</b> • বাতিল: <b>'+bn(canc)+'টি</b> (ধরা হয়নি)</div>'
+ return '<section class="acard pcard" style="animation-delay:.05s"><div class="chart-head"><div><h3>📈 '+AL('বিক্রি ও লাভের হিসাব','Sales & Profit Analytics')+'</h3><p>'+AL('গত ৬ মাস — মাস অনুযায়ী বিক্রি ও লাভ','Last 6 months — sales and profit by month')+'</p></div>'
+  +'<div class="chart-legend"><span><i style="background:#2A7A52"></i>'+AL('বিক্রি','Sales')+'</span><span><i style="background:#C9A227"></i>'+AL('লাভ','Profit')+'</span></div></div>'
   +svg
-  +(noCost?'<p style="color:var(--muted);font-size:13px;margin-top:8px">⚠️ '+bn(noCost)+'টি পণ্যের কেনা দাম বসানো হয়নি — সেগুলোর লাভ হিসাবে ধরা হয়নি। পণ্য → এডিট থেকে কেনা দাম বসান।</p>':'')
-  +'<p style="color:var(--muted);font-size:13px;margin-top:8px">লাভ = (বিক্রি দাম − কেনা দাম) × পরিমাণ। ডেলিভারি চার্জ ও ছাড় লাভে ধরা হয়নি। ▲▼ = গত মাসের তুলনায় ওঠানামা।</p></div>';
+  +'<div class="dash-metrics">'
+  +'<div class="dash-metric"><span>'+AL('এই মাসের বিক্রি','Sales this month')+'</span><b class="pcount" data-k="curSale" data-v="'+cur.sale+'">'+atk(cur.sale)+'</b>'+chip(cur.sale,prev.sale)+'</div>'
+  +'<div class="dash-metric"><span>'+AL('এই মাসের লাভ','Profit this month')+'</span><b class="pcount" data-k="curProfit" data-v="'+cur.profit+'">'+atk(cur.profit)+'</b>'+chip(cur.profit,prev.profit)+'</div>'
+  +'<div class="dash-metric"><span>'+AL('গত মাসের লাভ','Profit last month')+'</span><b class="pcount" data-k="prevProfit" data-v="'+prev.profit+'">'+atk(prev.profit)+'</b></div>'
+  +'<div class="dash-metric"><span>'+AL('মোট লাভ (এ পর্যন্ত)','Total profit so far')+'</span><b class="pcount" data-k="totProfit" data-v="'+totP+'">'+atk(totP)+'</b></div>'
+  +'</div>'
+  +'<p class="dash-note">'+AL('ডেলিভারি সম্পন্ন','Delivered')+': <b>'+abn(deliv)+'</b> • '+AL('প্রসেসিং','Processing')+': <b>'+abn(proc)+'</b> • '+AL('বাতিল (হিসাবে ধরা হয়নি)','Cancelled (excluded)')+': <b>'+abn(canc)+'</b><br>'
+  +AL('লাভ = (বিক্রি দাম − কেনা দাম) × পরিমাণ। ডেলিভারি চার্জ ও ছাড় লাভে ধরা হয়নি।','Profit = (selling price − cost price) × quantity. Delivery charge and discounts are excluded.')+'</p>'
+  +(noCost?'<p class="dash-note">⚠️ '+abn(noCost)+' '+AL('টি পণ্যের কেনা দাম বসানো হয়নি — সেগুলোর লাভ হিসাবে ধরা হয়নি। পণ্য → এডিট থেকে কেনা দাম বসান।','priced products have no cost price set — their profit is not counted. Set cost price from Products → Edit.')+'</p>':'')
+  +'</section>';
 }
+
 var adminTab='dashboard',adminAuthed=false,adminProdEdit=null,adminCatEdit=null,adminRole=null,adminPersonName='',adminPerms=null,adminPersonEdit=null,personPermTouched=false;
 var PERMS=[
- ['dashboard','ড্যাশবোর্ড ও লাভের হিসাব',['dashboard']],
- ['prodEdit','পণ্য যোগ / এডিট / মুছুন',['products']],
- ['prodView','পণ্য শুধু দেখা',['products']],
- ['categories','ক্যাটাগরি',['categories']],
- ['orders','অর্ডার দেখা ও স্ট্যাটাস বদল',['orders']],
- ['customers','কাস্টমার তালিকা',['customers']],
- ['inbox','কাস্টমার মেসেজের উত্তর',['inbox']],
- ['offer','অফার / কুপন / অ্যাপ অফার',['offer','coupons','app']],
- ['design','হিরো / ডিজাইন / থিম / সেকশন',['hero','design','sections','video']],
- ['settings','সেটিংস / সিস্টেম / পেমেন্ট',['settings','systems','payment']],
- ['delivery','ডেলিভারি চার্জ',['delivery']],
- ['reviews','রিভিউ',['reviews']],
- ['content','FAQ / মতামত / নীতি',['faq','testimonials','policies']],
- ['media','মিডিয়া (ছবি)',['media']],
- ['social','সোশ্যাল লিংক',['social']],
- ['assistant','অ্যাসিস্ট্যান্ট (AI চ্যাট)',['assistant']],
- ['notification','নোটিফিকেশন',['notification']],
- ['courier','কুরিয়ার',['courier']],
- ['loginset','লগইন সেটিংস (Gmail)',['login']],
- ['backup','ব্যাকআপ ও PIN বদল',['backup']],
- ['roles','রোল দেওয়া / কর্মী যোগ-বাদ',['roles']]
+ ['dashboard','ড্যাশবোর্ড ও লাভের হিসাব',['dashboard'],'Dashboard & profit'],
+ ['prodEdit','পণ্য যোগ / এডিট / মুছুন',['products'],'Add / edit / delete products'],
+ ['prodView','পণ্য শুধু দেখা',['products'],'View products only'],
+ ['categories','ক্যাটাগরি',['categories'],'Categories'],
+ ['orders','অর্ডার দেখা ও স্ট্যাটাস বদল',['orders'],'View orders & change status'],
+ ['customers','কাস্টমার তালিকা',['customers'],'Customer list'],
+ ['inbox','কাস্টমার মেসেজের উত্তর',['inbox'],'Reply to customer messages'],
+ ['offer','অফার / কুপন / অ্যাপ অফার',['offer','coupons','app'],'Offers / coupons / app offer'],
+ ['design','হিরো / ডিজাইন / থিম / সেকশন',['hero','design','sections','video'],'Hero / design / theme / sections'],
+ ['settings','সেটিংস / সিস্টেম / পেমেন্ট',['settings','systems','payment'],'Settings / systems / payment'],
+ ['delivery','ডেলিভারি চার্জ',['delivery'],'Delivery charge'],
+ ['reviews','রিভিউ',['reviews'],'Reviews'],
+ ['content','FAQ / মতামত / নীতি',['faq','testimonials','policies'],'FAQ / testimonials / policies'],
+ ['media','মিডিয়া (ছবি)',['media'],'Media (photos)'],
+ ['social','সোশ্যাল লিংক',['social'],'Social links'],
+ ['assistant','অ্যাসিস্ট্যান্ট (AI চ্যাট)',['assistant'],'Assistant (AI chat)'],
+ ['notification','নোটিফিকেশন',['notification'],'Notifications'],
+ ['courier','কুরিয়ার',['courier'],'Courier'],
+ ['loginset','লগইন সেটিংস (Gmail)',['login'],'Login settings (Gmail)'],
+ ['backup','ব্যাকআপ ও PIN বদল',['backup'],'Backup & PIN change'],
+ ['roles','কর্মী ও ক্ষমতা (ওনার/ম্যানেজার/অ্যাসিস্ট্যান্ট)',['roles'],'Staff & permissions (Owner/Manager/Assistant)']
 ];
 function rolePerms(role){
  if(role==='manager')return PERMS.map(function(p){return p[0]}).filter(function(k){return k!=='backup'&&k!=='roles'&&k!=='prodView'});
@@ -2396,16 +2564,18 @@ function canPerm(k){return myPerms().indexOf(k)>=0}
 function permTabs(perms){var out=[];PERMS.forEach(function(p){if(perms.indexOf(p[0])>=0)p[2].forEach(function(t){if(out.indexOf(t)<0)out.push(t)})});return ADMIN_TABS.map(function(t){return t[0]}).filter(function(t){return out.indexOf(t)>=0})}
 function allowedTabs(){if(adminRole==='owner'||!adminRole)return ADMIN_TABS.map(function(t){return t[0]});return permTabs(myPerms())}
 function canTab(t){return allowedTabs().indexOf(t)>=0}
-function roleLabel(){return adminRole==='owner'?'Owner (মাস্টার)':adminRole==='manager'?'Manager — '+adminPersonName:adminRole==='staff'?'Staff — '+adminPersonName:adminRole==='custom'?'কাস্টম ক্ষমতা — '+adminPersonName:'—'}
-function permLabel(k){var p=PERMS.find(function(x){return x[0]===k});return p?p[1]:k}
-var ADMIN_TABS=[['dashboard','📊 ড্যাশবোর্ড'],['products','📦 পণ্য'],['categories','🗂️ ক্যাটাগরি'],['offer','🏷️ অফার'],['orders','📦 অর্ডার'],['reviews','⭐ রিভিউ'],['coupons','🎟️ কুপন'],['settings','⚙️ সেটিংস'],['systems','🔀 সিস্টেমসমূহ'],['app','📱 অ্যাপ'],['inbox','📥 ইনবক্স'],['backup','💾 ব্যাকআপ/PIN'],['courier','🚚 কুরিয়ার'],['login','👤 লগইন'],['customers','👥 কাস্টমার'],['payment','💳 পেমেন্ট'],['delivery','🚚 ডেলিভারি'],['notification','🔔 নোটিফিকেশন'],['assistant','🤖 অ্যাসিস্ট্যান্ট'],['media','🖼️ মিডিয়া'],['social','🔗 সোশ্যাল'],['video','🎬 ভিডিও'],['design','🎨 ডিজাইন'],['sections','🧩 সেকশন'],['hero','🖼️ হিরো'],['faq','❓ FAQ'],['testimonials','💬 মতামত'],['policies','📜 নীতিমালা'],['roles','👥 রোল ও কর্মী']];
+function roleLabel(){return adminRole==='owner'?AL('ওনার (মাস্টার)','Owner (Master)'):adminRole==='manager'?AL('ম্যানেজার','Manager')+' — '+adminPersonName:adminRole==='staff'?AL('অ্যাসিস্ট্যান্ট','Assistant')+' — '+adminPersonName:adminRole==='custom'?AL('কাস্টম ক্ষমতা','Custom permissions')+' — '+adminPersonName:'—'}
+function permLabel(k){var p=PERMS.find(function(x){return x[0]===k});return p?(adminLang()==='en'?(p[3]||p[1]):p[1]):k}
+var ADMIN_TABS=[['dashboard','📊 ড্যাশবোর্ড','📊 Dashboard'],['orders','📦 অর্ডার','📦 Orders'],['roles','👥 কর্মী ও ক্ষমতা (ওনার/ম্যানেজার/অ্যাসিস্ট্যান্ট)','👥 Staff & Permissions (Owner/Manager/Assistant)'],['products','📦 পণ্য','📦 Products'],['categories','🗂️ ক্যাটাগরি','🗂️ Categories'],['offer','🏷️ অফার','🏷️ Offers'],['reviews','⭐ রিভিউ','⭐ Reviews'],['coupons','🎟️ কুপন','🎟️ Coupons'],['settings','⚙️ সেটিংস','⚙️ Settings'],['systems','🔀 সিস্টেমসমূহ','🔀 Systems'],['app','📱 অ্যাপ','📱 App'],['inbox','📥 ইনবক্স','📥 Inbox'],['backup','💾 ব্যাকআপ/PIN','💾 Backup/PIN'],['courier','🚚 কুরিয়ার','🚚 Courier'],['login','👤 লগইন','👤 Login'],['customers','👥 কাস্টমার','👥 Customers'],['payment','💳 পেমেন্ট','💳 Payment'],['delivery','🚚 ডেলিভারি','🚚 Delivery'],['notification','🔔 নোটিফিকেশন','🔔 Notifications'],['assistant','🤖 অ্যাসিস্ট্যান্ট','🤖 Assistant'],['media','🖼️ মিডিয়া','🖼️ Media'],['social','🔗 সোশ্যাল','🔗 Social'],['video','🎬 ভিডিও','🎬 Video'],['design','🎨 ডিজাইন','🎨 Design'],['sections','🧩 সেকশন','🧩 Sections'],['hero','🖼️ হিরো','🖼️ Hero'],['faq','❓ FAQ','❓ FAQ'],['testimonials','💬 মতামত','💬 Testimonials'],['policies','📜 নীতিমালা','📜 Policies']];
 function sha256sync(r){function n(r,n){return r>>>n|r<<32-n}for(var t,e,o=Math.pow,u=o(2,32),f="length",a="",c=[],i=8*r[f],h=sha256sync.h=sha256sync.h||[],l=sha256sync.k=sha256sync.k||[],g=l[f],s={},d=2;g<64;d++)if(!s[d]){for(t=0;t<313;t+=d)s[t]=d;h[g]=o(d,.5)*u|0,l[g++]=o(d,1/3)*u|0}for(r+="\x80";r[f]%64-56;)r+="\x00";for(t=0;t<r[f];t++){if((e=r.charCodeAt(t))>>8)return;c[t>>2]|=e<<(3-t)%4*8}for(c[c[f]]=i/u|0,c[c[f]]=i,e=0;e<c[f];){var m=c.slice(e,e+=16),p=h;for(h=h.slice(0,8),t=0;t<64;t++){var v=m[t-15],w=m[t-2],A=h[0],C=h[4],M=h[7]+(n(C,6)^n(C,11)^n(C,25))+((C&h[5])^~C&h[6])+l[t]+(m[t]=t<16?m[t]:m[t-16]+(n(v,7)^n(v,18)^v>>>3)+m[t-7]+(n(w,17)^n(w,19)^w>>>10)|0),y=(n(A,2)^n(A,13)^n(A,22))+((A&h[1])^A&h[2]^h[1]&h[2]);h=[M+y|0].concat(h),h[4]=h[4]+M|0}for(t=0;t<8;t++)h[t]=h[t]+p[t]|0}for(t=0;t<8;t++)for(e=3;e+1;e--){var D=h[t]>>8*e&255;a+=(16>D?0:"")+D.toString(16)}return a}
 function sha256(str){if(window.crypto&&crypto.subtle&&crypto.subtle.digest)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});return Promise.resolve(sha256sync(str))}
 function openAdmin(){
+ document.body.classList.add('admin-open');
  $('#adminPanel').classList.add('show');
- if(adminAuthed){DB.adminLastSeen=Date.now();save();renderAdmin();}
+ applyAdminChrome();
+ if(adminAuthed){DB.adminLastSeen=Date.now();save();renderAdmin();}else translateAdmin();
 }
-function closeAdmin(){$('#adminPanel').classList.remove('show')}
+function closeAdmin(){$('#adminPanel').classList.remove('show');document.body.classList.remove('admin-open')}
 function openAdminApp(){window.open('admin.html','_blank')}
 async function checkPin(){
  var v=$('#pinInput').value.trim();
@@ -2421,20 +2591,42 @@ async function checkPin(){
   adminPersonName=isOwner?'Owner':person.name;
   $('#adminGate').classList.add('hidden');$('#adminBody').classList.remove('hidden');
   if(!canTab(adminTab))adminTab=allowedTabs()[0];
-  DB.adminLastSeen=Date.now();save();renderAdmin();toast('Admin-এ স্বাগতম ⚙️ — '+roleLabel());
+  DB.adminLastSeen=Date.now();save();renderAdmin();toast(AL('Admin-এ স্বাগতম ⚙️ — ','Welcome to Admin ⚙️ — ')+roleLabel());
  }
- else $('#pinErr').textContent='ভুল PIN — আবার চেষ্টা করুন।';
+ else $('#pinErr').textContent=AL('ভুল PIN — আবার চেষ্টা করুন।','Wrong PIN — please try again.');
 }
-function renderAdmin(){
+function renderAdminInner(){
  if(!canTab(adminTab))adminTab=allowedTabs()[0];
- if(!adminTab){$('#adminTabs').innerHTML='';$('#adminContent').innerHTML='<div class="acard"><h3>কোনো ক্ষমতা দেওয়া হয়নি</h3><p style="color:var(--muted);line-height:1.7">Owner আপনাকে এখনো কোনো কাজের ক্ষমতা দেননি। Owner-এর সঙ্গে যোগাযোগ করুন।</p></div>';return}
- $('#adminTabs').innerHTML=ADMIN_TABS.filter(function(t){return canTab(t[0])}).map(function(t){return '<button class="'+(adminTab===t[0]?'on':'')+'" onclick="adminTab=\''+t[0]+'\';renderAdmin()">'+t[1]+'</button>'}).join('');
- var sales=DB.orders.reduce(function(a,o){return a+o.total},0);
- $('#adminStats').innerHTML='<div class="stat"><b>'+bn(DB.products.length)+'</b><span>মোট পণ্য</span></div><div class="stat"><b>'+bn(DB.categories.length)+'</b><span>ক্যাটাগরি</span></div><div class="stat"><b>'+bn(DB.orders.length)+'</b><span>মোট অর্ডার</span></div><div class="stat"><b>'+tk(sales)+'</b><span>মোট বিক্রি</span></div>';
+ if(!adminTab){$('#adminTabs').innerHTML='';$('#adminContent').innerHTML='<div class="acard"><h3>'+AL('কোনো ক্ষমতা দেওয়া হয়নি','No permissions assigned')+'</h3><p style="color:var(--muted);line-height:1.7">'+AL('ওনার আপনাকে এখনো কোনো কাজের ক্ষমতা দেননি। ওনারের সঙ্গে যোগাযোগ করুন।','The Owner has not assigned you any permissions yet. Please contact the Owner.')+'</p></div>';return}
+ $('#adminTabs').innerHTML=ADMIN_TABS.filter(function(t){return canTab(t[0])}).map(function(t){return '<button class="'+(adminTab===t[0]?'on':'')+'" data-tab="'+t[0]+'" onclick="adminTab=\''+t[0]+'\';renderAdmin()">'+(adminLang()==='en'?(t[2]||t[1]):t[1])+'</button>'}).join('');
  var c=$('#adminContent');
  if(adminTab==='dashboard'){
-  var pend=DB.orders.filter(function(o){return o.status===0}).length;
-  c.innerHTML='<div class="acard pcard"><h3>📊 ড্যাশবোর্ড</h3><p style="color:var(--muted);line-height:1.8">লগইন: <b>'+roleLabel()+'</b><br>পেন্ডিং অর্ডার: <b>'+bn(pend)+'</b> • সাবস্ক্রাইবার: <b>'+bn(DB.subscribers.length)+'</b> • রিভিউ: <b>'+bn(DB.reviews.length)+'</b> • স্টক-নোটিফাই: <b>'+bn(DB.notifyList.length)+'</b><br>ডাটা এই ব্রাউজারেই থাকে। অন্য ডিভাইসে নিতে Backup থেকে Export করে সেখানে Import করুন।</p></div>'+profitHTML();
+   var pend=DB.orders.filter(function(o){return o.status===0&&!o.cancelled}).length;
+   var todayKey=new Date().toDateString();
+   var todayOrders=DB.orders.filter(function(o){return !o.cancelled&&new Date(o.created||0).toDateString()===todayKey}).length;
+   var nowD=new Date(),mKey=nowD.getFullYear()+'-'+nowD.getMonth();
+   var monthOrders=DB.orders.filter(function(o){var d=new Date(o.created||0);return !o.cancelled&&(d.getFullYear()+'-'+d.getMonth())===mKey});
+   var monthSale=monthOrders.reduce(function(a,o){return a+ordSale(o)},0),monthProfit=monthOrders.reduce(function(a,o){return a+ordProfit(o)},0);
+   var recent=DB.orders.slice().sort(function(a,b){return (b.created||0)-(a.created||0)}).slice(0,5);
+   var statusNames=adminLang()==='en'?STEPS_EN:STEPS;
+   var lowStock=DB.products.filter(function(p){return p.stock!=null&&p.stock<=5}).sort(function(a,b){return a.stock-b.stock}).slice(0,5);
+   var soldMap={};DB.orders.forEach(function(o){if(o.cancelled)return;(o.items||[]).forEach(function(it){soldMap[it.id]=(soldMap[it.id]||0)+(it.qty||0)})});
+   var topProducts=DB.products.map(function(p){return {p:p,qty:Math.max(soldMap[p.id]||0,p.sold||0)}}).filter(function(x){return x.qty>0}).sort(function(a,b){return b.qty-a.qty}).slice(0,5);
+   c.innerHTML='<div class="dash-head"><div><h2>'+AL('ড্যাশবোর্ড','Dashboard')+'</h2><p>'+AL('আজকের অর্ডার, বিক্রি ও লাভ এক নজরে','Today’s orders, sales and profit at a glance')+'</p></div><span class="dash-user">'+AL('লগইন','Logged in')+': '+esc(roleLabel())+'</span></div>'
+   +'<div class="kpi-grid">'
+   +'<div class="kpi green pcard"><div class="klabel">'+AL('আজকের অর্ডার','Orders today')+'</div><div class="kval">'+abn(todayOrders)+'</div><div class="ksub">'+AL('পেন্ডিং অর্ডার','Pending orders')+': '+abn(pend)+'</div></div>'
+   +'<div class="kpi pcard" style="animation-delay:.04s"><div class="klabel">'+AL('এই মাসের বিক্রি','Sales this month')+'</div><div class="kval">'+atk(monthSale)+'</div><div class="ksub">'+abn(monthOrders.length)+' '+AL('টি অর্ডার','orders')+'</div></div>'
+   +'<div class="kpi gold pcard" style="animation-delay:.08s"><div class="klabel">'+AL('এই মাসের লাভ','Profit this month')+'</div><div class="kval">'+atk(monthProfit)+'</div><div class="ksub">'+AL('কেনা দাম বসানো পণ্য থেকে','From products with cost price set')+'</div></div>'
+   +'<div class="kpi pcard" style="animation-delay:.12s"><div class="klabel">'+AL('মোট অর্ডার','Total orders')+'</div><div class="kval">'+abn(DB.orders.length)+'</div><div class="ksub">'+AL('মোট পণ্য','Total products')+': '+abn(DB.products.length)+' • '+AL('ক্যাটাগরি','Categories')+': '+abn(DB.categories.length)+'</div></div>'
+   +'</div>'
+   +profitHTML()
+   +'<div class="dash-grid"><section class="acard"><h3>🧾 '+AL('সাম্প্রতিক অর্ডার','Recent Orders')+'</h3>'
+   +(recent.length?'<div class="dash-list">'+recent.map(function(o){var st=o.cancelled?AL('বাতিল','Cancelled'):(statusNames[o.status]?statusNames[o.status][0]:'');var cls=o.cancelled?'bad':(o.status===0?'warn':'');return '<div class="dash-row"><div class="grow"><div class="nm">'+esc(o.no||'—')+' • '+atk(o.total||0)+'</div><div class="sub">'+esc(o.name||'')+(o.mobile?' • '+esc(o.mobile):'')+' • '+new Date(o.created||0).toLocaleDateString(adminLang()==='en'?'en-US':'bn-BD')+'</div></div><span class="status-pill '+cls+'">'+esc(st)+'</span></div>'}).join('')+'</div>':'<div class="dash-empty">'+AL('এখনো কোনো অর্ডার নেই। নতুন অর্ডার এলে এখানে দেখা যাবে।','No orders yet. New orders will appear here.')+'</div>')
+   +'</section><section class="acard"><h3>⭐ '+AL('জনপ্রিয় পণ্য ও স্টক','Top Products & Stock')+'</h3>'
+   +(topProducts.length?'<div class="dash-list">'+topProducts.map(function(x){return '<div class="dash-row"><div class="grow"><div class="nm">'+esc(adminLang()==='en'?(x.p.en||x.p.name):x.p.name)+'</div><div class="sub">'+abn(x.qty)+' '+AL('টি বিক্রি','sold')+'</div></div><b>'+(x.p.price?atk(x.p.price):AL('দাম শীঘ্রই আসছে','Price coming soon'))+'</b></div>'}).join('')+'</div>':'<div class="dash-empty">'+AL('বিক্রির তথ্য এলে জনপ্রিয় পণ্য এখানে দেখা যাবে।','Top products will appear here once sales data arrives.')+'</div>')
+   +(lowStock.length?'<h4 style="margin:14px 0 4px;color:var(--green2)">⚠️ '+AL('কম স্টক','Low stock')+'</h4><div class="dash-list">'+lowStock.map(function(p){return '<div class="dash-row"><div class="grow"><div class="nm">'+esc(adminLang()==='en'?(p.en||p.name):p.name)+'</div></div><span class="status-pill warn">'+abn(p.stock)+' '+AL('টি বাকি','left')+'</span></div>'}).join('')+'</div>':'')
+   +'<p class="dash-note">'+AL('সাবস্ক্রাইবার','Subscribers')+': '+abn(DB.subscribers.length)+' • '+AL('রিভিউ','Reviews')+': '+abn(DB.reviews.length)+' • '+AL('স্টক-নোটিফাই','Stock notify')+': '+abn(DB.notifyList.length)+'<br>'+AL('ডাটা এই ব্রাউজারেই থাকে। অন্য ডিভাইসে নিতে Backup থেকে Export করে সেখানে Import করুন।','Data stays in this browser. To move to another device, Export from Backup and Import it there.')+'</p>'
+   +'</section></div>';
  }else if(adminTab==='products'){
   c.innerHTML='<div class="acard"><h3>📦 পণ্য '+(canPerm('prodEdit')?'<button class="sbtn gold" style="float:right" onclick="adminAddProduct()">+ নতুন পণ্য</button>':'')+'</h3>'+(adminProdEdit!==null?prodFormHTML():'')+
   DB.products.map(function(p){return '<div class="arow"><img src="'+esc(pImg(p))+'"><div><div class="nm">'+esc(p.name)+'</div><div class="sub">'+(p.price?tk(p.price):'দাম শীঘ্রই আসছে')+' • '+esc(p.weight)+' • '+esc(catName(p.cat))+(p.hidden?' • লুকানো':'')+'</div></div>'+(canPerm('prodEdit')?'<div class="sp"><button class="sbtn" onclick="adminEditProduct(\''+p.id+'\')">এডিট</button><button class="sbtn grey" onclick="adminToggleHide(\''+p.id+'\')">'+(p.hidden?'দেখান':'লুকান')+'</button><button class="sbtn red" onclick="adminDelProduct(\''+p.id+'\')">মুছুন</button></div>':'')+'</div>'}).join('')+'</div>';
@@ -2568,13 +2760,29 @@ function renderAdmin(){
   var pk=['return','refund','delivery','privacy','terms'],pn={return:'রিটার্ন নীতি',refund:'রিফান্ড নীতি',delivery:'ডেলিভারি তথ্য',privacy:'গোপনীয়তা নীতি',terms:'শর্তাবলি'};
   c.innerHTML='<div class="acard"><h3>📜 নীতিমালা</h3>'+pk.map(function(k){return '<label>'+pn[k]+'</label><textarea id="pol-'+k+'" rows="3">'+esc((DB.policies&&DB.policies[k])||'')+'</textarea>'}).join('')+'<div style="margin-top:12px"><button class="sbtn" onclick="savePolicies()">💾 সেভ করুন</button></div></div>';
  }else if(adminTab==='roles'){
-  c.innerHTML='<div class="acard"><h3>👥 রোল ও কর্মী — কার কী ক্ষমতা</h3><p style="color:var(--muted);font-size:14px;line-height:1.8">Owner (মাস্টার PIN) সবকিছু পারে, তাকে সীমাবদ্ধ করা যায় না। কর্মী যোগ করার সময় <b>প্রতিজনের জন্য আলাদা করে</b> বেছে দিন তিনি কী কী করতে পারবেন — Manager/Staff প্রিসেট বাছলে সেই ক্ষমতাগুলো নিজে টিক হয়ে যাবে, তারপর চাইলে একটা একটা করে যোগ-বাদ করা যাবে (তখন Custom হবে)। যার যে ক্ষমতা নেই, সেই ট্যাব ও বাটন তার কাছে দেখাবেই না।</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px"><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)">কাজ</th><th style="padding:6px;border-bottom:1px solid var(--line)">Owner<br><small>২৯ ট্যাব</small></th><th style="padding:6px;border-bottom:1px solid var(--line)">Manager<br><small>২৭ ট্যাব</small></th><th style="padding:6px;border-bottom:1px solid var(--line)">Staff<br><small>৩ ট্যাব</small></th></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">পণ্য যোগ / এডিট / মুছুন</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">শুধু দেখা</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">অর্ডার দেখা ও স্ট্যাটাস বদল</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">কাস্টমার মেসেজের উত্তর</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">সেটিংস / ডিজাইন / থিম</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">ব্যাকআপ ও PIN বদল</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">রোল দেওয়া / কর্মী যোগ-বাদ</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr></table>'
-  +'<div style="margin:12px 0"><b>👑 Owner</b> — মাস্টার PIN (সব ক্ষমতা)</div>'
-  +((DB.people||[]).length?(DB.people||[]).map(function(p,i){var ps=personPerms(p);return '<div class="arow"><div style="flex:1;min-width:200px"><div class="nm">'+esc(p.name)+' <span style="color:var(--muted);font-size:12px">('+(p.role==='manager'?'Manager':p.role==='staff'?'Staff':'Custom')+')</span></div><div class="sub">PIN: '+esc(p.pin)+' • '+bn(ps.length)+'টি ক্ষমতা: '+ps.map(permLabel).join(', ')+'</div></div><div class="sp"><button class="sbtn" onclick="adminEditPerson('+i+')">এডিট</button><button class="sbtn red" onclick="adminDelPerson('+i+')">সরান</button></div></div>'}).join(''):'<div class="empty">এখনো কেউ যোগ হয়নি</div>')
-  +(adminPersonEdit!==null?personFormHTML():'<div style="margin-top:14px"><button class="sbtn gold" onclick="adminPersonEdit=\'new\';personPermTouched=false;renderAdmin()">+ নতুন কর্মী যোগ করুন</button></div>')
-  +'</div>';
+   var addBtn=adminPersonEdit===null?'<button class="sbtn gold role-add" onclick="adminPersonEdit=\'new\';personPermTouched=false;renderAdmin()">+ '+AL('নতুন কর্মী যোগ করুন','Add New Staff')+'</button>':'';
+   c.innerHTML='<div class="acard"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:240px"><h3>👥 '+AL('কর্মী ও ক্ষমতা (ওনার/ম্যানেজার/অ্যাসিস্ট্যান্ট)','Staff & Permissions (Owner/Manager/Assistant)')+'</h3><p style="color:var(--muted);font-size:14px;line-height:1.8">'+AL('এখান থেকে ওনার ঠিক করে দেবেন কে ওয়েবসাইটের কোন অংশ চালাতে পারবে। কর্মী যোগ করার সময় প্রিসেট বেছে নিন, তারপর প্রতিজনের জন্য আলাদা করে ক্ষমতা টিক দিয়ে কম-বেশি করুন। যার যে ক্ষমতা নেই, সেই ট্যাব ও বাটন তার কাছে দেখাবেই না।','From here the Owner decides who can run each part of the website. Choose a preset when adding staff, then tick permissions individually for each person. Tabs and buttons without permission stay hidden from them.')+'</p></div>'+addBtn+'</div>'
+   +'<div class="role-grid">'
+   +'<div class="role-card"><h4>👑 '+AL('ওনার','Owner')+'</h4><p>'+AL('মাস্টার PIN দিয়ে সবকিছু পারে — সব ২৯টি ট্যাব, ব্যাকআপ/PIN ও কর্মী যোগ-বাদসহ। ওনারকে সীমাবদ্ধ করা যায় না।','Master PIN with full access — all 29 tabs, including Backup/PIN and staff management. The Owner cannot be limited.')+'</p></div>'
+   +'<div class="role-card"><h4>🧑‍💼 '+AL('ম্যানেজার','Manager')+'</h4><p>'+AL('প্রায় সব কাজ পারে — পণ্য, অর্ডার, সেটিংস, ডিজাইনসহ ২৭টি ট্যাব। শুধু ব্যাকআপ/PIN বদল ও কর্মী যোগ-বাদ পারে না।','Can do almost everything — products, orders, settings and design across 27 tabs. Only Backup/PIN changes and staff management are excluded.')+'</p></div>'
+   +'<div class="role-card"><h4>🙋 '+AL('অ্যাসিস্ট্যান্ট','Assistant')+'</h4><p>'+AL('দৈনন্দিন কাজের জন্য — অর্ডার দেখা ও স্ট্যাটাস বদল, কাস্টমার মেসেজের উত্তর, আর পণ্য শুধু দেখা। মোট ৩টি ট্যাব।','For daily work — view orders and change status, reply to customer messages, and view products only. 3 tabs in total.')+'</p></div>'
+   +'</div>'
+   +'<div class="admin-table-wrap"><table class="admin-table"><tr><th style="text-align:left">'+AL('কাজ','Task')+'</th><th>'+AL('ওনার','Owner')+'<br><small>'+abn(29)+' '+AL('ট্যাব','tabs')+'</small></th><th>'+AL('ম্যানেজার','Manager')+'<br><small>'+abn(27)+' '+AL('ট্যাব','tabs')+'</small></th><th>'+AL('অ্যাসিস্ট্যান্ট','Assistant')+'<br><small>'+abn(3)+' '+AL('ট্যাব','tabs')+'</small></th></tr>'
+   +[[AL('পণ্য যোগ / এডিট / মুছুন','Add / edit / delete products'),'✅','✅',AL('শুধু দেখা','View only')],
+     [AL('অর্ডার দেখা ও স্ট্যাটাস বদল','View orders & change status'),'✅','✅','✅'],
+     [AL('কাস্টমার মেসেজের উত্তর','Reply to customer messages'),'✅','✅','✅'],
+     [AL('সেটিংস / ডিজাইন / থিম','Settings / design / theme'),'✅','✅','❌'],
+     [AL('ব্যাকআপ ও PIN বদল','Backup & PIN change'),'✅','❌','❌'],
+     [AL('কর্মী ও ক্ষমতা (ওনার/ম্যানেজার/অ্যাসিস্ট্যান্ট)','Staff & permissions (Owner/Manager/Assistant)'),'✅','❌','❌']
+    ].map(function(r){return '<tr><td>'+r[0]+'</td><td style="text-align:center">'+r[1]+'</td><td style="text-align:center">'+r[2]+'</td><td style="text-align:center">'+r[3]+'</td></tr>'}).join('')
+   +'</table></div>'
+   +'<div style="margin:16px 0 4px"><b>👑 '+AL('ওনার','Owner')+'</b> — '+AL('মাস্টার PIN (সব ক্ষমতা)','Master PIN (full access)')+'</div>'
+   +((DB.people||[]).length?(DB.people||[]).map(function(p,i){var ps=personPerms(p);var rl=p.role==='manager'?AL('ম্যানেজার','Manager'):p.role==='staff'?AL('অ্যাসিস্ট্যান্ট','Assistant'):AL('কাস্টম','Custom');return '<div class="arow"><div style="flex:1;min-width:200px"><div class="nm">'+esc(p.name)+' <span style="color:var(--muted);font-size:12px">('+rl+')</span></div><div class="sub">PIN: '+esc(p.pin)+' • '+abn(ps.length)+' '+AL('টি ক্ষমতা','permissions')+': '+ps.map(permLabel).join(', ')+'</div></div><div class="sp"><button class="sbtn" onclick="adminEditPerson('+i+')">'+AL('এডিট','Edit')+'</button><button class="sbtn red" onclick="adminDelPerson('+i+')">'+AL('সরান','Remove')+'</button></div></div>'}).join(''):'<div class="empty">'+AL('এখনো কেউ যোগ হয়নি','No staff added yet')+'</div>')
+   +(adminPersonEdit!==null?personFormHTML():'<div style="margin-top:14px">'+addBtn+'</div>')
+   +'</div>';
  }
 }
+function renderAdmin(){renderAdminInner();applyAdminChrome();translateAdmin()}
 var THEMES={
  green:{green:'#0B1F16',green2:'#123D2B',green3:'#1B5C3F',accent:'#2A7A52',accent2:'#123D2B',deep:'#081F14',gold:'#C9A227',gold2:'#E8C766',golddeep:'#96791A',cream:'#F8F5EC',bg:'#F4EFE3',card:'#FFFFFF',surface2:'#F1EBD8',ink:'#1C2A22',muted:'#6B7A70',line:'#E5DECB',red:'#D33',redhi:'#E0584D',redlo:'#A93226',redsh:'#7B241C',soft:'#CFE3D4',chatbg:'#EFEAE2',chatme:'#DCF8C6',chatmetext:'#111',navbg:'rgba(255,255,255,.97)',shadow:'0 10px 30px rgba(11,31,22,.14)'},
  dark:{green:'#0A0F0D',green2:'#1E3A2C',green3:'#2A7A52',accent:'#2F8F5F',accent2:'#7BC8A4',deep:'#050807',gold:'#D4AF37',gold2:'#F0D67C',golddeep:'#D4AF37',cream:'#1F2F28',bg:'#0E1512',card:'#182420',surface2:'#22332B',ink:'#F2F5F0',muted:'#9DB0A4',line:'#2A3B32',red:'#E0584D',redhi:'#E0584D',redlo:'#C0392B',redsh:'#7B241C',soft:'#C8D8CE',chatbg:'#0B1410',chatme:'#005C4B',chatmetext:'#E7F9F0',navbg:'rgba(24,36,32,.97)',shadow:'0 10px 30px rgba(0,0,0,.5)'},
@@ -2649,15 +2857,15 @@ function personFormHTML(){
  var d=p||{name:'',pin:'',role:'staff'};
  var perms=p?personPerms(p):rolePerms('staff');
  return '<div style="border:2px solid var(--gold);border-radius:12px;padding:14px;margin-top:14px;background:#FFFDF5">'
- +'<h3 style="margin-bottom:8px">'+(p?'✏️ কর্মী এডিট করুন':'＋ নতুন কর্মী')+'</h3>'
- +'<label>নাম</label><input id="npName" placeholder="যেমন: রাকিব" value="'+esc(d.name||'')+'">'
- +'<label>PIN (৪ সংখ্যা)</label><input id="npPin" placeholder="যেমন: 1234" value="'+esc(d.pin||'')+'">'
- +'<label>প্রিসেট</label><select id="npRole" onchange="personPreset(this.value)"><option value="manager"'+(d.role==='manager'?' selected':'')+'>Manager — প্রায় সব ক্ষমতা</option><option value="staff"'+(d.role==='staff'?' selected':'')+'>Staff — অর্ডার, মেসেজ, পণ্য দেখা</option><option value="custom"'+(d.role==='custom'?' selected':'')+'>Custom — নিজে বেছে দেব</option></select>'
- +'<label style="margin-top:12px">কী কী করতে পারবেন — টিক দিন</label>'
- +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:6px">'
- +PERMS.map(function(x){return '<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:500;margin:0;cursor:pointer"><input type="checkbox" class="permchk" value="'+x[0]+'"'+(perms.indexOf(x[0])>=0?' checked':'')+' onchange="personPermChanged()" style="width:18px;height:18px;margin-top:2px;flex:0 0 auto"><span>'+x[1]+'</span></label>'}).join('')
+ +'<h3 style="margin-bottom:8px">'+(p?'✏️ '+AL('কর্মী এডিট করুন','Edit Staff'):'＋ '+AL('নতুন কর্মী','New Staff'))+'</h3>'
+ +'<label>'+AL('নাম','Name')+'</label><input id="npName" placeholder="'+AL('যেমন: রাকিব','e.g. Rakib')+'" value="'+esc(d.name||'')+'">'
+ +'<label>'+AL('PIN (৪ সংখ্যা)','PIN (4 digits)')+'</label><input id="npPin" placeholder="'+AL('যেমন: 1234','e.g. 1234')+'" value="'+esc(d.pin||'')+'">'
+ +'<label>'+AL('প্রিসেট','Preset')+'</label><select id="npRole" onchange="personPreset(this.value)"><option value="manager"'+(d.role==='manager'?' selected':'')+'>'+AL('ম্যানেজার — প্রায় সব ক্ষমতা','Manager — almost all permissions')+'</option><option value="staff"'+(d.role==='staff'?' selected':'')+'>'+AL('অ্যাসিস্ট্যান্ট — অর্ডার, মেসেজ, পণ্য দেখা','Assistant — orders, messages, view products')+'</option><option value="custom"'+(d.role==='custom'?' selected':'')+'>'+AL('কাস্টম — নিজে বেছে দেব','Custom — I will choose')+'</option></select>'
+ +'<label style="margin-top:12px">'+AL('কী কী করতে পারবেন — টিক দিন','What they can do — tick the boxes')+'</label>'
+ +'<div class="perm-grid">'
+ +PERMS.map(function(x){return '<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:500;margin:0;cursor:pointer"><input type="checkbox" class="permchk" value="'+x[0]+'"'+(perms.indexOf(x[0])>=0?' checked':'')+' onchange="personPermChanged()" style="width:18px;height:18px;margin-top:2px;flex:0 0 auto"><span>'+permLabel(x[0])+'</span></label>'}).join('')
  +'</div>'
- +'<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="sbtn gold" onclick="adminSavePerson()">💾 সেভ করুন</button><button class="sbtn grey" onclick="adminPersonEdit=null;renderAdmin()">বাতিল</button></div></div>';
+ +'<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="sbtn gold" onclick="adminSavePerson()">💾 '+AL('সেভ করুন','Save')+'</button><button class="sbtn grey" onclick="adminPersonEdit=null;renderAdmin()">'+AL('বাতিল','Cancel')+'</button></div></div>';
 }
 function personPreset(v){
  personPermTouched=false;
