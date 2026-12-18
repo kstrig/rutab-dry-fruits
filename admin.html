@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<!-- RUTAB BUILD 20261217-audit1 -->
+<!-- RUTAB BUILD 20261218-final1 -->
 <!-- RUTAB ADMIN APP — standalone admin app built from index.html -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -219,7 +219,7 @@ nav.bottom button .cnt{position:absolute;top:2px;right:calc(50% - 24px);backgrou
 .panel.show{display:block}
 .panel header{background:var(--green);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:2}
 .panel header button:not(.back3d){color:#fff;font-size:20px}
-.panel header .back3d{color:#0B3D2E;background:linear-gradient(180deg,#FFF3C4 0%,#F6DE8A 35%,#E3B93B 70%,#C9A227 100%);border:2px solid #0B3D2E;outline:2px solid rgba(201,162,39,.45);outline-offset:2px;box-shadow:0 6px 0 #7A5E10,0 10px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(122,94,16,.35)}
+/* back button: flat professional (see final finish block) */
 .brandlogo{width:44px;height:44px;border-radius:12px;object-fit:cover;vertical-align:middle;margin-right:8px}
 .steps{margin:14px 0}
 .step{display:flex;gap:12px;padding:12px 0;border-left:3px solid var(--line);padding-left:16px;position:relative;margin-left:8px}
@@ -341,8 +341,7 @@ button{transition:transform .12s ease,box-shadow .12s ease}
 .citem .q button:active,.addrow .qty button:active{transform:translateY(1px);box-shadow:0 1px 0 var(--line)}
 .tabs button.on,.admin .tabs2 button.on{box-shadow:0 3px 0 var(--deep),0 5px 12px rgba(11,31,22,.25)}
 nav.desk button:active,nav.bottom button:active{transform:scale(.94)}
-.back3d{width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#FFF3C4 0%,#F6DE8A 35%,#E3B93B 70%,#C9A227 100%);color:#0B3D2E;border:2px solid #0B3D2E;outline:2px solid rgba(201,162,39,.45);outline-offset:2px;font-size:22px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #7A5E10,0 10px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(122,94,16,.35);flex:0 0 auto;text-shadow:none}
-.back3d:active{transform:translateY(5px);box-shadow:0 1px 0 #7A5E10,0 3px 8px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(122,94,16,.35)}
+/* back button: flat professional (see final finish block) */
 /* offer card: static inside hero, small, 3D */
 .offercard{position:relative;top:auto;right:auto;margin:0 14px 18px auto;width:fit-content;max-width:250px;box-shadow:0 6px 0 rgba(11,31,22,.18),0 16px 34px rgba(0,0,0,.35)}
 /* big category profiles */
@@ -432,6 +431,74 @@ body.appban .fab-wa{bottom:172px}body.appban .chatfab{bottom:238px}body.appban .
 @media(max-width:768px){.topbar .searchbar{display:none}.icobtn.headcart{display:none}.icobtn.dots3{display:inline-flex}}
 .entrybanner{margin:10px 12px 0;background:var(--card);border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
 .entrybanner .btn{padding:8px 12px;white-space:nowrap}
+
+/* ===== Professional flat finish 2026-12-18 (Sakib phone feedback) ===== */
+.back3d{width:48px;height:48px;border-radius:50%;background:var(--card);color:#0B3D2E;border:1.5px solid var(--line);outline:none;font-size:20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(11,31,22,.12);flex:0 0 auto;text-shadow:none;cursor:pointer}
+.back3d:active{transform:scale(.94);box-shadow:0 1px 4px rgba(11,31,22,.12)}
+.panel header .back3d{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);color:#fff;box-shadow:none}
+.btn{background:linear-gradient(180deg,#D9B44A,#C9A227);box-shadow:0 4px 14px rgba(150,121,26,.32);text-shadow:none}
+.btn:active{transform:scale(.98);box-shadow:0 2px 8px rgba(150,121,26,.3)}
+.btn.green{background:linear-gradient(180deg,var(--green3),var(--green2));box-shadow:0 4px 14px rgba(11,31,22,.28)}
+.btn.green:active{transform:scale(.98);box-shadow:0 2px 8px rgba(11,31,22,.25)}
+.btn.ghost{background:rgba(255,255,255,.14);box-shadow:none;border:1.5px solid rgba(255,255,255,.45)}
+.btn.ghost:active{transform:scale(.98);box-shadow:none}
+.addbtn{background:linear-gradient(180deg,var(--green3),var(--green2));box-shadow:0 3px 10px rgba(11,31,22,.22);text-shadow:none}
+.addbtn:active{transform:scale(.97);box-shadow:0 1px 5px rgba(11,31,22,.2)}
+.icobtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:42px;height:42px;padding:0 11px}
+.icobtn:active{transform:scale(.95);box-shadow:none}
+.icobtn svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.sbtn{background:linear-gradient(180deg,var(--green3),var(--green2));box-shadow:0 2px 8px rgba(11,31,22,.18)}
+.sbtn:active{transform:scale(.97);box-shadow:0 1px 4px rgba(11,31,22,.16)}
+.sbtn.red{background:linear-gradient(180deg,var(--redhi),var(--redlo));box-shadow:0 2px 8px rgba(123,36,28,.22)}
+.sbtn.red:active{transform:scale(.97);box-shadow:0 1px 4px rgba(123,36,28,.2)}
+.sbtn.grey{background:var(--surface2);box-shadow:none;border:1px solid var(--line)}
+.sbtn.grey:active{transform:scale(.97);box-shadow:none}
+.sbtn.gold{background:linear-gradient(180deg,#D9B44A,#C9A227);box-shadow:0 2px 8px rgba(150,121,26,.3)}
+.sbtn.gold:active{transform:scale(.97);box-shadow:0 1px 4px rgba(150,121,26,.28)}
+.offercard{box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.offercard .mini{background:linear-gradient(180deg,var(--green3),var(--green2));box-shadow:0 2px 8px rgba(11,31,22,.22)}
+.offercard .mini:active{transform:scale(.97);box-shadow:none}
+.vouch .v button{background:linear-gradient(180deg,#D9B44A,#C9A227);box-shadow:0 2px 8px rgba(150,121,26,.3)}
+.vouch .v button:active{transform:scale(.97);box-shadow:none}
+.search-go{box-shadow:0 2px 8px rgba(150,121,26,.3)}
+.search-go:active{transform:scale(.95);box-shadow:none}
+.send3d{background:var(--green2);border:none;box-shadow:0 2px 8px rgba(11,31,22,.25)}
+.send3d:active{transform:scale(.94);box-shadow:0 1px 4px rgba(11,31,22,.22)}
+.wish{box-shadow:0 2px 8px rgba(11,31,22,.16)}
+.citem .q button,.addrow .qty button{background:var(--card);box-shadow:none;border:1px solid var(--line)}
+.citem .q button:active,.addrow .qty button:active{transform:scale(.94);box-shadow:none}
+.tabs button.on,.admin .tabs2 button.on{box-shadow:0 2px 8px rgba(11,31,22,.2)}
+.chip{box-shadow:0 1px 4px rgba(11,31,22,.08)}
+.chip:active{transform:scale(.98);box-shadow:none}
+.chip.on{box-shadow:0 4px 14px rgba(11,31,22,.25)}
+.qty3d{box-shadow:none}
+.qty3d button{background:var(--surface2);box-shadow:none}
+.qty3d button:active{transform:scale(.94);box-shadow:none}
+.segbtn{box-shadow:none;border:1px solid var(--line)}
+.segbtn.on{background:var(--green2);box-shadow:0 2px 8px rgba(11,31,22,.2)}
+.segbtn:active{transform:scale(.98);box-shadow:none}
+.avatar,.avatar-txt{box-shadow:0 4px 14px rgba(11,31,22,.18)}
+.prow{border:1px solid var(--line);box-shadow:0 1px 3px rgba(11,31,22,.06)}
+.prow:active{transform:scale(.99);box-shadow:none;background:var(--cream)}
+.prow .pic{width:40px;height:40px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--green2)}
+.prow .pic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qchip{border:1px solid var(--gold);background:var(--cream);color:var(--golddeep);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-weight:600}
+.qchip:active{transform:scale(.96)}
+.fab-wa{width:52px;height:52px;right:14px;bottom:92px;border:none;box-shadow:0 6px 18px rgba(11,31,22,.28)}
+.fab-wa:active{transform:scale(.94)}
+.chatfab{width:52px;height:52px;right:14px;bottom:154px;background:var(--green2);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(11,31,22,.3)}
+.chatfab:active{transform:scale(.94);box-shadow:0 3px 10px rgba(11,31,22,.26)}
+.chatfab svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab-top{background:var(--card);box-shadow:0 4px 14px rgba(11,31,22,.18)}
+.fab-top:active{transform:scale(.94);box-shadow:0 2px 8px rgba(11,31,22,.15)}
+.chatbox{bottom:216px}
+body.appban .fab-wa{bottom:164px}body.appban .chatfab{bottom:226px}body.appban .fab-top{bottom:164px}
+@media(min-width:769px){.fab-wa{bottom:24px}.chatfab{bottom:86px}.fab-top{bottom:24px}.chatbox{bottom:148px}}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#1f1f1f;border:1.5px solid #dadce0;border-radius:99px;padding:12px 16px;font-size:15px;font-weight:700;box-shadow:0 1px 3px rgba(11,31,22,.12);cursor:pointer;font-family:inherit}
+.gbtn:active{transform:scale(.99)}
+.gbtn svg{width:20px;height:20px;flex:0 0 auto}
+.orline{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:14px 0 10px}
+.orline::before,.orline::after{content:'';flex:1;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -442,15 +509,15 @@ body.appban .fab-wa{bottom:172px}body.appban .chatfab{bottom:238px}body.appban .
 <header class="app">
   <div class="topbar">
     <div class="brand"><img id="brandLogo" class="brandlogo hidden" alt=""><span class="monogram">R</span><span class="brandtxt">Rutab<small>DRY FRUITS</small></span></div>     <nav class="desk" id="deskNav">     <button class="on" onclick="goHome()" data-bn="হোম" data-en="Home">হোম</button>     <button onclick="scrollToId('productsSec')" data-bn="পণ্য" data-en="Products">পণ্য</button>     <button onclick="openTrack()" data-bn="অর্ডার" data-en="Orders">অর্ডার</button>     <button onclick="scrollToId('dealsSec')" data-bn="ডিলস" data-en="Deals">ডিলস</button>     <button onclick="openProfile()" data-bn="প্রোফাইল" data-en="Profile">প্রোফাইল</button>     <button onclick="openHelp()" data-bn="সাহায্য কেন্দ্র" data-en="Help Center">সাহায্য কেন্দ্র</button>   </nav>     <div class="searchbar"><div class="searchwrap">
-    <div class="searchrow"><input id="searchInput" placeholder="খেজুর, কম্বো খুঁজুন…" data-bn-ph="খেজুর, কম্বো খুঁজুন…" data-en-ph="Search dates, nuts…" autocomplete="off"><button class="search-go" onclick="doSearch()" aria-label="Search">🔍</button></div>
+    <div class="searchrow"><input id="searchInput" placeholder="খেজুর, কম্বো খুঁজুন…" data-bn-ph="খেজুর, কম্বো খুঁজুন…" data-en-ph="Search dates, combos…" autocomplete="off"><button class="search-go" onclick="doSearch()" aria-label="Search">🔍</button></div>
     <div class="sugg hidden" id="sugg"></div>
   </div></div>
     <div class="hbtns">
       <button class="icobtn" id="langBtn" onclick="setLang(DB.settings.lang==='en'?'bn':'en')" aria-label="Language">EN</button>
-      <button class="icobtn" onclick="openNotifs()" aria-label="নোটিফিকেশন">🔔<span class="bdg hidden" id="notifBadge">0</span></button>
-      <button class="icobtn" onclick="openWishlist()" aria-label="পছন্দের তালিকা">♥ <span id="wishCount">0</span></button>
-      <button class="icobtn headcart" onclick="toggleCart()" aria-label="কার্ট">🛒 <span class="bdg" id="cartBadge">0</span></button>
-           <button class="icobtn desk-only" onclick="openProfile()" aria-label="প্রোফাইল">👤</button><button class="icobtn dots3" onclick="toggleDotsMenu(event)" aria-label="মেনু">⋮</button>     </div>
+      <button class="icobtn" onclick="openNotifs()" aria-label="নোটিফিকেশন"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="bdg hidden" id="notifBadge">0</span></button>
+      <button class="icobtn" onclick="openWishlist()" aria-label="পছন্দের তালিকা"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span id="wishCount">0</span></button>
+      <button class="icobtn headcart" onclick="toggleCart()" aria-label="কার্ট"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.4h11.2L21 8H7"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="bdg" id="cartBadge">0</span></button>
+           <button class="icobtn desk-only" onclick="openProfile()" aria-label="প্রোফাইল"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.8 4.6-5.5 8-5.5s6.6 1.7 8 5.5"/></svg></button><button class="icobtn dots3" onclick="toggleDotsMenu(event)" aria-label="মেনু">⋮</button>     </div>
   </div>
   
   <div class="topbar" style="padding-top:0"><span class="pin" id="pinLine">📍 ডেলিভারি: ঢাকা, বাংলাদেশ &nbsp;•&nbsp; <b>ঢাকায় ১–২ দিন • সারা দেশে ২–৪ দিন</b></span></div>
@@ -551,17 +618,17 @@ body.appban .fab-wa{bottom:172px}body.appban .chatfab{bottom:238px}body.appban .
 <footer class="site"><div class="wrap">
   <div><h4>Rutab Dry Fruits</h4><p id="footAbout">Rutab Dry Fruits — প্রিমিয়াম খেজুরের বিশ্বস্ত ঠিকানা। প্রতিটি দানার স্বাদ, প্রতিটি অর্ডারে বিশ্বাস। মদিনার খাঁটি খেজুর ও বাছাইকৃত নাটস সরাসরি আপনার ঘরে পৌঁছে দেওয়াই আমাদের প্রতিশ্রুতি।</p></div>
   <div><h4 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h4><div id="footContact"></div></div>
-  <div><h4 data-bn="গুরুত্বপূর্ণ লিংক" data-en="Important Links">গুরুত্বপূর্ণ লিংক</h4><a href="#" onclick="openPolicy('return');return false" data-bn="↩️ রিটার্ন নীতি" data-en="↩️ Return Policy">↩️ রিটার্ন নীতি</a><a href="#" onclick="openPolicy('refund');return false" data-bn="💸 রিফান্ড নীতি" data-en="💸 Refund Policy">💸 রিফান্ড নীতি</a><a href="#" onclick="openPolicy('privacy');return false" data-bn="🔒 গোপনীয়তা নীতি" data-en="🔒 Privacy Policy">🔒 গোপনীয়তা নীতি</a><a href="#" onclick="openPolicy('terms');return false" data-bn="📜 শর্তাবলি" data-en="📜 Terms & Conditions">📜 শর্তাবলি</a><a href="#" onclick="openTrack();return false" data-bn="🔍 অর্ডার ট্র্যাক করুন" data-en="🔍 Track Your Order">🔍 অর্ডার ট্র্যাক করুন</a><a href="#" onclick="openHelp();return false" data-bn="❓ সাহায্য কেন্দ্র" data-en="❓ Help Center">❓ সাহায্য কেন্দ্র</a><a href="#" class="mobile-only" onclick="scrollToId('appSecWrap');return false" data-bn="📱 অ্যাপ ডাউনলোড করুন" data-en="📱 Download App">📱 অ্যাপ ডাউনলোড করুন</a><a href="https://www.facebook.com/rutabbd" target="_blank" rel="noopener" data-bn="👍 Facebook পেজ" data-en="👍 Facebook Page">👍 Facebook পেজ</a><a href="https://instagram.com/rutabdryfruits" target="_blank" rel="noopener" data-bn="📸 Instagram" data-en="📸 Instagram">📸 Instagram</a></div>
+  <div><h4 data-bn="গুরুত্বপূর্ণ লিংক" data-en="Important Links">গুরুত্বপূর্ণ লিংক</h4><a href="#" onclick="openPolicy('return');return false" data-bn="রিটার্ন নীতি" data-en="Return Policy">রিটার্ন নীতি</a><a href="#" onclick="openPolicy('refund');return false" data-bn="রিফান্ড নীতি" data-en="Refund Policy">রিফান্ড নীতি</a><a href="#" onclick="openPolicy('privacy');return false" data-bn="গোপনীয়তা নীতি" data-en="Privacy Policy">গোপনীয়তা নীতি</a><a href="#" onclick="openPolicy('terms');return false" data-bn="শর্তাবলি" data-en="Terms & Conditions">শর্তাবলি</a><a href="#" onclick="openTrack();return false" data-bn="অর্ডার ট্র্যাক করুন" data-en="Track Your Order">অর্ডার ট্র্যাক করুন</a><a href="#" onclick="openHelp();return false" data-bn="সাহায্য কেন্দ্র" data-en="Help Center">সাহায্য কেন্দ্র</a><a href="#" class="mobile-only" onclick="scrollToId('appSecWrap');return false" data-bn="অ্যাপ ডাউনলোড করুন" data-en="Download App">অ্যাপ ডাউনলোড করুন</a><a href="https://www.facebook.com/rutabbd" target="_blank" rel="noopener" data-bn="Facebook পেজ" data-en="Facebook Page">Facebook পেজ</a><a href="https://instagram.com/rutabdryfruits" target="_blank" rel="noopener" data-bn="Instagram" data-en="Instagram">Instagram</a></div>
 </div><p style="text-align:center;margin-top:18px;color:var(--soft);font-size:13px" data-bn="© ২০২৬ Rutab Dry Fruits — সর্বস্বত্ব সংরক্ষিত" data-en="© 2026 Rutab Dry Fruits — All rights reserved">© ২০২৬ Rutab Dry Fruits — সর্বস্বত্ব সংরক্ষিত</p></footer>
 
 <!-- Bottom nav -->
 <div class="dotsmenu hidden" id="dotsMenu">
-  <button onclick="closeDotsMenu();openTrack()" data-bn="📦 অর্ডার ট্র্যাক" data-en="📦 Track Order">📦 অর্ডার ট্র্যাক</button>
-  <button onclick="closeDotsMenu();scrollToId('dealsSec')" data-bn="🏷️ ডিলস" data-en="🏷️ Deals">🏷️ ডিলস</button>
-  <button onclick="closeDotsMenu();openProfile()" data-bn="👤 প্রোফাইল" data-en="👤 Profile">👤 প্রোফাইল</button>
-  <button onclick="closeDotsMenu();openHelp()" data-bn="🆘 সাহায্য কেন্দ্র" data-en="🆘 Help Center">🆘 সাহায্য কেন্দ্র</button>
-  <button onclick="closeDotsMenu();scrollToId('appSecWrap')" data-bn="📱 অ্যাপ ডাউনলোড" data-en="📱 Download App">📱 অ্যাপ ডাউনলোড</button>
-  <button onclick="closeDotsMenu();setLang(DB.settings.lang==='en'?'bn':'en')" data-bn="🌐 English" data-en="🌐 বাংলা">🌐 English</button>
+  <button onclick="closeDotsMenu();openTrack()" data-bn="অর্ডার ট্র্যাক" data-en="Track Order">অর্ডার ট্র্যাক</button>
+  <button onclick="closeDotsMenu();scrollToId('dealsSec')" data-bn="ডিলস" data-en="Deals">ডিলস</button>
+  <button onclick="closeDotsMenu();openProfile()" data-bn="প্রোফাইল" data-en="Profile">প্রোফাইল</button>
+  <button onclick="closeDotsMenu();openHelp()" data-bn="সাহায্য কেন্দ্র" data-en="Help Center">সাহায্য কেন্দ্র</button>
+  <button onclick="closeDotsMenu();scrollToId('appSecWrap')" data-bn="অ্যাপ ডাউনলোড" data-en="Download App">অ্যাপ ডাউনলোড</button>
+  <button onclick="closeDotsMenu();setLang(DB.settings.lang==='en'?'bn':'en')" data-bn="English" data-en="বাংলা">English</button>
 </div>
 <nav class="bottom" id="bottomNav">
   <button class="on" onclick="navGo('home',this)"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><span data-bn="হোম" data-en="Home">হোম</span></button>
@@ -571,7 +638,7 @@ body.appban .fab-wa{bottom:172px}body.appban .chatfab{bottom:238px}body.appban .
   <button onclick="navGo('profile',this)"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.8 4.6-5.5 8-5.5s6.6 1.7 8 5.5"/></svg></span><span data-bn="প্রোফাইল" data-en="Profile">প্রোফাইল</span></button>
 </nav>
 <button class="fab-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-<button class="chatfab" id="chatFab" onclick="toggleChat()">💬</button>
+<button class="chatfab" id="chatFab" onclick="toggleChat()" aria-label="চ্যাট"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></button>
 <a class="fab-wa" href="https://wa.me/8801636032955" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <div class="sheet" id="searchSheet">
   <header style="display:flex;align-items:center;gap:10px;padding:14px 16px 10px">
@@ -607,12 +674,12 @@ body.appban .fab-wa{bottom:172px}body.appban .chatfab{bottom:238px}body.appban .
 <!-- Cart drawer -->
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
 <aside class="drawer" id="cartDrawer">
-  <header><b id="cartTitle">🛒 আপনার কার্ট (<span id="cartN">0</span>)</b><button class="back3d" style="width:38px;height:38px;font-size:17px" onclick="closeAll()">✕</button></header>
+  <header><b id="cartTitle">আপনার কার্ট (<span id="cartN">0</span>)</b><button class="back3d" style="width:38px;height:38px;font-size:17px" onclick="closeAll()">✕</button></header>
   <div class="body">
     <div id="freeBar"></div><div id="bulkHintCart"></div>
     <div id="cartItems"></div>
     <div id="checkoutBox">
-      <h3 style="margin:12px 0 8px" data-bn="📦 ডেলিভারি তথ্য" data-en="📦 Delivery Information">📦 ডেলিভারি তথ্য</h3>
+      <h3 style="margin:12px 0 8px" data-bn="ডেলিভারি তথ্য" data-en="Delivery Information">ডেলিভারি তথ্য</h3>
       <label class="flabel" data-bn="সংরক্ষিত ঠিকানা" data-en="Saved address">সংরক্ষিত ঠিকানা</label>
       <select id="coAddrPick" onchange="if(this.value!=='')pickAddr(this.value)"></select>
       <label class="flabel" for="coName" data-bn="আপনার নাম" data-en="Your name">আপনার নাম</label>
@@ -645,24 +712,24 @@ body.appban .fab-wa{bottom:172px}body.appban .chatfab{bottom:238px}body.appban .
 
 <!-- Tracking / orders panel -->
 <div class="panel" id="trackPanel">
-  <header><button class="back3d" onclick="closePanel('trackPanel')">←</button><b data-bn="🔍 অর্ডার ট্র্যাক করুন" data-en="🔍 Track Your Order">🔍 অর্ডার ট্র্যাক করুন</b></header>
+  <header><button class="back3d" onclick="closePanel('trackPanel')">←</button><b data-bn="অর্ডার ট্র্যাক করুন" data-en="Track Your Order">অর্ডার ট্র্যাক করুন</b></header>
   <div class="wrap" style="padding:16px 14px">
     <div style="display:flex;gap:8px"><input id="trackNo" placeholder="অর্ডার নম্বর লিখুন (যেমন RTB-123456)" data-bn-ph="অর্ডার নম্বর লিখুন (যেমন RTB-123456)" data-en-ph="Enter order number (e.g. RTB-123456)"><button class="btn" onclick="doTrack()" data-bn="খুঁজুন" data-en="Search">খুঁজুন</button></div>
     <div id="trackResult" style="margin-top:14px"></div>
-    <h3 style="margin:18px 0 8px" data-bn="📦 আমার অর্ডারসমূহ" data-en="📦 My Orders">📦 আমার অর্ডারসমূহ</h3>
+    <h3 style="margin:18px 0 8px" data-bn="আমার অর্ডারসমূহ" data-en="My Orders">আমার অর্ডারসমূহ</h3>
     <div id="myOrders"></div>
   </div>
 </div>
 
 <!-- Profile panel -->
 <div class="panel" id="profilePanel">
-  <header><button class="back3d" onclick="closePanel('profilePanel')">←</button><b data-bn="👤 প্রোফাইল" data-en="👤 Profile">👤 প্রোফাইল</b></header>
+  <header><button class="back3d" onclick="closePanel('profilePanel')">←</button><b data-bn="প্রোফাইল" data-en="Profile">প্রোফাইল</b></header>
   <div class="wrap" style="padding:16px 14px" id="profileBody"></div>
 </div>
 
 <!-- Help center -->
 <div class="panel" id="helpPanel">
-  <header><button class="back3d" onclick="closePanel('helpPanel')">←</button><b data-bn="❓ সাহায্য কেন্দ্র" data-en="❓ Help Center">❓ সাহায্য কেন্দ্র</b></header>
+  <header><button class="back3d" onclick="closePanel('helpPanel')">←</button><b data-bn="সাহায্য কেন্দ্র" data-en="Help Center">সাহায্য কেন্দ্র</b></header>
   <div class="wrap" style="padding:16px 14px" id="helpBody"></div>
 </div>
 
@@ -689,7 +756,7 @@ body.appban .fab-wa{bottom:172px}body.appban .chatfab{bottom:238px}body.appban .
 <div id="toast"></div>
 <script>
 /* ================= Rutab FRESH — Uber Eats style, dates shop ================= */
-window.RUTAB_BUILD='20261217-audit1';
+window.RUTAB_BUILD='20261218-final1';
 window.__datesImg=(document.querySelector('#heroFloatImg')||{}).src||'';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -716,7 +783,7 @@ couponOff:{bn:'কুপন ছাড়',en:'Coupon discount'},
 delCharge:{bn:'ডেলিভারি চার্জ',en:'Delivery charge'},
 freeMore:{bn:'আর {x} অর্ডার করলে ফ্রি ডেলিভারি 🎉',en:'Add {x} more for FREE delivery 🎉'},
 freeGot:{bn:'🎉 অভিনন্দন! ফ্রি ডেলিভারি পেয়েছেন',en:'🎉 Congratulations! You got FREE delivery'},
-myOrders:{bn:'📦 আমার অর্ডারসমূহ',en:'📦 My Orders'},
+myOrders:{bn:'আমার অর্ডারসমূহ',en:'My Orders'},
 notFound:{bn:'অর্ডারটি পাওয়া যায়নি — নম্বরটি আবার দেখে লিখুন',en:'Order not found — check the number and try again'},
 orderDone:{bn:'অর্ডার সম্পন্ন ✅',en:'Order placed ✅'},
 fillForm:{bn:'নাম, সঠিক মোবাইল (01XXXXXXXXX), জেলা ও ঠিকানা দিন',en:'Enter name, valid mobile (01XXXXXXXXX), district & address'},
@@ -729,15 +796,15 @@ guest:{bn:'অতিথি',en:'Guest'},
 login:{bn:'লগইন করুন',en:'Login'},
 logout:{bn:'লগআউট',en:'Logout'},
 save:{bn:'💾 সেভ করুন',en:'💾 Save'},
-back:{bn:'← ফিরে যান',en:'← Back'},
-settings:{bn:'⚙️ সেটিংস',en:'⚙️ Settings'},
-help:{bn:'❓ সাহায্য কেন্দ্র',en:'❓ Help Center'},
-about:{bn:'ℹ️ দোকান সম্পর্কে',en:'ℹ️ About Shop'},
-addresses:{bn:'📍 সংরক্ষিত ঠিকানা',en:'📍 Saved Addresses'},
-wishlist:{bn:'♥ পছন্দের তালিকা',en:'♥ Wishlist'},
-notifs:{bn:'🔔 নোটিফিকেশন',en:'🔔 Notifications'},
-myAccount:{bn:'👤 আমার অ্যাকাউন্ট',en:'👤 My Account'},
-contact:{bn:'📞 যোগাযোগ',en:'📞 Contact'},
+back:{bn:'ফিরে যান',en:'Back'},
+settings:{bn:'সেটিংস',en:'Settings'},
+help:{bn:'সাহায্য কেন্দ্র',en:'Help Center'},
+about:{bn:'দোকান সম্পর্কে',en:'About Shop'},
+addresses:{bn:'সংরক্ষিত ঠিকানা',en:'Saved Addresses'},
+wishlist:{bn:'পছন্দের তালিকা',en:'Wishlist'},
+notifs:{bn:'নোটিফিকেশন',en:'Notifications'},
+myAccount:{bn:'আমার অ্যাকাউন্ট',en:'My Account'},
+contact:{bn:'যোগাযোগ',en:'Contact'},
 noOrders:{bn:'এখনো কোনো অর্ডার নেই',en:'No orders yet'},
 noAddr:{bn:'এখনো কোনো ঠিকানা সংরক্ষিত নেই',en:'No saved address yet'},
 noWish:{bn:'পছন্দের তালিকা খালি',en:'Wishlist is empty'},
@@ -753,7 +820,7 @@ reqSent:{bn:'অনুরোধ পাঠানো হয়েছে ✅',en:'R
 searchHelp:{bn:'সাহায্য খুঁজুন…',en:'Search help…'},
 newAddr:{bn:'— নতুন ঠিকানা —',en:'— New address —'},
 savedAddr:{bn:'সংরক্ষিত ঠিকানা',en:'Saved address'},
-shopInfo:{bn:'🏪 Rutab Dry Fruits — দোকানের তথ্য',en:'🏪 Rutab Dry Fruits — Shop Info'},
+shopInfo:{bn:'Rutab Dry Fruits — দোকানের তথ্য',en:'Rutab Dry Fruits — Shop Info'},
 weight:{bn:'⚖️ ওজন',en:'⚖️ Weight'},
 delivery:{bn:'🚚 ডেলিভারি',en:'🚚 Delivery'},
 ret:{bn:'↩️ রিটার্ন',en:'↩️ Return'},
@@ -765,28 +832,17 @@ askBtn:{bn:'💬 প্রশ্ন করুন',en:'💬 Ask a question'},
 qty:{bn:'পরিমাণ',en:'Qty'},
 search:{bn:'খুঁজুন',en:'Search'},
 send:{bn:'পাঠান',en:'Send'},
-call:{bn:'📞 কল করুন',en:'📞 Call'},
-waChat:{bn:'💬 WhatsApp-এ লিখুন',en:'💬 Chat on WhatsApp'},
-writeMsg:{bn:'✉️ বার্তা লিখুন',en:'✉️ Write a message'},
-myReq:{bn:'📋 আমার অনুরোধসমূহ',en:'📋 My Requests'},
-noReq:{bn:'এখনো কোনো অনুরোধ নেই',en:'No requests yet'},
-stNew:{bn:'নতুন',en:'New'},
-stSeen:{bn:'দেখা হয়েছে',en:'Seen'},
-stDone:{bn:'সম্পন্ন',en:'Done'},
-reply:{bn:'উত্তর',en:'Reply'},
-orderHelp:{bn:'🧾 অর্ডার সংক্রান্ত সাহায্য',en:'🧾 Order Help'},
-faqT:{bn:'❓ সাধারণ জিজ্ঞাসা',en:'❓ FAQ'},
-langT:{bn:'🌐 ভাষা / Language',en:'🌐 Language'},
-notifT:{bn:'🔔 নোটিফিকেশন',en:'🔔 Notifications'},
-chatT:{bn:'💬 সহকারী চ্যাট',en:'💬 Assistant Chat'},
-helpTopics:{bn:'📚 সাহায্যের বিষয়',en:'📚 Help Topics'},
+orderHelp:{bn:'অর্ডার সংক্রান্ত সাহায্য',en:'Order Help'},
+langT:{bn:'ভাষা / Language',en:'Language'},
+notifT:{bn:'নোটিফিকেশন',en:'Notifications'},
+chatT:{bn:'সহকারী চ্যাট',en:'Assistant Chat'},
 eta:{bn:'⏱️ আনুমানিক: ঢাকায় ১–২ দিন • সারা দেশে ২–৪ দিন',en:'⏱️ ETA: Dhaka 1–2 days • Nationwide 2–4 days'},
 delivered:{bn:'ডেলিভারি সম্পন্ন ✅',en:'Delivered ✅'},
 total:{bn:'মোট',en:'Total'},
 payment:{bn:'পেমেন্ট',en:'Payment'},
 cod:{bn:'ক্যাশ অন ডেলিভারি',en:'Cash on Delivery'},
 reviewBtn:{bn:'⭐ রিভিউ দিন',en:'⭐ Submit Review'},
-photoUp:{bn:'📷 ছবি বদলান',en:'📷 Change photo'},
+photoUp:{bn:'ছবি বদলান',en:'Change photo'},
 orderNo:{bn:'অর্ডার নম্বর',en:'Order number'},
 yourName:{bn:'আপনার নাম',en:'Your name'},
 yourMobile:{bn:'মোবাইল নম্বর',en:'Mobile number'},
@@ -800,24 +856,24 @@ cantCancel:{bn:'এই অর্ডার এখন বাতিল করা �
 retReason:{bn:'রিটার্নের কারণ লিখুন:',en:'Write the return reason:'},
 cancelReason:{bn:'বাতিলের কারণ (ঐচ্ছিক):',en:'Cancel reason (optional):'},
 helpIntro:{bn:'অর্ডার, ডেলিভারি, রিটার্ন বা পেমেন্ট — যেকোনো সমস্যায় আমরা আছি।',en:'Orders, delivery, returns or payments — we are here to help.'},
-trackOrder:{bn:'🔍 অর্ডার ট্র্যাক করুন',en:'🔍 Track Order'},
-cancelOrder:{bn:'❌ অর্ডার বাতিল করুন',en:'❌ Cancel Order'},
-reqReturn:{bn:'↩️ রিটার্ন / রিফান্ডের অনুরোধ',en:'↩️ Request Return / Refund'},
+trackOrder:{bn:'অর্ডার ট্র্যাক করুন',en:'🔍 Track Order'},
+cancelOrder:{bn:'অর্ডার বাতিল করুন',en:'Cancel Order'},
+reqReturn:{bn:'রিটার্ন / রিফান্ডের অনুরোধ',en:'Request Return / Refund'},
 loginFirst:{bn:'লগইন করলে অর্ডার ও পছন্দের তালিকা সংরক্ষিত থাকবে।',en:'Login to keep your orders & wishlist saved.'},
 guestNote:{bn:'অতিথি হিসেবে ব্রাউজ করছেন',en:'Browsing as guest'},
-editInfo:{bn:'✏️ তথ্য এডিট করুন',en:'✏️ Edit Info'},
+editInfo:{bn:'তথ্য এডিট করুন',en:'Edit Info'},
 addrSaved:{bn:'ঠিকানা সেভ হয়েছে ✅',en:'Address saved ✅'},
 addrDel:{bn:'ঠিকানা মুছে ফেলা হয়েছে',en:'Address deleted'},
 infoSaved:{bn:'তথ্য সেভ হয়েছে ✅',en:'Info saved ✅'},
 loggedOut:{bn:'লগআউট হয়েছে',en:'Logged out'},
 validInfo:{bn:'সঠিক নাম ও মোবাইল দিন',en:'Enter valid name & mobile'},
 fillMsg:{bn:'নাম ও বার্তা লিখুন',en:'Enter name & message'},
-editAddr:{bn:'✏️ ঠিকানা এডিট করুন',en:'✏️ Edit Address'},
-myOrdersT:{bn:'📦 আমার অর্ডার',en:'📦 My Orders'},
+editAddr:{bn:'ঠিকানা এডিট করুন',en:'Edit Address'},
+myOrdersT:{bn:'আমার অর্ডার',en:'My Orders'},
 loginOk:{bn:'লগইন হয়েছে ✅',en:'Logged in ✅'},
-contactUs:{bn:'📞 যোগাযোগ করুন',en:'📞 Contact Us'},
-writeMsg:{bn:'✉️ বার্তা লিখুন',en:'✉️ Write a message'},
-myReq:{bn:'📋 আমার অনুরোধসমূহ',en:'📋 My Requests'},
+contactUs:{bn:'যোগাযোগ করুন',en:'Contact Us'},
+writeMsg:{bn:'বার্তা লিখুন',en:'Write a message'},
+myReq:{bn:'আমার অনুরোধসমূহ',en:'My Requests'},
 send:{bn:'পাঠান',en:'Send'},
 call:{bn:'📞 কল করুন',en:'📞 Call'},
 waChat:{bn:'💬 WhatsApp-এ লিখুন',en:'💬 Chat on WhatsApp'},
@@ -825,8 +881,8 @@ stNew:{bn:'নতুন',en:'New'},
 stSeen:{bn:'দেখা হয়েছে',en:'Seen'},
 stDone:{bn:'সম্পন্ন',en:'Done'},
 reply:{bn:'উত্তর',en:'Reply'},
-faqT:{bn:'❓ সাধারণ জিজ্ঞাসা',en:'❓ FAQ'},
-helpTopics:{bn:'📚 সাহায্যের বিষয়',en:'📚 Help Topics'},
+faqT:{bn:'সাধারণ জিজ্ঞাসা',en:'FAQ'},
+helpTopics:{bn:'সাহায্যের বিষয়',en:'Help Topics'},
 waAsk:{bn:'💬 WhatsApp-এ জানতে চাই',en:'💬 Ask on WhatsApp'},
 orderNow:{bn:'✅ অর্ডার করুন — ক্যাশ অন ডেলিভারি',en:'✅ Place Order — Cash on Delivery'},
 orderWa:{bn:'💬 WhatsApp-এ অর্ডার করুন',en:'💬 Order via WhatsApp'},
@@ -835,6 +891,15 @@ orderSuccess:{bn:'✅ অর্ডার সম্পন্ন হয়েছ�
 yourOrderNo:{bn:'আপনার অর্ডার নম্বর',en:'Your order number'},
 firstOrderOnly:{bn:'এই কুপনটি শুধু প্রথম অর্ডারের জন্য — এই নম্বরে আগেই অর্ডার করা হয়েছে',en:'This coupon is for the first order only — this number has ordered before'},
 noVoucher:{bn:'কোনো ভাউচার নেই',en:'No vouchers available'},
+googleLogin:{bn:'Google দিয়ে লগইন করুন',en:'Sign in with Google'},
+orMobile:{bn:'অথবা নাম ও মোবাইল দিয়ে',en:'or with name & mobile'},
+googleNoId:{bn:'Google লগইন এখনো চালু হয়নি — Admin প্যানেলের লগইন ট্যাবে Google Client ID বসাতে হবে। আপাতত নাম ও মোবাইল দিয়ে লগইন করুন।',en:'Google sign-in is not set up yet — the shop admin must add a Google Client ID in the Admin panel Login tab. Please use name & mobile for now.'},
+googleFail:{bn:'Google লগইন হয়নি — আবার চেষ্টা করুন, অথবা নাম ও মোবাইল দিয়ে লগইন করুন।',en:'Google sign-in failed — try again, or use name & mobile.'},
+editOrder:{bn:'এডিট',en:'Edit'},
+cancelBtn:{bn:'বাতিল',en:'Cancel'},
+orderLocked:{bn:'অর্ডার একসেপ্ট হয়ে গেছে — আর এডিট করা যাবে না',en:'Order accepted — it can no longer be edited'},
+addedCart:{bn:'কার্টে যোগ হয়েছে',en:'added to cart'},
+loginToOrder:{bn:'অর্ডার করতে আগে লগইন করুন',en:'Please log in first to order'},
 noFlash:{bn:'এখন কোনো ফ্ল্যাশ সেল নেই',en:'No flash sale right now'},
 noProduct:{bn:'কোনো পণ্য পাওয়া যায়নি',en:'No products found'},
 buy:{bn:'কিনুন',en:'Buy'},
@@ -1122,7 +1187,7 @@ function navGo(v,btn){$$('#bottomNav button').forEach(function(b){b.classList.re
  if(v==='home')goHome();else if(v==='products')scrollToId('productsSec');else if(v==='search')openSearchSheet();else if(v==='cart')toggleCart();else if(v==='profile')openProfile();}
 function openSearchSheet(){var s=$('#searchSheet');if(!s)return;s.classList.add('show');$('#overlay').classList.add('show');renderSheetChips();renderSheetResults(($('#searchSheetInput')||{value:''}).value||'');setTimeout(function(){var i=$('#searchSheetInput');if(i)i.focus()},320);}
 function closeSearchSheet(){var s=$('#searchSheet');if(s)s.classList.remove('show');$('#overlay').classList.remove('show');}
-function renderSheetChips(){var box=$('#sheetChips');if(!box)return;var tags=['সুক্কারি','আজওয়া','মরিয়ম','কম্বো','গিফট'];box.innerHTML=tags.map(function(t){return '<button class="chip" onclick="sheetTag(\''+t+'\')">'+t+'</button>'}).join('');}
+function renderSheetChips(){var box=$('#sheetChips');if(!box)return;var tags=['সুক্কারি','আজওয়া','মরিয়ম','কম্বো','গিফট'];box.innerHTML=tags.map(function(t){return '<button class="qchip" onclick="sheetTag(\''+t+'\')">'+t+'</button>'}).join('');}
 function sheetTag(t){var i=$('#searchSheetInput');if(i)i.value=t;renderSheetResults(t);}
 function renderSheetResults(q){var box=$('#sheetResults');if(!box)return;q=(q||'').trim();var list=DB.products.filter(function(p){return !p.hidden&&(!q||(p.name+(p.en||'')).indexOf(q)>=0)});box.innerHTML=(q?'':'<div style="color:var(--muted);font-size:13px;margin:6px 0 10px">জনপ্রিয় খুঁজুন — নিচের যেকোনো একটিতে চাপ দিন, অথবা লিখে খুঁজুন।</div>')+(list.length?list.map(function(p){return '<div class="srow" onclick="closeSearchSheet();openProduct(\''+p.id+'\')"><img src="'+esc(pImg(p))+'" alt=""><div style="flex:1;min-width:0"><b>'+esc(pName(p))+'</b><div style="font-size:13px;color:var(--muted)">'+(p.price?tk(p.price):tx('soon'))+'</div></div><span style="color:#C9A227;font-size:20px">›</span></div>'}).join(''):'<div class="empty">কোনো পণ্য পাওয়া যায়নি</div>');}
 function doSheetSearch(){var q=($('#searchSheetInput')||{value:''}).value;$('#searchInput').value=q;renderProducts();closeSearchSheet();scrollToId('productsSec');}
@@ -1381,14 +1446,14 @@ function flyToCart(imgSrc,fromEl){
  else{im.style.transition='transform .6s ease,opacity .6s ease';requestAnimationFrame(function(){im.style.transform='translate('+dx+'px,'+dy+'px) scale(.15)';im.style.opacity='.6'});setTimeout(done,650)}
 }
 function addToCart(id,qty,ev){
- if(DB.systems.login&&!DB.customer){toast('অর্ডার করতে আগে লগইন করুন');openProfile();return}
+ if(DB.systems.login&&!DB.customer){toast(tx('loginToOrder'));openProfile();return}
  var p=prod(id);if(!p||!p.price)return;
  var ex=DB.cart.find(function(c){return c.id===id});
  if(ex)ex.qty+=qty;else DB.cart.push({id:id,qty:qty});
  save();updateBadges();renderCart();
  var img=pImg(p);
  flyToCart(img,ev&&ev.target?ev.target.closest('.card'):null);
- toast(p.name+' কার্টে যোগ হয়েছে ✅');
+ toast(p.name+' '+tx('addedCart')+' ✅');
 }
 function setQty(id,d){
  var ex=DB.cart.find(function(c){return c.id===id});if(!ex)return;
@@ -1530,7 +1595,7 @@ function renderCheckoutBtns(){
  if(wb)wb.textContent=tx('orderWa');
 }
 function toggleCart(){$('#cartDrawer').classList.add('show');$('#overlay').classList.add('show');fillAddrSel();prefillCheckout();renderCart()}
-function prefillCheckout(){var d=(DB.addresses||[]).find(function(a){return a.def})||DB.addresses[0];if(!d)return;if(!$('#coName').value)$('#coName').value=d.name||'';if(!$('#coMobile').value)$('#coMobile').value=d.mobile||'';if(!$('#coDistrict').value)$('#coDistrict').value=d.district||'';if(!$('#coArea').value)$('#coArea').value=d.area||'';if(!$('#coAddr').value)$('#coAddr').value=d.address||'';}
+function prefillCheckout(){var c=DB.customer;if(c){if(!$('#coName').value)$('#coName').value=c.name||'';if(!$('#coMobile').value)$('#coMobile').value=c.mobile||'';}var d=(DB.addresses||[]).find(function(a){return a.def})||DB.addresses[0];if(!d)return;if(!$('#coName').value)$('#coName').value=d.name||'';if(!$('#coMobile').value)$('#coMobile').value=d.mobile||'';if(!$('#coDistrict').value)$('#coDistrict').value=d.district||'';if(!$('#coArea').value)$('#coArea').value=d.area||'';if(!$('#coAddr').value)$('#coAddr').value=d.address||'';}
 function fillAddrSel(){var s=$('#coAddrPick');if(!s)return;var list=DB.addresses||[];s.innerHTML='<option value="">'+tx('newAddr')+'</option>'+list.map(function(a,i){return '<option value="'+i+'">'+esc(a.label||a.address)+'</option>'}).join('');}
 function pickAddr(i){var a=(DB.addresses||[])[+i];if(!a)return;$('#coName').value=a.name||'';$('#coMobile').value=a.mobile||'';$('#coDistrict').value=a.district||'';$('#coArea').value=a.area||'';$('#coAddr').value=a.address||'';}
 function closeAll(){$('#cartDrawer').classList.remove('show');var ss=$('#searchSheet');if(ss)ss.classList.remove('show');$('#overlay').classList.remove('show');$$('.modal').forEach(function(m){m.classList.remove('show')})}
@@ -1589,7 +1654,7 @@ function placeOrder(via){
  var sub=cartSubtotal(),dc=discountCalc(sub),del=deliveryCharge(),total=sub-dc.total+del;
  var no='RTB-'+String(Math.floor(100000+Math.random()*900000));
  if(appOfferActive()){DB.appState.ordersUsed=(DB.appState.ordersUsed||0)+1;}
- var order={no:no,items:DB.cart.map(function(c){var p=prod(c.id);return{id:c.id,name:p?p.name:'',price:p?p.price:0,qty:c.qty,cost:p?(p.cost==null?null:p.cost):null}}),subtotal:sub,discount:dc.coupon,appDisc:dc.app,bulkDisc:dc.bulk,appOffer:appOfferActive()?appOfferCfg().type:null,delivery:del,total:total,name:name,mobile:mob,district:dist,area:area,address:addr,status:DB.settings.autoAccept?1:0,created:Date.now(),times:[Date.now()]};
+ var order={no:no,items:DB.cart.map(function(c){var p=prod(c.id);return{id:c.id,name:p?p.name:'',price:p?p.price:0,qty:c.qty,cost:p?(p.cost==null?null:p.cost):null}}),subtotal:sub,discount:dc.coupon,appDisc:dc.app,bulkDisc:dc.bulk,appOffer:appOfferActive()?appOfferCfg().type:null,delivery:del,total:total,name:name,mobile:mob,email:(DB.customer&&DB.customer.email)||'',district:dist,area:area,address:addr,status:DB.settings.autoAccept?1:0,created:Date.now(),times:[Date.now()]};
  var src=DB.settings.orderSource||'both';
  var wantWa=(via==='wa')||src==='whatsapp';
  if(src!=='whatsapp'){
@@ -1635,10 +1700,10 @@ function renderMyOrders(){
  box.innerHTML=DB.orders.length?DB.orders.map(function(o){
   if(custEditNo===o.no)return custEditHTML(o);
   var ST=DB.settings.lang==='en'?STEPS_EN:STEPS;
-  var mine=DB.systems.login&&DB.customer&&o.mobile===DB.customer.mobile;
+  var mine=DB.systems.login&&DB.customer&&((o.mobile&&DB.customer.mobile&&o.mobile===DB.customer.mobile)||(o.email&&DB.customer.email&&o.email===DB.customer.email));
   var canEdit=mine&&o.status===0&&!o.cancelled;
   var locked=mine&&!o.cancelled&&o.status>0;
-  return '<div class="arow"><div><div class="nm">'+esc(o.no)+' — '+tk(o.total)+'</div><div class="sub">'+(o.cancelled?tx('cancelled'):esc(ST[o.status][0]))+' • '+new Date(o.created).toLocaleDateString(DB.settings.lang==='en'?'en-US':'bn-BD')+'</div>'+(locked?'<div class="sub" style="color:var(--golddeep)">🔒 অর্ডার একসেপ্ট হয়ে গেছে — আর এডিট করা যাবে না</div>':'')+'</div><div class="sp"><button class="sbtn" onclick="openTrack(\''+o.no+'\')">'+tx('track')+'</button>'+(canEdit?'<button class="sbtn" onclick="custEditOrder(\''+o.no+'\')">✏️ এডিট</button><button class="sbtn red" onclick="custCancelOrder(\''+o.no+'\')">🗑️ বাতিল</button>':'')+'</div></div>'}).join(''):'<div class="empty">'+tx('noOrders')+'</div>';
+  return '<div class="arow"><div><div class="nm">'+esc(o.no)+' — '+tk(o.total)+'</div><div class="sub">'+(o.cancelled?tx('cancelled'):esc(ST[o.status][0]))+' • '+new Date(o.created).toLocaleDateString(DB.settings.lang==='en'?'en-US':'bn-BD')+'</div>'+(locked?'<div class="sub" style="color:var(--golddeep)">🔒 '+tx('orderLocked')+'</div>':'')+'</div><div class="sp"><button class="sbtn" onclick="openTrack(\''+o.no+'\')">'+tx('track')+'</button>'+(canEdit?'<button class="sbtn" onclick="custEditOrder(\''+o.no+'\')">'+tx('editOrder')+'</button><button class="sbtn red" onclick="custCancelOrder(\''+o.no+'\')">'+tx('cancelBtn')+'</button>':'')+'</div></div>'}).join(''):'<div class="empty">'+tx('noOrders')+'</div>';
 }
 var custEditNo=null;
 function custEditOrder(no){var o=DB.orders.find(function(x){return x.no===no});if(!o)return;if(o.status!==0||o.cancelled){toast('অর্ডার একসেপ্ট হয়ে গেছে — আর এডিট করা যাবে না');return}custEditNo=no;renderMyOrders()}
@@ -1729,14 +1794,27 @@ function toggleWish(id,btn){
  save();updateBadges();if(btn)btn.classList.toggle('on',i<0);
  toast(i>=0?'পছন্দের তালিকা থেকে সরানো হয়েছে':'পছন্দের তালিকায় যোগ হয়েছে ♥');
 }
-function openWishlist(){openProfile('wishlist')}
-
 function openProfile(view){profView=view||'home';renderProfile();$('#profilePanel').classList.add('show');}
 function openWishlist(){openProfile('wishlist')}
 var profView='home',addrEdit=-1;
 function profAvatar(){var c=DB.customer;if(c&&c.photo)return '<img class="avatar" src="'+esc(c.photo)+'" alt="">';var ch=(c&&c.name)?c.name.trim().charAt(0):'👤';return '<div class="avatar-txt">'+esc(ch)+'</div>';}
-function prow(icon,label,view,count){return '<button class="prow" onclick="openProfile(\''+view+'\')"><span class="pic">'+icon+'</span><span>'+label+'</span>'+(count!=null&&count>0?'<span class="cnt">'+bn(count)+'</span>':'')+'<span class="arr">›</span></button>';}
-function profBack(){return '<button class="prow" onclick="openProfile(\'home\')"><span class="pic">←</span><span>'+tx('back')+'</span><span class="arr">›</span></button>';}
+var PICON={
+orders:'<svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></svg>',
+pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg>',
+bell:'<svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>',
+gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>',
+help:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 0 1 12 7.5c1.4 0 2.5 1 2.5 2.3 0 1.7-2.5 2-2.5 3.7"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></svg>',
+info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></svg>',
+back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+track:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>',
+cancel:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
+ret:'<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg>',
+truck:'<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>',
+card:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>'
+};
+function prow(icon,label,view,count){return '<button class="prow" onclick="openProfile(\''+view+'\')"><span class="pic">'+(PICON[icon]||icon)+'</span><span>'+label+'</span>'+(count!=null&&count>0?'<span class="cnt">'+bn(count)+'</span>':'')+'<span class="arr">›</span></button>';}
+function profBack(){return '<button class="prow" onclick="openProfile(\'home\')"><span class="pic">'+PICON.back+'</span><span>'+tx('back')+'</span></button>';}
 function renderProfile(){
  var b=$('#profileBody');if(!b)return;
  var c=DB.customer,unread=(DB.notifs||[]).filter(function(n){return !n.read}).length;
@@ -1745,25 +1823,25 @@ function renderProfile(){
  if(profView==='home'){
   var acc='';
   if(DB.systems.login){
-   acc=c?'<div style="display:flex;gap:14px;align-items:center"><div>'+profAvatar()+'</div><div style="flex:1"><b style="font-size:17px">'+esc(c.name)+'</b><div style="color:var(--muted);font-size:13px">'+esc(c.mobile)+'</div></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="sbtn" onclick="openProfile(\'info\')">'+tx('editInfo')+'</button><button class="sbtn red" onclick="doLogout()">'+tx('logout')+'</button></div>'
-   :'<p style="color:var(--muted)">'+tx('loginFirst')+'</p><input id="lgName" placeholder="'+tx('yourName')+'" style="margin-bottom:8px"><input id="lgMob" placeholder="01XXXXXXXXX" style="margin-bottom:8px"><button class="btn" onclick="doLogin()">'+tx('login')+'</button>';
+   acc=c?'<div style="display:flex;gap:14px;align-items:center"><div>'+profAvatar()+'</div><div style="flex:1"><b style="font-size:17px">'+esc(c.name)+'</b><div style="color:var(--muted);font-size:13px">'+esc(c.email||c.mobile||'')+(c.email&&c.mobile?'<br>'+esc(c.mobile):'')+'</div></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="sbtn" onclick="openProfile(\'info\')">'+tx('editInfo')+'</button><button class="sbtn red" onclick="doLogout()">'+tx('logout')+'</button></div>'
+   :'<p style="color:var(--muted);margin-bottom:12px">'+tx('loginFirst')+'</p><button class="gbtn" onclick="googleLogin()"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>'+tx('googleLogin')+'</span></button><div id="gBtnWrap" style="margin-top:10px;display:flex;justify-content:center"></div><div class="orline">'+tx('orMobile')+'</div><input id="lgName" placeholder="'+tx('yourName')+'" style="margin-bottom:8px"><input id="lgMob" placeholder="01XXXXXXXXX" style="margin-bottom:8px"><button class="btn" onclick="doLogin()">'+tx('login')+'</button>';
   }else{
    acc='<div style="display:flex;gap:14px;align-items:center"><div>'+profAvatar()+'</div><div style="flex:1"><b style="font-size:17px">'+esc(c?c.name:tx('guest'))+'</b><div style="color:var(--muted);font-size:13px">'+(c&&c.mobile?esc(c.mobile):tx('guestNote'))+'</div></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="sbtn" onclick="openProfile(\'info\')">'+tx('editInfo')+'</button></div>';
   }
   out='<div class="acard"><h3>'+tx('myAccount')+'</h3>'+acc+'</div>'
-  +prow('📦',tx('myOrdersT'),'orders',DB.orders.length)
-  +prow('📍',tx('addresses'),'addresses',DB.addresses.length)
-  +prow('♥',tx('wishlist'),'wishlist',DB.wishlist.length)
-  +(DB.settings.notifOn!==false?prow('🔔',tx('notifs'),'notif',unread):'')
-  +prow('⚙️',tx('settings'),'settings',null)
-  +prow('❓',tx('help'),'help',null)
-  +prow('ℹ️',tx('about'),'about',null)
+  +prow('orders',tx('myOrdersT'),'orders',DB.orders.length)
+  +prow('pin',tx('addresses'),'addresses',DB.addresses.length)
+  +prow('heart',tx('wishlist'),'wishlist',DB.wishlist.length)
+  +(DB.settings.notifOn!==false?prow('bell',tx('notifs'),'notif',unread):'')
+  +prow('gear',tx('settings'),'settings',null)
+  +prow('help',tx('help'),'help',null)
+  +prow('info',tx('about'),'about',null)
   +'<div class="acard"><h3>'+tx('contact')+'</h3><p style="color:var(--muted);line-height:1.8">'+(DB.settings.lang==='en'?'Hotline / WhatsApp: ':'হটলাইন / WhatsApp: ')+'<a href="tel:'+esc(String(DB.settings.phone||WA_NUM).replace(/\D/g,''))+'" style="font-weight:700">'+esc(DB.settings.phone||WA_NUM)+'</a><br>'+(DB.settings.lang==='en'?'Delivery: Dhaka 1–2 days • Nationwide 2–4 days':'ডেলিভারি: ঢাকায় ১–২ দিন • সারা দেশে ২–৪ দিন')+'<br>'+tx('payment')+': '+tx('cod')+'</p><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn green" style="text-decoration:none" href="tel:01636032955">'+tx('call')+'</a>'+chatModeBtn()+'</div></div>';
  }else if(profView==='info'){
   out=profBack()+'<div class="acard"><h3>'+tx('editInfo')+'</h3><div style="text-align:center;margin-bottom:10px">'+profAvatar()+'<div style="margin-top:8px"><label class="sbtn" style="display:inline-block;cursor:pointer">'+tx('photoUp')+'<input type="file" accept="image/*" style="display:none" onchange="uploadPhoto(this)"></label></div></div><label class="flabel">'+tx('yourName')+'</label><input id="pfName" value="'+esc(c?c.name:'')+'"><label class="flabel">'+tx('yourMobile')+'</label><input id="pfMob" value="'+esc(c?c.mobile:'')+'" inputmode="tel"><div style="margin-top:12px"><button class="btn block" onclick="saveProfileInfo()">'+tx('save')+'</button></div></div>';
  }else if(profView==='orders'){
   var ST=DB.settings.lang==='en'?STEPS_EN:STEPS;
-  out=profBack()+'<div class="acard"><h3>'+tx('myOrdersT')+' ('+bn(DB.orders.length)+')</h3>'+(DB.orders.length?DB.orders.map(function(o){return '<div class="arow"><div><div class="nm">'+esc(o.no)+' — '+tk(o.total)+'</div><div class="sub">'+(o.cancelled?tx('cancelled'):esc(ST[o.status][0]))+'</div></div><div class="sp"><button class="sbtn" onclick="closePanel(\'profilePanel\');openTrack(\''+o.no+'\')">'+tx('track')+'</button>'+(!o.cancelled&&o.status<2?'<button class="sbtn red" onclick="cancelMyOrder(\''+o.no+'\')">'+tx('cancel')+'</button>':'')+(o.status>=2&&!o.cancelled?'<button class="sbtn grey" onclick="requestReturn(\''+o.no+'\')">'+tx('returnReq')+'</button>':'')+'</div></div>'}).join(''):'<div class="empty">'+tx('noOrders')+'</div>')+'</div>';
+  out=profBack()+'<div class="acard"><h3>'+tx('myOrdersT')+' ('+bn(DB.orders.length)+')</h3>'+(DB.orders.length?DB.orders.map(function(o){var mine=DB.systems.login&&DB.customer&&((o.mobile&&DB.customer.mobile&&o.mobile===DB.customer.mobile)||(o.email&&DB.customer.email&&o.email===DB.customer.email));var canEdit=mine&&o.status===0&&!o.cancelled;var locked=mine&&!o.cancelled&&o.status>0;return '<div class="arow"><div><div class="nm">'+esc(o.no)+' — '+tk(o.total)+'</div><div class="sub">'+(o.cancelled?tx('cancelled'):esc(ST[o.status][0]))+'</div>'+(locked?'<div class="sub" style="color:var(--golddeep)">🔒 '+tx('orderLocked')+'</div>':'')+'</div><div class="sp"><button class="sbtn" onclick="closePanel(\'profilePanel\');openTrack(\''+o.no+'\')">'+tx('track')+'</button>'+(canEdit?'<button class="sbtn" onclick="closePanel(\'profilePanel\');openTrack();custEditOrder(\''+o.no+'\')">'+tx('editOrder')+'</button>':'')+(!o.cancelled&&o.status<2?'<button class="sbtn red" onclick="cancelMyOrder(\''+o.no+'\')">'+tx('cancel')+'</button>':'')+(o.status>=2&&!o.cancelled?'<button class="sbtn grey" onclick="requestReturn(\''+o.no+'\')">'+tx('returnReq')+'</button>':'')+'</div></div>'}).join(''):'<div class="empty">'+tx('noOrders')+'</div>')+'</div>';
  }else if(profView==='addresses'){
   var list=DB.addresses||[];
   out=profBack()+'<div class="acard"><h3>'+tx('addresses')+' ('+bn(list.length)+')</h3>'+(list.length?list.map(function(a,i){return '<div class="arow"><div><div class="nm">'+esc(a.label||'')+(a.def?' <span style="color:var(--gold);font-size:12px">★ '+tx('defaultAddr')+'</span>':'')+'</div><div class="sub">'+esc(a.name)+' • '+esc(a.mobile)+'<br>'+esc(a.district)+', '+esc(a.area)+', '+esc(a.address)+'</div></div><div class="sp">'+(!a.def?'<button class="sbtn grey" onclick="setDefaultAddr('+i+')">'+tx('setDefault')+'</button>':'')+'<button class="sbtn" onclick="editAddress('+i+')">'+tx('edit')+'</button><button class="sbtn red" onclick="delAddress('+i+')">'+tx('del')+'</button></div></div>'}).join(''):'<div class="empty">'+tx('noAddr')+'</div>')+'</div>'
@@ -1792,8 +1870,41 @@ function delAddress(i){if(!confirm(tx('del')+'?'))return;var wasDef=DB.addresses
 function setDefaultAddr(i){DB.addresses.forEach(function(a,j){a.def=(j===i)});save();renderProfile();}
 function doLogin(){
  var n=($('#lgName').value||'').trim(),m=($('#lgMob').value||'').trim();
- if(!n||!/^01[3-9]\d{8}$/.test(m)){toast('সঠিক নাম ও মোবাইল দিন');return}
- var ph=DB.customer&&DB.customer.photo;DB.customer={name:n,mobile:m,photo:ph};save();openProfile();toast(tx('loginOk'));
+ if(!n||!/^01[3-9]\d{8}$/.test(m)){toast(tx('validInfo'));return}
+ var old=DB.customer||{};DB.customer={name:n,mobile:m,email:old.email||'',photo:old.photo||''};save();openProfile();toast(tx('loginOk'));
+}
+var gisLoaded=false;
+function googleLogin(){
+ var cid=(DB.settings.googleClientId||'').trim();
+ if(!cid){toast(tx('googleNoId'));return}
+ function start(){
+  try{
+   google.accounts.id.initialize({client_id:cid,callback:handleGoogleCred});
+   google.accounts.id.prompt(function(n){
+    if(n&&(n.isNotDisplayed()||n.isSkippedMoment())){
+     var w=$('#gBtnWrap');if(w){w.innerHTML='';google.accounts.id.renderButton(w,{theme:'outline',size:'large',shape:'pill',text:'signin_with',width:300});}
+    }
+   });
+  }catch(e){toast(tx('googleFail'))}
+ }
+ if(window.google&&google.accounts&&google.accounts.id){start();return}
+ if(gisLoaded){toast(tx('googleFail'));return}
+ gisLoaded=true;
+ var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.defer=true;
+ sc.onload=start;sc.onerror=function(){gisLoaded=false;toast(tx('googleFail'))};
+ document.head.appendChild(sc);
+}
+function handleGoogleCred(resp){
+ try{
+  var parts=(resp&&resp.credential||'').split('.');
+  if(parts.length<2)throw 0;
+  var b64=parts[1].replace(/-/g,'+').replace(/_/g,'/');
+  while(b64.length%4)b64+='=';
+  var payload=JSON.parse(decodeURIComponent(escape(atob(b64))));
+  var old=DB.customer||{};
+  DB.customer={name:payload.name||old.name||'',email:payload.email||'',mobile:old.mobile||'',photo:payload.picture||old.photo||''};
+  save();openProfile('home');toast(tx('loginOk'));
+ }catch(e){toast(tx('googleFail'))}
 }
 
 /* ---- help center / customer service ---- */
@@ -1802,14 +1913,6 @@ function openHelp(){renderHelp();$('#helpPanel').classList.add('show');}
 function renderHelp(){
  var b=$('#helpBody');if(!b)return;
  var q=(helpQ||'').toLowerCase();
- var topics=[
-  {t:tx('trackOrder'),d:tx('eta'),fn:"closePanel('helpPanel');openTrack()"},
-  {t:tx('cancelOrder'),d:tx('cantCancel'),fn:'helpCancel()'},
-  {t:tx('reqReturn'),d:tx('retReason'),fn:'helpReturn()'},
-  {t:tx('delivery'),d:tx('eta'),fn:"openPolicy('delivery')"},
-  {t:tx('payment'),d:tx('cod'),fn:"openPolicy('terms')"}
- ];
- var list=topics.filter(function(x){return !q||(x.t+x.d).toLowerCase().indexOf(q)>=0});
  var faqs=(DB.faqs||[]).filter(function(f){return !f.hidden&&(!q||(f.q+f.a).toLowerCase().indexOf(q)>=0)});
  var reqs=DB.requests||[];
  b.innerHTML='<p style="color:var(--muted);line-height:1.7;margin-bottom:12px">'+tx('helpIntro')+'</p>'
@@ -1817,7 +1920,7 @@ function renderHelp(){
  +'<div id="helpList" style="margin-top:12px"></div>'
  +'<div class="acard" style="margin-top:12px"><h3>'+tx('contactUs')+'</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn green" style="text-decoration:none" href="tel:01636032955">'+tx('call')+'</a>'+chatModeBtn()+'</div></div>'
  +'<div class="acard"><h3>'+tx('writeMsg')+'</h3><input id="hmName" placeholder="'+tx('yourName')+'" style="margin-bottom:8px" value="'+esc(DB.customer?DB.customer.name:'')+'"><input id="hmMobile" placeholder="01XXXXXXXXX" style="margin-bottom:8px" value="'+esc(DB.customer?DB.customer.mobile:'')+'"><textarea id="hmText" placeholder="'+tx('yourMsg')+'" rows="3"></textarea><div style="margin-top:10px"><button class="btn block" onclick="sendHelpMsg()">'+tx('send')+'</button></div></div>'
- +'<div class="acard"><h3>'+tx('myReq')+' ('+bn(reqs.length)+')</h3>'+(reqs.length?reqs.map(function(r){return '<div class="arow"><div><div class="nm">'+esc(r.type==='cancel'?'❌ '+tx('cancelOrder'):'↩️ '+tx('reqReturn'))+' — '+esc(r.orderNo)+'</div><div class="sub">'+esc(r.reason||'')+' • '+({new:tx('stNew'),seen:tx('stSeen'),done:tx('stDone')})[r.status]+(r.reply?'<br>↩️ '+tx('reply')+': '+esc(r.reply):'')+'</div></div></div>'}).join(''):'<div class="empty">'+tx('noReq')+'</div>')+'</div>'
+ +'<div class="acard"><h3>'+tx('myReq')+' ('+bn(reqs.length)+')</h3>'+(reqs.length?reqs.map(function(r){return '<div class="arow"><div><div class="nm">'+esc(r.type==='cancel'?tx('cancelOrder'):tx('reqReturn'))+' — '+esc(r.orderNo)+'</div><div class="sub">'+esc(r.reason||'')+' • '+({new:tx('stNew'),seen:tx('stSeen'),done:tx('stDone')})[r.status]+(r.reply?'<br>↩️ '+tx('reply')+': '+esc(r.reply):'')+'</div></div></div>'}).join(''):'<div class="empty">'+tx('noReq')+'</div>')+'</div>'
  +'<div class="acard"><h3>'+tx('faqT')+'</h3>'+(faqs.length?faqs.map(function(f){return '<details class="faq"><summary>'+esc(f.q)+'</summary><p>'+esc(f.a)+'</p></details>'}).join(''):'<div class="empty">'+tx('noReq')+'</div>')+'</div>';
  renderHelpList();
 }
@@ -1825,14 +1928,14 @@ function renderHelpList(){
  var el=$('#helpList');if(!el)return;
  var q=(helpQ||'').toLowerCase();
  var topics=[
-  {t:tx('trackOrder'),d:tx('eta'),fn:"closePanel('helpPanel');openTrack()"},
-  {t:tx('cancelOrder'),d:tx('cantCancel'),fn:'helpCancel()'},
-  {t:tx('reqReturn'),d:tx('retReason'),fn:'helpReturn()'},
-  {t:tx('delivery'),d:tx('eta'),fn:"openPolicy('delivery')"},
-  {t:tx('payment'),d:tx('cod'),fn:"openPolicy('terms')"}
+  {i:'track',t:tx('trackOrder'),d:tx('eta'),fn:"closePanel('helpPanel');openTrack()"},
+  {i:'cancel',t:tx('cancelOrder'),d:tx('cantCancel'),fn:'helpCancel()'},
+  {i:'ret',t:tx('reqReturn'),d:tx('retReason'),fn:'helpReturn()'},
+  {i:'truck',t:tx('delivery'),d:tx('eta'),fn:"openPolicy('delivery')"},
+  {i:'card',t:tx('payment'),d:tx('cod'),fn:"openPolicy('terms')"}
  ];
  var list=topics.filter(function(x){return !q||(x.t+x.d).toLowerCase().indexOf(q)>=0});
- el.innerHTML='<h3 style="margin-bottom:8px">'+tx('helpTopics')+'</h3>'+(list.length?list.map(function(x){return '<button class="prow" onclick="'+x.fn+'"><span class="pic">›</span><span>'+x.t+'<div style="font-size:12px;color:var(--muted);font-weight:400">'+x.d+'</div></span><span class="arr">›</span></button>'}).join(''):'<div class="empty">'+tx('noReq')+'</div>');
+ el.innerHTML='<h3 style="margin-bottom:8px">'+tx('helpTopics')+'</h3>'+(list.length?list.map(function(x){return '<button class="prow" onclick="'+x.fn+'"><span class="pic">'+(PICON[x.i]||'')+'</span><span>'+x.t+'<div style="font-size:12px;color:var(--muted);font-weight:400">'+x.d+'</div></span><span class="arr">›</span></button>'}).join(''):'<div class="empty">'+tx('noReq')+'</div>');
 }
 function sendHelpMsg(){var n=($('#hmName').value||'').trim(),m=($('#hmMobile').value||'').trim(),t=($('#hmText').value||'').trim();if(!n||!t){toast(tx('fillMsg'));return}DB.messages.unshift({name:n,mobile:m,text:t,at:Date.now(),status:'new',reply:''});save();renderHelp();toast(tx('msgSent'));}
 function helpCancel(){var no=prompt(tx('orderNo')+':');if(!no)return;cancelMyOrder(no.trim().toUpperCase());}
@@ -2041,7 +2144,7 @@ function applyAssistant(){
  var msgs=$('#chatMsgs');
  if(msgs&&!msgs.querySelector('.msg')&&a.welcome)msgs.innerHTML='<div class="msg ai">'+esc(a.welcome)+'<span class="mmeta">'+chatTime(Date.now())+'</span></div>';
  var ch=$('#chatChips');
- if(ch){var chips=(a.chips&&a.chips.length)?a.chips:['দাম কত?','ডেলিভারি চার্জ কত?','COD আছে?','অর্ডার কিভাবে করব?','আজকের অফার কি?','অর্ডার ট্র্যাক করুন'];ch.innerHTML=chips.map(function(c){return '<button class="chip" onclick="askChip(this)">'+esc(c)+'</button>'}).join('')}
+ if(ch){var chips=(a.chips&&a.chips.length)?a.chips:['দাম কত?','ডেলিভারি চার্জ কত?','COD আছে?','অর্ডার কিভাবে করব?','আজকের অফার কি?','অর্ডার ট্র্যাক করুন'];ch.innerHTML=chips.map(function(c){return '<button class="qchip" onclick="askChip(this)">'+esc(c)+'</button>'}).join('')}
 }
 function askChip(b){var inp=$('#chatIn');if(!inp)return;inp.value=b.textContent;sendChat()}
 function saveAssistant(){
@@ -2181,11 +2284,43 @@ function profitHTML(){
   +(noCost?'<p style="color:var(--muted);font-size:13px;margin-top:8px">⚠️ '+bn(noCost)+'টি পণ্যের কেনা দাম বসানো হয়নি — সেগুলোর লাভ হিসাবে ধরা হয়নি। পণ্য → এডিট থেকে কেনা দাম বসান।</p>':'')
   +'<p style="color:var(--muted);font-size:13px;margin-top:8px">লাভ = (বিক্রি দাম − কেনা দাম) × পরিমাণ। ডেলিভারি চার্জ ও ছাড় লাভে ধরা হয়নি। ▲▼ = গত মাসের তুলনায় ওঠানামা।</p></div>';
 }
-var adminTab='dashboard',adminAuthed=false,adminProdEdit=null,adminCatEdit=null,adminRole=null,adminPersonName='';
-var ROLE_TABS={manager:['dashboard','products','categories','offer','orders','reviews','coupons','settings','systems','app','inbox','customers','delivery','payment','courier','notification','assistant','media','social','video','design','sections','hero','faq','testimonials','policies','login'],staff:['orders','inbox','products']};
-function allowedTabs(){if(adminRole==='owner'||!adminRole)return ADMIN_TABS.map(function(t){return t[0]});return ROLE_TABS[adminRole]||[]}
+var adminTab='dashboard',adminAuthed=false,adminProdEdit=null,adminCatEdit=null,adminRole=null,adminPersonName='',adminPerms=null,adminPersonEdit=null,personPermTouched=false;
+var PERMS=[
+ ['dashboard','ড্যাশবোর্ড ও লাভের হিসাব',['dashboard']],
+ ['prodEdit','পণ্য যোগ / এডিট / মুছুন',['products']],
+ ['prodView','পণ্য শুধু দেখা',['products']],
+ ['categories','ক্যাটাগরি',['categories']],
+ ['orders','অর্ডার দেখা ও স্ট্যাটাস বদল',['orders']],
+ ['customers','কাস্টমার তালিকা',['customers']],
+ ['inbox','কাস্টমার মেসেজের উত্তর',['inbox']],
+ ['offer','অফার / কুপন / অ্যাপ অফার',['offer','coupons','app']],
+ ['design','হিরো / ডিজাইন / থিম / সেকশন',['hero','design','sections','video']],
+ ['settings','সেটিংস / সিস্টেম / পেমেন্ট',['settings','systems','payment']],
+ ['delivery','ডেলিভারি চার্জ',['delivery']],
+ ['reviews','রিভিউ',['reviews']],
+ ['content','FAQ / মতামত / নীতি',['faq','testimonials','policies']],
+ ['media','মিডিয়া (ছবি)',['media']],
+ ['social','সোশ্যাল লিংক',['social']],
+ ['assistant','অ্যাসিস্ট্যান্ট (AI চ্যাট)',['assistant']],
+ ['notification','নোটিফিকেশন',['notification']],
+ ['courier','কুরিয়ার',['courier']],
+ ['loginset','লগইন সেটিংস (Gmail)',['login']],
+ ['backup','ব্যাকআপ ও PIN বদল',['backup']],
+ ['roles','রোল দেওয়া / কর্মী যোগ-বাদ',['roles']]
+];
+function rolePerms(role){
+ if(role==='manager')return PERMS.map(function(p){return p[0]}).filter(function(k){return k!=='backup'&&k!=='roles'&&k!=='prodView'});
+ if(role==='staff')return ['orders','inbox','prodView'];
+ return [];
+}
+function personPerms(p){return (p&&Array.isArray(p.perms)&&p.perms.length)?p.perms.slice():rolePerms(p?p.role:'')}
+function myPerms(){if(adminRole==='owner'||!adminRole)return PERMS.map(function(p){return p[0]});return adminPerms||rolePerms(adminRole)}
+function canPerm(k){return myPerms().indexOf(k)>=0}
+function permTabs(perms){var out=[];PERMS.forEach(function(p){if(perms.indexOf(p[0])>=0)p[2].forEach(function(t){if(out.indexOf(t)<0)out.push(t)})});return ADMIN_TABS.map(function(t){return t[0]}).filter(function(t){return out.indexOf(t)>=0})}
+function allowedTabs(){if(adminRole==='owner'||!adminRole)return ADMIN_TABS.map(function(t){return t[0]});return permTabs(myPerms())}
 function canTab(t){return allowedTabs().indexOf(t)>=0}
-function roleLabel(){return adminRole==='owner'?'Owner (মাস্টার)':adminRole==='manager'?'Manager — '+adminPersonName:adminRole==='staff'?'Staff — '+adminPersonName:'—'}
+function roleLabel(){return adminRole==='owner'?'Owner (মাস্টার)':adminRole==='manager'?'Manager — '+adminPersonName:adminRole==='staff'?'Staff — '+adminPersonName:adminRole==='custom'?'কাস্টম ক্ষমতা — '+adminPersonName:'—'}
+function permLabel(k){var p=PERMS.find(function(x){return x[0]===k});return p?p[1]:k}
 var ADMIN_TABS=[['dashboard','📊 ড্যাশবোর্ড'],['products','📦 পণ্য'],['categories','🗂️ ক্যাটাগরি'],['offer','🏷️ অফার'],['orders','📦 অর্ডার'],['reviews','⭐ রিভিউ'],['coupons','🎟️ কুপন'],['settings','⚙️ সেটিংস'],['systems','🔀 সিস্টেমসমূহ'],['app','📱 অ্যাপ'],['inbox','📥 ইনবক্স'],['backup','💾 ব্যাকআপ/PIN'],['courier','🚚 কুরিয়ার'],['login','👤 লগইন'],['customers','👥 কাস্টমার'],['payment','💳 পেমেন্ট'],['delivery','🚚 ডেলিভারি'],['notification','🔔 নোটিফিকেশন'],['assistant','🤖 অ্যাসিস্ট্যান্ট'],['media','🖼️ মিডিয়া'],['social','🔗 সোশ্যাল'],['video','🎬 ভিডিও'],['design','🎨 ডিজাইন'],['sections','🧩 সেকশন'],['hero','🖼️ হিরো'],['faq','❓ FAQ'],['testimonials','💬 মতামত'],['policies','📜 নীতিমালা'],['roles','👥 রোল ও কর্মী']];
 function sha256sync(r){function n(r,n){return r>>>n|r<<32-n}for(var t,e,o=Math.pow,u=o(2,32),f="length",a="",c=[],i=8*r[f],h=sha256sync.h=sha256sync.h||[],l=sha256sync.k=sha256sync.k||[],g=l[f],s={},d=2;g<64;d++)if(!s[d]){for(t=0;t<313;t+=d)s[t]=d;h[g]=o(d,.5)*u|0,l[g++]=o(d,1/3)*u|0}for(r+="\x80";r[f]%64-56;)r+="\x00";for(t=0;t<r[f];t++){if((e=r.charCodeAt(t))>>8)return;c[t>>2]|=e<<(3-t)%4*8}for(c[c[f]]=i/u|0,c[c[f]]=i,e=0;e<c[f];){var m=c.slice(e,e+=16),p=h;for(h=h.slice(0,8),t=0;t<64;t++){var v=m[t-15],w=m[t-2],A=h[0],C=h[4],M=h[7]+(n(C,6)^n(C,11)^n(C,25))+((C&h[5])^~C&h[6])+l[t]+(m[t]=t<16?m[t]:m[t-16]+(n(v,7)^n(v,18)^v>>>3)+m[t-7]+(n(w,17)^n(w,19)^w>>>10)|0),y=(n(A,2)^n(A,13)^n(A,22))+((A&h[1])^A&h[2]^h[1]&h[2]);h=[M+y|0].concat(h),h[4]=h[4]+M|0}for(t=0;t<8;t++)h[t]=h[t]+p[t]|0}for(t=0;t<8;t++)for(e=3;e+1;e--){var D=h[t]>>8*e&255;a+=(16>D?0:"")+D.toString(16)}return a}
 function sha256(str){if(window.crypto&&crypto.subtle&&crypto.subtle.digest)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});return Promise.resolve(sha256sync(str))}
@@ -2204,7 +2339,8 @@ async function checkPin(){
  if(!isOwner)person=(DB.people||[]).find(function(p){return p.pin===v});
  if(isOwner||person){
   adminAuthed=true;
-  adminRole=isOwner?'owner':person.role;
+  adminRole=isOwner?'owner':(person.role||'custom');
+  adminPerms=isOwner?null:personPerms(person);
   adminPersonName=isOwner?'Owner':person.name;
   $('#adminGate').classList.add('hidden');$('#adminBody').classList.remove('hidden');
   if(!canTab(adminTab))adminTab=allowedTabs()[0];
@@ -2214,6 +2350,7 @@ async function checkPin(){
 }
 function renderAdmin(){
  if(!canTab(adminTab))adminTab=allowedTabs()[0];
+ if(!adminTab){$('#adminTabs').innerHTML='';$('#adminContent').innerHTML='<div class="acard"><h3>কোনো ক্ষমতা দেওয়া হয়নি</h3><p style="color:var(--muted);line-height:1.7">Owner আপনাকে এখনো কোনো কাজের ক্ষমতা দেননি। Owner-এর সঙ্গে যোগাযোগ করুন।</p></div>';return}
  $('#adminTabs').innerHTML=ADMIN_TABS.filter(function(t){return canTab(t[0])}).map(function(t){return '<button class="'+(adminTab===t[0]?'on':'')+'" onclick="adminTab=\''+t[0]+'\';renderAdmin()">'+t[1]+'</button>'}).join('');
  var sales=DB.orders.reduce(function(a,o){return a+o.total},0);
  $('#adminStats').innerHTML='<div class="stat"><b>'+bn(DB.products.length)+'</b><span>মোট পণ্য</span></div><div class="stat"><b>'+bn(DB.categories.length)+'</b><span>ক্যাটাগরি</span></div><div class="stat"><b>'+bn(DB.orders.length)+'</b><span>মোট অর্ডার</span></div><div class="stat"><b>'+tk(sales)+'</b><span>মোট বিক্রি</span></div>';
@@ -2222,8 +2359,8 @@ function renderAdmin(){
   var pend=DB.orders.filter(function(o){return o.status===0}).length;
   c.innerHTML='<div class="acard pcard"><h3>📊 ড্যাশবোর্ড</h3><p style="color:var(--muted);line-height:1.8">লগইন: <b>'+roleLabel()+'</b><br>পেন্ডিং অর্ডার: <b>'+bn(pend)+'</b> • সাবস্ক্রাইবার: <b>'+bn(DB.subscribers.length)+'</b> • রিভিউ: <b>'+bn(DB.reviews.length)+'</b> • স্টক-নোটিফাই: <b>'+bn(DB.notifyList.length)+'</b><br>ডাটা এই ব্রাউজারেই থাকে। অন্য ডিভাইসে নিতে Backup থেকে Export করে সেখানে Import করুন।</p></div>'+profitHTML();
  }else if(adminTab==='products'){
-  c.innerHTML='<div class="acard"><h3>📦 পণ্য '+(adminRole==='staff'?'':'<button class="sbtn gold" style="float:right" onclick="adminAddProduct()">+ নতুন পণ্য</button>')+'</h3>'+(adminProdEdit!==null?prodFormHTML():'')+
-  DB.products.map(function(p){return '<div class="arow"><img src="'+esc(pImg(p))+'"><div><div class="nm">'+esc(p.name)+'</div><div class="sub">'+(p.price?tk(p.price):'দাম শীঘ্রই আসছে')+' • '+esc(p.weight)+' • '+esc(catName(p.cat))+(p.hidden?' • লুকানো':'')+'</div></div>'+(adminRole==='staff'?'':'<div class="sp"><button class="sbtn" onclick="adminEditProduct(\''+p.id+'\')">এডিট</button><button class="sbtn grey" onclick="adminToggleHide(\''+p.id+'\')">'+(p.hidden?'দেখান':'লুকান')+'</button><button class="sbtn red" onclick="adminDelProduct(\''+p.id+'\')">মুছুন</button></div>')+'</div>'}).join('')+'</div>';
+  c.innerHTML='<div class="acard"><h3>📦 পণ্য '+(canPerm('prodEdit')?'<button class="sbtn gold" style="float:right" onclick="adminAddProduct()">+ নতুন পণ্য</button>':'')+'</h3>'+(adminProdEdit!==null?prodFormHTML():'')+
+  DB.products.map(function(p){return '<div class="arow"><img src="'+esc(pImg(p))+'"><div><div class="nm">'+esc(p.name)+'</div><div class="sub">'+(p.price?tk(p.price):'দাম শীঘ্রই আসছে')+' • '+esc(p.weight)+' • '+esc(catName(p.cat))+(p.hidden?' • লুকানো':'')+'</div></div>'+(canPerm('prodEdit')?'<div class="sp"><button class="sbtn" onclick="adminEditProduct(\''+p.id+'\')">এডিট</button><button class="sbtn grey" onclick="adminToggleHide(\''+p.id+'\')">'+(p.hidden?'দেখান':'লুকান')+'</button><button class="sbtn red" onclick="adminDelProduct(\''+p.id+'\')">মুছুন</button></div>':'')+'</div>'}).join('')+'</div>';
  }else if(adminTab==='categories'){
   c.innerHTML='<div class="acard"><h3>🗂️ ক্যাটাগরি</h3>'+(adminCatEdit!==null?catFormHTML():'')+DB.categories.map(function(x){return '<div class="arow">'+(x.icon?'<img src="'+esc(x.icon)+'">':'')+'<div><div class="nm">'+esc(x.name)+'</div><div class="sub">'+esc(x.id)+(x.hidden?' • লুকানো':'')+'</div></div><div class="sp"><button class="sbtn" onclick="adminEditCat(\''+x.id+'\')">এডিট</button><button class="sbtn grey" onclick="adminCatHide(\''+x.id+'\')">'+(x.hidden?'দেখান':'লুকান')+'</button><button class="sbtn red" onclick="adminDelCat(\''+x.id+'\')">মুছুন</button></div></div>'}).join('')+'<div style="margin-top:12px"><button class="sbtn gold" onclick="adminAddCat()">+ নতুন ক্যাটাগরি</button></div></div>';
  }else if(adminTab==='offer'){
@@ -2294,7 +2431,7 @@ function renderAdmin(){
  }else if(adminTab==='courier'){
   c.innerHTML='<div class="acard"><h3>🚚 কুরিয়ার (Steadfast)</h3><label>Api-Key</label><input id="sfKey" value="'+esc(DB.settings.steadfastKey)+'"><label>Secret-Key</label><input id="sfSec" value="'+esc(DB.settings.steadfastSecret)+'"><label>মোড</label><select id="sfMode"><option value="click"'+(DB.settings.courierMode==='click'?' selected':'')+'>Click — Admin ক্লিক করলে পাঠাবে</option><option value="auto"'+(DB.settings.courierMode==='auto'?' selected':'')+'>Auto — নতুন অর্ডার নিজে যাবে</option></select><button class="sbtn" style="margin-top:10px" onclick="DB.settings.steadfastKey=$(\'#sfKey\').value;DB.settings.steadfastSecret=$(\'#sfSec\').value;DB.settings.courierMode=$(\'#sfMode\').value;save();toast(\'সেভ হয়েছে\')">💾 সেভ করুন</button></div>';
  }else if(adminTab==='login'){
-  c.innerHTML='<div class="acard"><h3>👤 লগইন সিস্টেম</h3><p style="color:var(--muted);font-size:14px;line-height:1.7">লগইন এখন '+(DB.systems.login?'<b>চালু</b>':'<b>বন্ধ</b>')+' আছে। সিস্টেমসমূহ থেকে চালু/বন্ধ করুন।</p><label>Google Client ID</label><input id="gcid" value="'+esc(DB.settings.googleClientId)+'"><button class="sbtn" style="margin-top:10px" onclick="DB.settings.googleClientId=$(\'#gcid\').value;save();toast(\'সেভ হয়েছে\')">💾 সেভ করুন</button><p style="color:var(--muted);font-size:13px;margin-top:8px">Client ID ছাড়া Google লগইন কাজ করবে না — নাম+মোবাইল লগইন চলবে।</p></div>';
+  c.innerHTML='<div class="acard"><h3>👤 লগইন সিস্টেম (Gmail)</h3><p style="color:var(--muted);font-size:14px;line-height:1.8">লগইন এখন '+(DB.systems.login?'<b>চালু</b>':'<b>বন্ধ</b>')+' আছে। <b>সিস্টেমসমূহ</b> ট্যাব থেকে চালু/বন্ধ করুন।<br>চালু থাকলে ক্রেতাকে অর্ডারের আগে <b>Gmail (Google) দিয়ে লগইন</b> করতে হবে। অর্ডার একসেপ্ট করার আগ পর্যন্ত ক্রেতা নিজের অর্ডার এডিট/বাতিল করতে পারবে — একসেপ্ট হয়ে গেলে আর পারবে না।<br>বন্ধ থাকলে কোনো লগইন লাগবে না, সবাই অতিথি হিসেবে অর্ডার করতে পারবে।</p><label>Google Client ID</label><input id="gcid" value="'+esc(DB.settings.googleClientId)+'" placeholder="xxxx.apps.googleusercontent.com"><button class="sbtn" style="margin-top:10px" onclick="DB.settings.googleClientId=$(\'#gcid\').value.trim();save();toast(\'সেভ হয়েছে\')">💾 সেভ করুন</button><p style="color:var(--muted);font-size:13px;line-height:1.7;margin-top:8px">Gmail লগইন চালু করতে Google Cloud Console থেকে তৈরি <b>OAuth Client ID</b> এখানে বসান। Client ID না বসালে Google বাটনে চাপ দিলে ক্রেতা জানতে পারবে সেটআপ বাকি — তখন নাম+মোবাইল দিয়ে লগইন চলবে। ভুয়া লগইন হবে না।</p></div>';
  }else if(adminTab==='customers'){
   c.innerHTML='<div class="acard"><h3>👥 কাস্টমার</h3>'+(DB.customers.length?DB.customers.map(function(cu){return '<div class="arow"><div><div class="nm">'+esc(cu.name)+'</div><div class="sub">'+esc(cu.mobile)+' • '+esc(cu.district||'')+'</div></div></div>'}).join(''):'<div class="empty">এখনো কোনো কাস্টমার নেই</div>')+'</div>';
  }else if(adminTab==='payment'){
@@ -2354,10 +2491,11 @@ function renderAdmin(){
   var pk=['return','refund','delivery','privacy','terms'],pn={return:'রিটার্ন নীতি',refund:'রিফান্ড নীতি',delivery:'ডেলিভারি তথ্য',privacy:'গোপনীয়তা নীতি',terms:'শর্তাবলি'};
   c.innerHTML='<div class="acard"><h3>📜 নীতিমালা</h3>'+pk.map(function(k){return '<label>'+pn[k]+'</label><textarea id="pol-'+k+'" rows="3">'+esc((DB.policies&&DB.policies[k])||'')+'</textarea>'}).join('')+'<div style="margin-top:12px"><button class="sbtn" onclick="savePolicies()">💾 সেভ করুন</button></div></div>';
  }else if(adminTab==='roles'){
-  c.innerHTML='<div class="acard"><h3>👥 রোল ও কর্মী</h3><p style="color:var(--muted);font-size:14px;line-height:1.7">Owner (PIN 2026) সবকিছু পারে। Manager — পণ্য/অর্ডার/কাস্টমার/সেটিংস; PIN বদল, ব্যাকআপ মোছা ও রোল দেওয়া যাবে না। Staff — শুধু অর্ডার ও মেসেজ দেখবে, পণ্য শুধু দেখতে পারবে।</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px"><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)">কাজ</th><th style="padding:6px;border-bottom:1px solid var(--line)">Owner<br><small>২৯ ট্যাব</small></th><th style="padding:6px;border-bottom:1px solid var(--line)">Manager<br><small>২৭ ট্যাব</small></th><th style="padding:6px;border-bottom:1px solid var(--line)">Staff<br><small>৩ ট্যাব</small></th></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">পণ্য যোগ / এডিট / মুছুন</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">শুধু দেখা</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">অর্ডার দেখা ও স্ট্যাটাস বদল</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">কাস্টমার মেসেজের উত্তর</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">সেটিংস / ডিজাইন / থিম</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">ব্যাকআপ ও PIN বদল</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">রোল দেওয়া / কর্মী যোগ-বাদ</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr></table>'
-  +'<div style="margin:10px 0"><b>👑 Owner</b> — PIN 2026 (মাস্টার)</div>'
-  +((DB.people||[]).length?(DB.people||[]).map(function(p,i){return '<div class="arow"><div><div class="nm">'+esc(p.name)+'</div><div class="sub">PIN: '+esc(p.pin)+'</div></div><div class="sp"><select onchange="adminSetPersonRole('+i+',this.value)"><option value="manager"'+(p.role==='manager'?' selected':'')+'>Manager</option><option value="staff"'+(p.role==='staff'?' selected':'')+'>Staff</option></select><button class="sbtn red" onclick="adminDelPerson('+i+')">সরান</button></div></div>'}).join(''):'<div class="empty">এখনো কেউ যোগ হয়নি</div>')
-  +'<h3 style="margin-top:14px">+ নতুন কর্মী</h3><label>নাম</label><input id="npName" placeholder="যেমন: রাকিব"><label>PIN (৪ সংখ্যা)</label><input id="npPin" placeholder="যেমন: 1234"><label>রোল</label><select id="npRole"><option value="manager">Manager</option><option value="staff">Staff</option></select><div style="margin-top:10px"><button class="sbtn gold" onclick="adminAddPerson()">+ যোগ করুন</button></div></div>';
+  c.innerHTML='<div class="acard"><h3>👥 রোল ও কর্মী — কার কী ক্ষমতা</h3><p style="color:var(--muted);font-size:14px;line-height:1.8">Owner (মাস্টার PIN) সবকিছু পারে, তাকে সীমাবদ্ধ করা যায় না। কর্মী যোগ করার সময় <b>প্রতিজনের জন্য আলাদা করে</b> বেছে দিন তিনি কী কী করতে পারবেন — Manager/Staff প্রিসেট বাছলে সেই ক্ষমতাগুলো নিজে টিক হয়ে যাবে, তারপর চাইলে একটা একটা করে যোগ-বাদ করা যাবে (তখন Custom হবে)। যার যে ক্ষমতা নেই, সেই ট্যাব ও বাটন তার কাছে দেখাবেই না।</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px"><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)">কাজ</th><th style="padding:6px;border-bottom:1px solid var(--line)">Owner<br><small>২৯ ট্যাব</small></th><th style="padding:6px;border-bottom:1px solid var(--line)">Manager<br><small>২৭ ট্যাব</small></th><th style="padding:6px;border-bottom:1px solid var(--line)">Staff<br><small>৩ ট্যাব</small></th></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">পণ্য যোগ / এডিট / মুছুন</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">শুধু দেখা</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">অর্ডার দেখা ও স্ট্যাটাস বদল</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">কাস্টমার মেসেজের উত্তর</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">সেটিংস / ডিজাইন / থিম</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">ব্যাকআপ ও PIN বদল</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr><tr><td style="padding:6px;border-bottom:1px solid var(--line)">রোল দেওয়া / কর্মী যোগ-বাদ</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">✅</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td><td style="text-align:center;padding:6px;border-bottom:1px solid var(--line)">❌</td></tr></table>'
+  +'<div style="margin:12px 0"><b>👑 Owner</b> — মাস্টার PIN (সব ক্ষমতা)</div>'
+  +((DB.people||[]).length?(DB.people||[]).map(function(p,i){var ps=personPerms(p);return '<div class="arow"><div style="flex:1;min-width:200px"><div class="nm">'+esc(p.name)+' <span style="color:var(--muted);font-size:12px">('+(p.role==='manager'?'Manager':p.role==='staff'?'Staff':'Custom')+')</span></div><div class="sub">PIN: '+esc(p.pin)+' • '+bn(ps.length)+'টি ক্ষমতা: '+ps.map(permLabel).join(', ')+'</div></div><div class="sp"><button class="sbtn" onclick="adminEditPerson('+i+')">এডিট</button><button class="sbtn red" onclick="adminDelPerson('+i+')">সরান</button></div></div>'}).join(''):'<div class="empty">এখনো কেউ যোগ হয়নি</div>')
+  +(adminPersonEdit!==null?personFormHTML():'<div style="margin-top:14px"><button class="sbtn gold" onclick="adminPersonEdit=\'new\';personPermTouched=false;renderAdmin()">+ নতুন কর্মী যোগ করুন</button></div>')
+  +'</div>';
  }
 }
 var THEMES={
@@ -2372,7 +2510,7 @@ var THEME_LIST=[
  {id:'light',name:'☀️ লাইট (Light)',dot:'#FFFFFF'},
  {id:'brown',name:'🍫 চকলেট বাদামি',dot:'#5C3A1E'}
 ];
-function setTheme(id){if(!THEMES[id])return;DB.settings.theme=id;save();applyTheme();renderAdmin();toast('থিম বদলানো হয়েছে ✅')}
+function setTheme(id){if(!canPerm('design')){toast('ডিজাইন বদলানোর ক্ষমতা আপনার নেই');return}if(!THEMES[id])return;DB.settings.theme=id;save();applyTheme();renderAdmin();toast('থিম বদলানো হয়েছে ✅')}
 function applyTheme(){
  var th=THEMES[DB.settings.theme||'green']||THEMES.green;
  var r=document.documentElement.style;
@@ -2385,10 +2523,11 @@ function applyTheme(){
  document.documentElement.setAttribute('data-theme',DB.settings.theme||'green');
  if(document.body)document.body.style.fontFamily="'"+(DB.settings.font||'Hind Siliguri')+"',sans-serif";
 }
-function adminReplyMsg(i){var r=prompt('গ্রাহককে উত্তর লিখুন:',DB.messages[i].reply||'');if(r==null)return;DB.messages[i].reply=r;DB.messages[i].status='done';save();renderAdmin();pushNotif('💬 Rutab উত্তর দিয়েছে','আপনার বার্তার উত্তর এসেছে — সাহায্য কেন্দ্রে দেখুন।');toast('উত্তর পাঠানো হয়েছে ✅')}
-function adminReqStatus(i,v){DB.requests[i].status=v;save();renderAdmin();toast('স্ট্যাটাস বদলানো হয়েছে')}
-function adminReplyReq(i){var r=prompt('অনুরোধের উত্তর লিখুন:',DB.requests[i].reply||'');if(r==null)return;DB.requests[i].reply=r;DB.requests[i].status='done';save();renderAdmin();pushNotif('🧾 অনুরোধের উত্তর','আপনার '+DB.requests[i].orderNo+' অনুরোধের উত্তর এসেছে।');toast('উত্তর পাঠানো হয়েছে ✅')}
+function adminReplyMsg(i){if(!canPerm('inbox')){toast('মেসেজের উত্তর দেওয়ার ক্ষমতা আপনার নেই');return}var r=prompt('গ্রাহককে উত্তর লিখুন:',DB.messages[i].reply||'');if(r==null)return;DB.messages[i].reply=r;DB.messages[i].status='done';save();renderAdmin();pushNotif('💬 Rutab উত্তর দিয়েছে','আপনার বার্তার উত্তর এসেছে — সাহায্য কেন্দ্রে দেখুন।');toast('উত্তর পাঠানো হয়েছে ✅')}
+function adminReqStatus(i,v){if(!canPerm('inbox')){toast('মেসেজের উত্তর দেওয়ার ক্ষমতা আপনার নেই');return}DB.requests[i].status=v;save();renderAdmin();toast('স্ট্যাটাস বদলানো হয়েছে')}
+function adminReplyReq(i){if(!canPerm('inbox')){toast('মেসেজের উত্তর দেওয়ার ক্ষমতা আপনার নেই');return}var r=prompt('অনুরোধের উত্তর লিখুন:',DB.requests[i].reply||'');if(r==null)return;DB.requests[i].reply=r;DB.requests[i].status='done';save();renderAdmin();pushNotif('🧾 অনুরোধের উত্তর','আপনার '+DB.requests[i].orderNo+' অনুরোধের উত্তর এসেছে।');toast('উত্তর পাঠানো হয়েছে ✅')}
 function saveDelivery(){
+ if(!canPerm('delivery')){toast('ডেলিভারি চার্জ বদলানোর ক্ষমতা আপনার নেই');return}
  var s=DB.settings;
  s.deliveryDhaka=+$('#dlDh').value||0;s.deliveryOutside=+$('#dlOut').value||0;
  if(!s.freeRules)s.freeRules={amount:{on:true,min:3000,show:true},count:{on:false,min:0,show:true},box:{on:true,show:true}};
@@ -2406,7 +2545,7 @@ function addBulkTier(){
  DB.settings.bulkTiers.push({min:mn,pct:pc,on:true});
  save();renderAdmin();toast('বাল্ক টিয়ার যোগ হয়েছে ✅');
 }
-function saveOffer(){
+function saveOffer(){if(!canPerm('offer')){toast('অফার বদলানোর ক্ষমতা আপনার নেই');return}
  DB.offer.title=$('#ofTitle').value;DB.offer.text=$('#ofText').value;DB.offer.productId=$('#ofProd').value;DB.offer.aud=$('#ofAud').value;DB.offer.bannerOn=$('#ofBanOn').checked;DB.offer.bannerText=$('#ofBanTx').value;DB.offer.bannerLink=$('#ofBanLk').value;DB.offer.bannerStart=$('#ofBanSt').value;DB.offer.bannerEnd=$('#ofBanEn').value;DB.settings.flashAud=$('#ofFlashAud').value;
  if($('#ofDealEnd'))DB.settings.dealEnd=$('#ofDealEnd').value;
  if($('#ofFlashEnd'))DB.settings.flashEnd=$('#ofFlashEnd').value;
@@ -2415,33 +2554,70 @@ function saveOffer(){
  save();renderHero();renderEntryBanner();renderDeal();renderFlash();renderCart();toast('অফার সেভ হয়েছে ✅');
 }
 function saveHero(){
+ if(!canPerm('design')){toast('ডিজাইন বদলানোর ক্ষমতা আপনার নেই');return}
  var s=DB.settings;
  s.heroTitleBn=$('#hrTiBn').value;s.heroTitleEn=$('#hrTiEn').value;
  s.heroSubBn=$('#hrSubBn').value;s.heroSubEn=$('#hrSubEn').value;
  s.heroImg=($('#hrImg').value||'').trim();
  save();applyHero();renderAdmin();toast('হিরো সেভ হয়েছে ✅');
 }
-function savePolicies(){
+function savePolicies(){if(!canPerm('content')){toast('নীতি বদলানোর ক্ষমতা আপনার নেই');return}
  var k=['return','refund','delivery','privacy','terms'];
  DB.policies=DB.policies||{};
  k.forEach(function(x){var el=$('#pol-'+x);if(el)DB.policies[x]=el.value});
  save();renderAdmin();toast('নীতিমালা সেভ হয়েছে ✅');
 }
-function adminAddPerson(){
- if(adminRole!=='owner'){toast('শুধু Owner কর্মী যোগ করতে পারে');return}
- var n=($('#npName').value||'').trim(),pin=(($('#npPin').value||'').trim()),role=$('#npRole').value;
+function personFormHTML(){
+ var p=(adminPersonEdit==='new'||adminPersonEdit===null)?null:(DB.people||[])[adminPersonEdit];
+ var d=p||{name:'',pin:'',role:'staff'};
+ var perms=p?personPerms(p):rolePerms('staff');
+ return '<div style="border:2px solid var(--gold);border-radius:12px;padding:14px;margin-top:14px;background:#FFFDF5">'
+ +'<h3 style="margin-bottom:8px">'+(p?'✏️ কর্মী এডিট করুন':'＋ নতুন কর্মী')+'</h3>'
+ +'<label>নাম</label><input id="npName" placeholder="যেমন: রাকিব" value="'+esc(d.name||'')+'">'
+ +'<label>PIN (৪ সংখ্যা)</label><input id="npPin" placeholder="যেমন: 1234" value="'+esc(d.pin||'')+'">'
+ +'<label>প্রিসেট</label><select id="npRole" onchange="personPreset(this.value)"><option value="manager"'+(d.role==='manager'?' selected':'')+'>Manager — প্রায় সব ক্ষমতা</option><option value="staff"'+(d.role==='staff'?' selected':'')+'>Staff — অর্ডার, মেসেজ, পণ্য দেখা</option><option value="custom"'+(d.role==='custom'?' selected':'')+'>Custom — নিজে বেছে দেব</option></select>'
+ +'<label style="margin-top:12px">কী কী করতে পারবেন — টিক দিন</label>'
+ +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:6px">'
+ +PERMS.map(function(x){return '<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:500;margin:0;cursor:pointer"><input type="checkbox" class="permchk" value="'+x[0]+'"'+(perms.indexOf(x[0])>=0?' checked':'')+' onchange="personPermChanged()" style="width:18px;height:18px;margin-top:2px;flex:0 0 auto"><span>'+x[1]+'</span></label>'}).join('')
+ +'</div>'
+ +'<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="sbtn gold" onclick="adminSavePerson()">💾 সেভ করুন</button><button class="sbtn grey" onclick="adminPersonEdit=null;renderAdmin()">বাতিল</button></div></div>';
+}
+function personPreset(v){
+ personPermTouched=false;
+ if(v==='custom')return;
+ var ps=rolePerms(v);
+ document.querySelectorAll('.permchk').forEach(function(cb){cb.checked=ps.indexOf(cb.value)>=0});
+}
+function personPermChanged(){
+ personPermTouched=true;
+ var sel=$('#npRole');if(sel)sel.value='custom';
+}
+function adminEditPerson(i){if(!canPerm('roles')){toast('এই কাজের ক্ষমতা আপনার নেই');return}adminPersonEdit=i;personPermTouched=false;renderAdmin()}
+function adminSavePerson(){
+ if(!canPerm('roles')){toast('শুধু Owner বা রোল-ক্ষমতাপ্রাপ্ত কর্মী এটা করতে পারে');return}
+ var n=($('#npName').value||'').trim(),pin=(($('#npPin').value||'').trim()),preset=$('#npRole').value;
  if(!n||!pin){toast('নাম ও PIN দিন');return}
  if(pin===(DB.settings.pin||'2026')){toast('এই PIN Owner-এর — অন্য PIN দিন');return}
- if((DB.people||[]).some(function(p){return p.pin===pin})){toast('এই PIN আগেই ব্যবহার হয়েছে');return}
- DB.people=DB.people||[];DB.people.push({name:n,pin:pin,role:role});save();renderAdmin();toast('কর্মী যোগ হয়েছে ✅');
+ DB.people=DB.people||[];
+ var editIdx=(adminPersonEdit==='new'||adminPersonEdit===null)?-1:adminPersonEdit;
+ if(DB.people.some(function(p,i){return p.pin===pin&&i!==editIdx})){toast('এই PIN আগেই ব্যবহার হয়েছে');return}
+ var perms;
+ if((preset==='manager'||preset==='staff')&&!personPermTouched)perms=rolePerms(preset);
+ else perms=Array.prototype.map.call(document.querySelectorAll('.permchk:checked'),function(cb){return cb.value});
+ if(!perms.length){toast('অন্তত একটি ক্ষমতা টিক দিন');return}
+ var role=personPermTouched?'custom':preset;
+ if(editIdx>=0&&DB.people[editIdx]){DB.people[editIdx]={name:n,pin:pin,role:role,perms:perms};toast('কর্মীর ক্ষমতা আপডেট হয়েছে ✅')}
+ else{DB.people.push({name:n,pin:pin,role:role,perms:perms});toast('কর্মী যোগ হয়েছে ✅')}
+ adminPersonEdit=null;personPermTouched=false;save();renderAdmin();
 }
+function adminAddPerson(){adminSavePerson()}
 function adminSetPersonRole(i,v){
- if(adminRole!=='owner'){toast('শুধু Owner রোল বদলাতে পারে');return}
- if(DB.people[i]){DB.people[i].role=v;save();renderAdmin();toast('রোল বদলানো হয়েছে ✅')}
+ if(!canPerm('roles')){toast('শুধু Owner বা রোল-ক্ষমতাপ্রাপ্ত কর্মী রোল বদলাতে পারে');return}
+ if(DB.people[i]){DB.people[i].role=v;DB.people[i].perms=rolePerms(v);save();renderAdmin();toast('রোল বদলানো হয়েছে ✅')}
 }
 function adminDelPerson(i){
- if(adminRole!=='owner'){toast('শুধু Owner সরাতে পারে');return}
- if(confirm('এই কর্মীকে সরাবেন?')){DB.people.splice(i,1);save();renderAdmin();toast('সরানো হয়েছে')}
+ if(!canPerm('roles')){toast('শুধু Owner বা রোল-ক্ষমতাপ্রাপ্ত কর্মী সরাতে পারে');return}
+ if(confirm('এই কর্মীকে সরাবেন?')){DB.people.splice(i,1);adminPersonEdit=null;save();renderAdmin();toast('সরানো হয়েছে')}
 }
 function adminFaqAdd(){var q=prompt('প্রশ্ন:');if(!q)return;var a=prompt('উত্তর:','');DB.faqs.push({q:q,a:a||'',hidden:false});save();renderAdmin();renderFaq();toast('FAQ যোগ হয়েছে ✅')}
 function adminFaqEdit(i){var f=DB.faqs[i];if(!f)return;var q=prompt('প্রশ্ন:',f.q);if(q==null)return;var a=prompt('উত্তর:',f.a);if(a==null)return;f.q=q;f.a=a;save();renderAdmin();renderFaq();toast('FAQ সেভ হয়েছে ✅')}
@@ -2489,6 +2665,7 @@ function adminDelCatPhoto(){var i=$('#cfImg');if(i)i.value='';var p=$('#cfPrev')
 function adminSaveCat(){var n=($('#cfName').value||'').trim();if(!n){toast('ক্যাটাগরির নাম দিন');return}var ic=($('#cfImg').value||'').trim();if(adminCatEdit==='new'){DB.categories.push({id:'c'+Date.now(),name:n,icon:ic,hidden:false})}else{var c=DB.categories.find(function(x){return x.id===adminCatEdit});if(!c)return;c.name=n;c.icon=ic}adminCatEdit=null;save();renderAdmin();renderChips();toast('ক্যাটাগরি সেভ হয়েছে ✅')}
 function adminDelCat(id){var c=DB.categories.find(function(x){return x.id===id});if(!c)return;if(DB.categories.length<=1){toast('শেষ ক্যাটাগরি মুছা যাবে না');return}var n=DB.products.filter(function(p){return p.cat===id}).length;var other=DB.categories.find(function(x){return x.id!==id});if(!confirm('“'+c.name+'” ক্যাটাগরি মুছে ফেলবেন?'+(n?' এর '+n+'টি পণ্য “'+other.name+'” ক্যাটাগরিতে চলে যাবে।':'')))return;DB.products.forEach(function(p){if(p.cat===id)p.cat=other.id});DB.categories=DB.categories.filter(function(x){return x.id!==id});if(adminCatEdit===id)adminCatEdit=null;save();renderAdmin();renderChips();renderProducts();toast('ক্যাটাগরি মুছা হয়েছে 🗑️')}
 function saveSettings(){
+ if(!canPerm('settings')){toast('সেটিংস বদলানোর ক্ষমতা আপনার নেই');return}
  var s=DB.settings;
  s.shopName=$('#stName').value;s.phone=$('#stPhone').value;s.wa=(($('#stWa').value||'').replace(/\D/g,''))||s.wa;s.logo=$('#stLogo').value;s.footerText=$('#stFoot').value;s.heroBadgeBn=$('#stBadgeBn').value;s.heroBadgeEn=$('#stBadgeEn').value;
  if($('#stMessenger'))s.messenger=$('#stMessenger').value.trim();
@@ -2506,8 +2683,8 @@ function addCoupon(){
  if(!code||!off){toast('কোড ও ছাড় দিন');return}
  DB.coupons.push({code:code,off:off,min:min,desc:tk(off)+' ছাড়',hidden:false,aud:($('#ncAud')?$('#ncAud').value:'all'),banner:false});save();renderAdmin();renderVouchers();toast('কুপন যোগ হয়েছে ✅');
 }
-function setOrderStatus(i,st){var o=DB.orders[i];o.status=st;if(!o.times)o.times=[];o.times[st]=Date.now();save();renderAdmin();pushNotif('📦 '+tx('myOrders'),o.no+' — '+STEPS[st][0]);toast('স্ট্যাটাস বদলানো হয়েছে')}
-function acceptOrder(i){var o=DB.orders[i];if(!o||o.status!==0)return;o.status=1;if(!o.times)o.times=[];o.times[1]=Date.now();save();renderAdmin();pushNotif('📦 '+tx('myOrders'),o.no+' — '+STEPS[1][0]);toast('অর্ডার একসেপ্ট হয়েছে ✅')}
+function setOrderStatus(i,st){if(!canPerm('orders')){toast('অর্ডার বদলানোর ক্ষমতা আপনার নেই');return}var o=DB.orders[i];o.status=st;if(!o.times)o.times=[];o.times[st]=Date.now();save();renderAdmin();pushNotif(tx('myOrders'),o.no+' — '+STEPS[st][0]);toast('স্ট্যাটাস বদলানো হয়েছে')}
+function acceptOrder(i){if(!canPerm('orders')){toast('অর্ডার বদলানোর ক্ষমতা আপনার নেই');return}var o=DB.orders[i];if(!o||o.status!==0)return;o.status=1;if(!o.times)o.times=[];o.times[1]=Date.now();save();renderAdmin();pushNotif(tx('myOrders'),o.no+' — '+STEPS[1][0]);toast('অর্ডার একসেপ্ট হয়েছে ✅')}
 function copyOrder(i){
  var o=DB.orders[i];
  var txt='অর্ডার '+o.no+'\n'+o.name+' • '+o.mobile+'\n'+o.district+', '+o.address+'\n'+o.items.map(function(it){return it.name+' × '+it.qty+' = '+tk(it.price*it.qty)}).join('\n')+'\nমোট: '+tk(o.total)+' (COD)';
@@ -2524,8 +2701,8 @@ function editOrder(i){
  var a=prompt('ঠিকানা বদলান:',o.address);if(a!=null){o.address=a;save();renderAdmin();toast('ঠিকানা বদলানো হয়েছে')}
 }
 function cancelOrder(i){if(confirm('অর্ডারটি বাতিল করবেন?')){DB.orders.splice(i,1);save();renderAdmin();updateBadges();toast('অর্ডার বাতিল হয়েছে')}}
-function adminAddProduct(){if(adminRole==='staff'){toast('Staff শুধু দেখতে পারে');return}adminProdEdit='new';renderAdmin()}
-function adminEditProduct(id){if(adminRole==='staff'){toast('Staff শুধু দেখতে পারে');return}adminProdEdit=id;renderAdmin()}
+function adminAddProduct(){if(!canPerm('prodEdit')){toast('পণ্য যোগ/এডিটের ক্ষমতা আপনার নেই');return}adminProdEdit='new';renderAdmin()}
+function adminEditProduct(id){if(!canPerm('prodEdit')){toast('পণ্য যোগ/এডিটের ক্ষমতা আপনার নেই');return}adminProdEdit=id;renderAdmin()}
 function prodFormHTML(){
  var p=adminProdEdit==='new'?null:prod(adminProdEdit);
  var d=p||{name:'',en:'',price:null,oldPrice:null,cost:null,stock:null,weight:'1 kg',cat:'dates',desc:'',featured:false,images:[]};
@@ -2551,7 +2728,7 @@ function prodFormHTML(){
  +'<div style="display:flex;gap:8px;margin-top:12px"><button class="sbtn gold" onclick="adminSaveProduct()">💾 সেভ করুন</button><button class="sbtn grey" onclick="adminProdEdit=null;renderAdmin()">বাতিল</button></div></div>';
 }
 function adminSaveProduct(){
- if(adminRole==='staff'){toast('Staff শুধু দেখতে পারে');return}
+ if(!canPerm('prodEdit')){toast('পণ্য যোগ/এডিটের ক্ষমতা আপনার নেই');return}
  var name=($('#pfName').value||'').trim();if(!name){toast('পণ্যের নাম দিন');return}
  var price=$('#pfPrice').value===''?null:parseFloat($('#pfPrice').value);
  var cost=$('#pfCost').value===''?null:parseFloat($('#pfCost').value);
@@ -2584,21 +2761,21 @@ function adminAddTrustPhoto(){var v=($('#tpLink').value||'').trim();if(!v){toast
 function adminTrustPhoto(ev){adminImgFile(ev,function(u){DB.settings.trustPhotos=DB.settings.trustPhotos||[];DB.settings.trustPhotos.push(u);save();renderAdmin();renderTrust();toast('ছবি যোগ হয়েছে ✅')})}
 function adminDelTrustPhoto(i){(DB.settings.trustPhotos||[]).splice(i,1);save();renderAdmin();renderTrust();toast('ছবি মুছা হয়েছে')}
 function adminLogoPhoto(ev){adminImgFile(ev,function(u){var i=$('#stLogo');if(i)i.value=u;toast('লোগো যোগ হয়েছে ✅')})}
-function adminToggleHide(id){if(adminRole==='staff'){toast('Staff শুধু দেখতে পারে');return}var p=prod(id);p.hidden=!p.hidden;save();renderAdmin();renderAll()}
-function adminDelProduct(id){if(adminRole==='staff'){toast('Staff শুধু দেখতে পারে');return}if(confirm('পণ্যটি মুছবেন?')){DB.products=DB.products.filter(function(p){return p.id!==id});save();renderAdmin();renderAll()}}
+function adminToggleHide(id){if(!canPerm('prodEdit')){toast('পণ্য যোগ/এডিটের ক্ষমতা আপনার নেই');return}var p=prod(id);p.hidden=!p.hidden;save();renderAdmin();renderAll()}
+function adminDelProduct(id){if(!canPerm('prodEdit')){toast('পণ্য যোগ/এডিটের ক্ষমতা আপনার নেই');return}if(confirm('পণ্যটি মুছবেন?')){DB.products=DB.products.filter(function(p){return p.id!==id});save();renderAdmin();renderAll()}}
 function adminCatHide(id){var c=DB.categories.find(function(x){return x.id===id});c.hidden=!c.hidden;save();renderAdmin();renderChips()}
-function adminBackup(){
+function adminBackup(){if(!canPerm('backup')){toast('ব্যাকআপের ক্ষমতা আপনার নেই');return}
  var blob=new Blob([JSON.stringify(DB)],{type:'application/json'});
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rutab-backup.json';a.click();
  toast('Backup ডাউনলোড হয়েছে');
 }
-function adminImport(ev){
+function adminImport(ev){if(!canPerm('backup')){toast('ব্যাকআপের ক্ষমতা আপনার নেই');return}
  var f=ev.target.files[0];if(!f)return;
  var r=new FileReader();
  r.onload=function(){try{DB=JSON.parse(r.result);save();renderAll();renderAdmin();toast('Backup Import হয়েছে ✅')}catch(e){toast('ভুল ফাইল')}};
  r.readAsText(f);
 }
-function changePin(){if(adminRole!=='owner'){toast('শুধু Owner PIN বদলাতে পারে');return}
+function changePin(){if(!canPerm('backup')){toast('PIN বদলানোর ক্ষমতা আপনার নেই');return}
  var v=($('#newPin').value||'').trim();
  if(v.length<4){toast('PIN কমপক্ষে ৪ সংখ্যার হতে হবে');return}
  DB.settings.pin=v;save();toast('PIN বদলানো হয়েছে ✅');
